@@ -37,11 +37,13 @@ bounds: a PHP older than a package's minimum is still refused, and the extension
 broader `--ignore-platform-reqs`.
 
 **Composer 2.9 and later block packages with security advisories, and this line works with that left on.** The
-2.5 stack runs on `se7enxweb/symfony` 3.4, which replaces every `symfony/*` component. Packagist's advisories for
+2.5 stack runs on 7x Synergy, `se7enxweb/synergy` 3.4 (formerly `se7enxweb/symfony`), which replaces every `symfony/*`
+component. Packagist's advisories for
 those components name ranges such as `>=3.4.0,<4.0.0`, because upstream stopped fixing 3.4 in 2021, so Composer
 refused the fork although it is maintained; releases before `v2.5.0.8` fail with "these were not loaded, because
 they are affected by security advisories". `v2.5.0.8` requires `se7enxweb/symfony` 3.4.58 or later, which carries the
-fixes backported to 3.4, and lists each of those advisories in `config.policy.advisories.ignore-id` (and
+fixes backported to 3.4 (later releases require `se7enxweb/synergy` 3.4.61 or later, the same fork under its new
+name), and lists each of those advisories in `config.policy.advisories.ignore-id` (and
 `config.audit.ignore` for Composer 2.9) of `composer.json` with the reason it is fixed or does not apply (the three
 Mime and Mailer advisories name components the 3.4 line does not have). Blocking stays on for everything else, and a
 new advisory blocks the install until it is fixed and listed. Never set `COMPOSER_NO_SECURITY_BLOCKING` or
