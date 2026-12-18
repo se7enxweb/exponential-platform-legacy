@@ -4,7 +4,8 @@ name: Install
 # version and database, as the README describes (git clone, composer install,
 # exponential:install exponential-oss), serves it with the PHP built-in server and
 # checks the Platform front end, the Platform Admin UI login, the Exponential 6
-# (Legacy) front end and the legacy admin login.
+# (Legacy) front end and the legacy admin login, and that content written by one
+# kernel is read by the other.
 
 on:
   push:
@@ -65,7 +66,7 @@ jobs:
         run: |
           echo "APP_SECRET=$(php -r 'echo bin2hex(random_bytes(16));')" >> .env.local
           composer install --no-progress
-          for p in se7enxweb/legacy-bridge se7enxweb/exponential se7enxweb/ezplatform-kernel se7enxweb/oss se7enxweb/twig symfony/http-kernel; do composer show "$p" | grep -E '^versions' | sed "s#^#$p #"; done
+          for p in se7enxweb/legacy-bridge se7enxweb/exponential se7enxweb/ezplatform-kernel se7enxweb/oss se7enxweb/twig se7enxweb/symfony se7enxweb/doctrine-dbal-schema doctrine/dbal; do composer show "$p" 2>/dev/null | grep -E '^versions' | sed "s#^#$p #"; done
           test -f ezpublish_legacy/index.php
 
       - name: Install the database
@@ -114,6 +115,15 @@ jobs:
           code=$(curl -s -o var/legacy_admin.html -w '%{http_code}' http://127.0.0.1:8080/legacy_admin/user/login)
           echo "legacy admin login: $code"; test "$code" = 200
           grep -qi 'password' var/legacy_admin.html
+
+      - name: Content written by one kernel is read by the other
+        run: |
+          id="${{ github.run_id }}-${{ matrix.php }}-${{ matrix.db }}"
+          php tests/DualKernel/symfony_content.php write "dk-symfony-$id" "Written by the Platform kernel"
+          php bin/console --siteaccess=legacy_admin ezpublish:legacy:script ../tests/DualKernel/legacy_content.php --dk-mode=read --dk-remote-id="dk-symfony-$id" --dk-name="Written by the Platform kernel"
+          php bin/console --siteaccess=legacy_admin ezpublish:legacy:script ../tests/DualKernel/legacy_content.php --dk-mode=write --dk-remote-id="dk-legacy-$id" --dk-name="Written by the Exponential 6 kernel"
+          php bin/console cache:pool:clear --all >/dev/null
+          php tests/DualKernel/symfony_content.php read "dk-legacy-$id" "Written by the Exponential 6 kernel"
 
       - name: Logs
         if: always()
