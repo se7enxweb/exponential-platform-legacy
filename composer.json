@@ -16,6 +16,8 @@
         "ext-xsl": "*",
         "nyholm/psr7": "^1.0",
         "se7enxweb/exponential-platform-dxp": "dev-6.x-LB",
+        "se7enxweb/doctrine-migrations": "6.x-dev",
+        "se7enxweb/design-system-twig": "6.x-dev",
         "se7enxweb/legacy-bridge": "6.x-dev",
         "se7enxweb/richtext-datatype-bundle": "6.x-dev",
         "se7enxweb/site-bundle": "6.x-dev",
