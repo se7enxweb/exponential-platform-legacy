@@ -1,0 +1,199 @@
+name: Install tests
+
+# Creates a project from this checkout the way the README does (composer create-project, which
+# installs the tested versions from composer.lock and adds Exponential Layouts on PHP 8.4 and later),
+# installs it with the project's own install command on SQLite, MariaDB and PostgreSQL, serves it with
+# PHP's built-in server and proves both kernels: the Platform front end and admin login, the
+# Exponential 6 (Legacy) front end and admin login, and content written by one kernel and read by the
+# other. Runs on every supported PHP version; no job is allowed to fail.
+
+on:
+    pull_request:
+    push:
+        branches:
+            - 5.x
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+concurrency:
+    group: install-tests-${{ github.ref }}
+    cancel-in-progress: true
+
+env:
+    COMPOSER_NO_INTERACTION: 1
+    COMPOSER_MEMORY_LIMIT: -1
+
+jobs:
+    install:
+        name: PHP ${{ matrix.php }}, ${{ matrix.database }}
+        runs-on: ubuntu-latest
+        timeout-minutes: 75
+        strategy:
+            fail-fast: false
+            matrix:
+                php: ['8.3', '8.4', '8.5', '8.6']
+                database: [sqlite, mariadb, postgresql]
+        steps:
+            - uses: actions/checkout@v4
+              with:
+                  path: package
+
+            - name: Setup PHP
+              uses: shivammathur/setup-php@v2
+              with:
+                  php-version: ${{ matrix.php }}
+                  coverage: none
+                  extensions: gd, curl, intl, xsl, xml, mbstring, ctype, iconv, zip, sodium, pdo_mysql, mysqli, pdo_pgsql, pgsql, pdo_sqlite, sqlite3
+                  ini-values: memory_limit=-1, date.timezone=UTC
+                  tools: composer:v2
+
+            - name: PHP version
+              run: |
+                  php -r 'echo "PHP_VERSION=", PHP_VERSION, PHP_EOL;'
+                  composer --version
+
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: '24'
+
+            - name: Composer authentication
+              run: composer config -g github-oauth.github.com "${{ github.token }}"
+
+            - name: Start MariaDB
+              if: matrix.database == 'mariadb'
+              run: |
+                  docker run -d --name db -p 3306:3306 -e MARIADB_ROOT_PASSWORD=root -e MARIADB_DATABASE=exponential \
+                      mariadb:11.4 --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_520_ci
+                  # The image first runs a temporary server without networking; only the final one answers over TCP.
+                  for i in $(seq 1 90); do
+                      docker exec db mariadb -h127.0.0.1 -uroot -proot -e 'SELECT 1' >/dev/null 2>&1 && break
+                      sleep 2
+                  done
+                  docker exec db mariadb -h127.0.0.1 -uroot -proot -e 'SELECT VERSION()'
+
+            - name: Start PostgreSQL
+              if: matrix.database == 'postgresql'
+              run: |
+                  docker run -d --name db -p 5432:5432 -e POSTGRES_USER=exponential -e POSTGRES_PASSWORD=exponential \
+                      -e POSTGRES_DB=exponential postgres:16
+                  for i in $(seq 1 60); do
+                      docker exec db psql -h127.0.0.1 -Uexponential -c 'SELECT 1' exponential >/dev/null 2>&1 && break
+                      sleep 2
+                  done
+                  docker exec db psql -h127.0.0.1 -Uexponential -tc 'SELECT version()' exponential
+
+            - name: Create the project (composer create-project)
+              run: |
+                  name=$(jq -r .name package/composer.json)
+                  version=5.x-dev
+                  repo=$(jq -nc --arg url "$GITHUB_WORKSPACE/package" --arg n "$name" --arg v "$version" \
+                         '{type: "path", url: $url, options: {symlink: false, versions: {($n): $v}}}')
+                  composer create-project "$name" project "$version" --repository="$repo" --no-progress
+                  cd project
+                  test -d tests/DualKernel || cp -r "$GITHUB_WORKSPACE/package/tests" .
+                  for p in se7enxweb/exponential-platform-dxp-core se7enxweb/exponential-platform-dxp se7enxweb/legacy-bridge \
+                           se7enxweb/exponential se7enxweb/sevenx_exponential_platform_v5_database_translator \
+                           se7enxweb/exponential-php-floor se7enxweb/site-bundle netgen/layouts-ibexa symfony/http-kernel twig/twig; do
+                      composer show "$p" 2>/dev/null | grep -E '^versions' | sed "s#^#$p #" || echo "$p not installed"
+                  done
+                  test -f ezpublish_legacy/index.php
+                  test -d ezpublish_legacy/extension/sevenx_exponential_platform_v5_database_translator
+
+            - name: Exponential Layouts is added on PHP 8.4 and later
+              if: matrix.php != '8.3'
+              working-directory: project
+              run: composer show netgen/layouts-ibexa | grep -E '^versions'
+
+            - name: Configure the environment
+              working-directory: project
+              env:
+                  DATABASE: ${{ matrix.database }}
+              run: |
+                  case "$DATABASE" in
+                      mariadb) url='mysql://root:root@127.0.0.1:3306/exponential?serverVersion=mariadb-11.4.0&charset=utf8mb4' ;;
+                      postgresql) url='postgresql://exponential:exponential@127.0.0.1:5432/exponential?serverVersion=16&charset=utf8' ;;
+                      *) url='sqlite:///%kernel.project_dir%/var/data_%kernel.environment%.db' ;;
+                  esac
+                  {
+                      echo "APP_ENV=dev"
+                      echo "SERVER_ENVIRONMENT=dev"
+                      echo "APP_SECRET=$(openssl rand -hex 16)"
+                      echo "DATABASE_URL=\"${url}\""
+                      echo "MESSENGER_TRANSPORT_DSN=sync://"
+                      echo "SEARCH_ENGINE=legacy"
+                  } > .env.local
+
+            - name: Install the database (exponential:install)
+              working-directory: project
+              run: php bin/console exponential:install --no-interaction exponential-oss
+
+            - name: Project scripts
+              working-directory: project
+              run: |
+                  php bin/console assets:install --symlink --relative public
+                  php bin/console ezpublish:legacy:assets_install --symlink --relative --force public
+                  php bin/console ezpublish:legacybundles:install_extensions --relative
+                  php bin/console ezpublish:legacy:script bin/php/ezpgenerateautoloads.php
+                  php bin/console lexik:jwt:generate-keypair --skip-if-exists
+                  php bin/console cache:clear
+
+            - name: Front-end assets
+              working-directory: project
+              run: |
+                  corepack enable || npm install -g yarn
+                  yarn install --non-interactive --network-timeout 600000
+                  yarn build
+                  yarn ibexa:build
+
+            - name: Start the web server
+              working-directory: project
+              run: |
+                  nohup php -S 127.0.0.1:8080 -t public public/index.php > var/server.log 2>&1 &
+                  for i in $(seq 1 60); do curl -s -o /dev/null http://127.0.0.1:8080/ && break; sleep 2; done
+
+            - name: Platform front end
+              working-directory: project
+              run: |
+                  code=$(curl -s -o var/front.html -w '%{http_code}' http://127.0.0.1:8080/)
+                  echo "front end: HTTP $code"; test "$code" = 200
+
+            - name: Platform admin login
+              working-directory: project
+              run: |
+                  code=$(curl -s -L -o var/admin.html -w '%{http_code}' http://127.0.0.1:8080/admin/login)
+                  echo "Platform admin login: HTTP $code"; test "$code" = 200
+                  grep -q 'name="_username"' var/admin.html
+
+            - name: Exponential 6 (Legacy) front end
+              working-directory: project
+              run: |
+                  code=$(curl -s -o var/legacy_site.html -w '%{http_code}' http://127.0.0.1:8080/legacy_site/)
+                  echo "legacy front end: HTTP $code"; test "$code" = 200
+
+            - name: Exponential 6 (Legacy) admin login
+              working-directory: project
+              run: |
+                  code=$(curl -s -o var/legacy_admin.html -w '%{http_code}' http://127.0.0.1:8080/legacy_admin/user/login)
+                  echo "legacy admin login: HTTP $code"; test "$code" = 200
+                  grep -qi 'password' var/legacy_admin.html
+
+            - name: Content written by one kernel is read by the other
+              working-directory: project
+              run: |
+                  id="${{ github.run_id }}-${{ matrix.php }}-${{ matrix.database }}"
+                  php tests/DualKernel/symfony_content.php write "dk-symfony-$id" "Written by the Platform kernel"
+                  php bin/console --siteaccess=legacy_admin ezpublish:legacy:script ../tests/DualKernel/legacy_content.php --dk-mode=read --dk-remote-id="dk-symfony-$id" --dk-name="Written by the Platform kernel"
+                  php bin/console --siteaccess=legacy_admin ezpublish:legacy:script ../tests/DualKernel/legacy_content.php --dk-mode=write --dk-remote-id="dk-legacy-$id" --dk-name="Written by the Exponential 6 kernel"
+                  php bin/console cache:pool:clear --all >/dev/null
+                  php tests/DualKernel/symfony_content.php read "dk-legacy-$id" "Written by the Exponential 6 kernel"
+
+            - name: Logs
+              if: always()
+              working-directory: project
+              run: |
+                  tail -n 60 var/server.log 2>/dev/null || true
+                  grep -h 'CRITICAL' var/log/dev.log 2>/dev/null | tail -n 3 | cut -c1-3000 || true
+                  tail -n 60 ezpublish_legacy/var/log/error.log ezpublish_legacy/var/site/log/error.log 2>/dev/null || true
+                  for f in front admin legacy_site legacy_admin; do echo "== $f"; head -c 800 var/$f.html 2>/dev/null || true; echo; done

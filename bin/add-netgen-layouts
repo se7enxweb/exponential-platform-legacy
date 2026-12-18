@@ -46,9 +46,22 @@ $run = static function (array $args) use ($composer, $root): int {
 
 $platform = PHP_MAJOR_VERSION . '.' . PHP_MINOR_VERSION . '.0';
 fwrite(STDOUT, "Exponential Layouts: adding it for PHP $platform (the lock was resolved for PHP 8.3).\n");
+// se7enxweb/exponential-php-floor is locked at its PHP 8.3 line (1.2.x, PHP < 8.4); its 1.3.x line is the one for
+// PHP 8.4 and later, so it is updated together with Exponential Layouts, or the update cannot be resolved.
+$backup = [];
+foreach (['composer.json', 'composer.lock'] as $file) {
+    $backup[$file] = is_file($root . '/' . $file) ? file_get_contents($root . '/' . $file) : null;
+}
+$names = array_map(static fn (string $package): string => explode(':', $package)[0], $packages);
 if ($run(['config', 'platform.php', $platform]) !== 0
-    || $run(array_merge(['require', '--no-interaction', '--update-with-dependencies'], $packages)) !== 0) {
-    $run(['config', 'platform.php', '8.3.0']);
+    || $run(array_merge(['require', '--no-interaction', '--no-update'], $packages)) !== 0
+    || $run(array_merge(['update', '--no-interaction', '--with-dependencies'], $names, ['se7enxweb/exponential-php-floor'])) !== 0) {
+    foreach ($backup as $file => $contents) {
+        if ($contents !== null) {
+            file_put_contents($root . '/' . $file, $contents);
+        }
+    }
+    $run(['install', '--no-interaction']);
     fwrite(STDERR, "Exponential Layouts: could not be added; the project is complete without it.\n"
         . "  To add it later: php bin/add-netgen-layouts (see INSTALL.md, \"Exponential Layouts\").\n");
     exit(0);
