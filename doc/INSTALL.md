@@ -2,8 +2,9 @@
 
 This is the quick start. It installs the **2.5 line** (this branch, `master`: Symfony 3.4, platform kernel
 `se7enxweb/ezpublish-kernel ~7.5.42`, LegacyBridge 2.x, the Exponential 6 legacy kernel in `ezpublish_legacy/`) and
-points to the chapter of [the book](book/README.md) that explains each step. For the 3.3, 4.6 and 5 lines, follow the
-book's [chapter 4.13](book/04-installing.md#413-the-whole-install-per-line) instead.
+points to the chapter of [the book](book/README.md) that explains each step. It is a copy of `master`'s guide. For the 6.0
+line of this branch, follow [INSTALL.md](../INSTALL.md); for the 3.3, 4.6 and 5 lines, the book's
+[chapter 4.13](book/04-installing.md#413-the-whole-install-per-line).
 
 ## 1. Requirements
 

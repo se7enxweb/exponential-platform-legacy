@@ -1,7 +1,7 @@
-# Exponential Platform Legacy v5 — Full Legacy Bridge (Platform v5; Open Source; Starter Skeleton)
+# Exponential Platform Legacy 6 — Full Legacy Bridge (DXP v3.0 / Ibexa 6; Open Source; Starter Skeleton)
 ## Installation & Operations Guide
 
-> **Exponential Platform Legacy v5** is the **full Legacy Bridge release** of Exponential Platform DXP. It ships **two working kernels in one Symfony application**: the modern **Exponential Platform v5 OSS** new-stack kernel on **Symfony 7.4 LTS** with **PHP 8.3+**, and the classic **eZ Publish legacy kernel** running through the `se7enxweb/legacy-bridge` package.
+> **Exponential Platform Legacy 6** is the **full Legacy Bridge release** of Exponential Platform DXP v3.0. It ships **two working kernels in one Symfony application**: the **Exponential Platform** kernel (Ibexa 6 based) on **Symfony 8 through 7x Synergy 8** with **PHP 8.4 to 8.7**, and the **Exponential 6 kernel** (the legacy kernel) running through the `se7enxweb/legacy-bridge` 6.x package.
 >
 > Both kernels share a single database, a single `public/index.php` entry point, and a single Composer-managed project. The legacy kernel is **live by default** — no post-install activation is required.
 >
@@ -13,7 +13,7 @@
 
 ## Quick Start for New Users
 
-1. **System requirements**: PHP 8.3+, Composer 2.x, **Node.js 24 LTS**, Yarn 1.22.x, and a MySQL/MariaDB/PostgreSQL/SQLite database.
+1. **System requirements**: PHP 8.4 to 8.7, Composer 2.x, **Node.js 24 LTS**, Yarn 1.22.x, and a MySQL/MariaDB/PostgreSQL/SQLite database.
 2. **Install Node.js 24 LTS** (this is a version jump — the previous release required Node.js 20 LTS):
    ```bash
    source ~/.nvm/nvm.sh
@@ -93,7 +93,7 @@ The detailed sections below expand each step.
    - [7c. Symfony CLI (development only)](#7c-symfony-cli-development-only)
 8. [File & Directory Permissions](#8-file--directory-permissions)
 9. [Frontend Assets (Site CSS/JS)](#9-frontend-assets-site-cssjs)
-10. [Admin UI Assets (Platform v5 Admin UI)](#10-admin-ui-assets-platform-v5-admin-ui)
+10. [Admin UI Assets (Platform v6 Admin UI)](#10-admin-ui-assets-platform-v6-admin-ui)
 11. [JWT Authentication (REST API)](#11-jwt-authentication-rest-api)
 12. [GraphQL Schema](#12-graphql-schema)
 13. [Search Index](#13-search-index)
@@ -250,7 +250,7 @@ sudo mv composer.phar /usr/local/bin/composer
 
 ## 2. Architecture Overview
 
-Exponential Platform Legacy v5 with Legacy Bridge is a **dual-kernel Symfony application**.
+Exponential Platform Legacy 6 with Legacy Bridge is a **dual-kernel Symfony application**.
 
 ```
 Browser Request
@@ -259,20 +259,20 @@ Browser Request
    Web Server (Apache / Nginx)
       │
       ▼
-  public/index.php  ──  Symfony Kernel (Platform v5 OSS — Symfony 7.4 LTS)
+  public/index.php  ──  Symfony Kernel (DXP v3.0 — Symfony 8, 7x Synergy 8)
       │
-      ├── URI: /admin/**             → Platform v5 Admin UI (React)       ← siteaccess: admin
+      ├── URI: /admin/**             → Platform v6 Admin UI (React)       ← siteaccess: admin
       │                                  login: admin / publish
       ├── URI: /api/ibexa/v2/**      → REST API v2 (JWT-auth)             ← siteaccess: admin
       ├── URI: /graphql              → GraphQL API                         ← siteaccess: admin
       │
       ├── URI: /legacy_admin/**      → Legacy Bridge → Legacy Kernel       ← siteaccess: legacy_admin
-      │                                  Classic eZ Publish Admin (login: admin / publish)
+      │                                  Exponential 6 legacy admin (login: admin / publish)
       │
       ├── URI: /legacy_site/**       → Legacy Bridge → Legacy Kernel       ← siteaccess: legacy_site
-      │                                  Classic eZ Publish Front End
+      │                                  Exponential 6 legacy front end
       │
-      └── URI: /**                   → Platform v5 Twig/Symfony Front End  ← siteaccess: site
+      └── URI: /**                   → Platform v6 Twig/Symfony Front End  ← siteaccess: site
                                          Symfony controllers + Twig templates
 ```
 
@@ -280,25 +280,25 @@ The two kernels share:
 - The same **database** (all content is in one DB; both kernels read and write to it)
 - The same **`public/index.php`** Symfony entry point
 - The same **Composer project** and vendor directory
-- The same **JWT keypair** (the Platform v5 REST API uses it; the legacy kernel does not)
+- The same **JWT keypair** (the Platform v6 REST API uses it; the legacy kernel does not)
 
-The legacy kernel runs exclusively within the `legacy_mode: true` siteaccesses (`legacy_site`, `legacy_admin`). Requests to all other URIs are handled entirely by the Symfony/Platform v5 stack.
+The legacy kernel runs exclusively within the `legacy_mode: true` siteaccesses (`legacy_site`, `legacy_admin`). Requests to all other URIs are handled entirely by the Symfony/Platform v6 stack.
 
 ### Siteaccesses
 
 | Siteaccess | Kernel | URL prefix | Purpose |
 |---|---|---|---|
-| `site` | Platform v5 OSS | `/` | Symfony/Twig public front end |
-| `legacy_site` | Legacy (Bridge) | `/legacy_site/` | Classic eZ Publish public front end |
-| `legacy_admin` | Legacy (Bridge) | `/legacy_admin/` | Classic eZ Publish admin interface |
-| `admin` | Platform v5 OSS | `/admin/` | Platform v5 Admin UI (React) |
+| `site` | Platform v6 | `/` | Symfony/Twig public front end |
+| `legacy_site` | Legacy (Bridge) | `/legacy_site/` | Exponential 6 legacy public front end |
+| `legacy_admin` | Legacy (Bridge) | `/legacy_admin/` | Exponential 6 legacy admin interface |
+| `admin` | Platform v6 | `/admin/` | Platform v6 Admin UI (React) |
 
 ### Key Directories
 
 ```
 project-root/
 ├── src/
-│   ├── Controller/                 Symfony controllers for the Platform v5 site
+│   ├── Controller/                 Symfony controllers for the Platform v6 site
 │   ├── Entity/                     Doctrine entities (if used)
 │   ├── LegacySettings/
 │   │   └── override/
@@ -306,13 +306,13 @@ project-root/
 │   └── Kernel.php
 ├── config/
 │   ├── packages/
-│   │   ├── ibexa.yaml              Ibexa/Platform v5 siteaccess configuration
+│   │   ├── ibexa.yaml              Platform v6 siteaccess configuration
 │   │   ├── ez_publish_legacy.yaml  Legacy Bridge injected settings and siteaccess config
 │   │   └── ...
 │   ├── routes/
 │   └── services.yaml
 ├── templates/
-│   └── themes/                     Platform v5 Twig templates by siteaccess/theme
+│   └── themes/                     Platform v6 Twig templates by siteaccess/theme
 ├── assets/                         Webpack Encore source (JS, SCSS)
 ├── public/                         Web root
 │   ├── assets/app/                 Built site frontend assets
@@ -352,11 +352,11 @@ This section is a dedicated reference for everything the Legacy Bridge provides 
 
 After a fresh install, **all of the following URLs are live with no additional configuration**. Replace `http://localhost` with `https://127.0.0.1:8000` if using the Symfony CLI dev server.
 
-#### Platform v5 New Stack
+#### Platform v6 New Stack
 
 | URL | Description |
 |---|---|
-| `http://localhost/admin/` | **Platform v5 Admin UI** — React editorial interface |
+| `http://localhost/admin/` | **Platform v6 Admin UI** — React editorial interface |
 | `http://localhost/api/ibexa/v2/` | **REST API v2** — full content API (JWT-authenticated) |
 | `http://localhost/graphql` | **GraphQL** — auto-generated content schema |
 | `http://localhost/graphql/explorer` | GraphiQL browser (APP_ENV=dev only) |
@@ -456,7 +456,7 @@ The legacy kernel lives in the `ezpublish_legacy/` directory at the project root
 ezpublish_legacy/
 ├── bin/                        CLI scripts (ezpgenerateautoloads.php, etc.)
 ├── design/                     Built-in and custom legacy designs
-│   ├── standard/               Base eZ Publish standard design
+│   ├── standard/               Base Exponential standard design
 │   ├── admin2/                 Legacy admin design
 │   └── {your-design}/          Your custom site design
 ├── extension/                  Legacy extensions (all active extensions live here)
@@ -466,8 +466,8 @@ ezpublish_legacy/
 │   ├── ezwebin/                Built-in website-in-a-box extension
 │   ├── ngsymfonytools/         Netgen Symfony tools bridge extension
 │   └── ...                     Other installed extensions
-├── kernel/                     eZ Publish legacy kernel PHP source
-├── lib/                        eZ Publish legacy library PHP source
+├── kernel/                     Exponential 6 legacy kernel PHP source
+├── lib/                        Exponential 6 legacy library PHP source
 ├── settings/
 │   ├── override/               Global INI overrides (applied to all siteaccesses)
 │   │   └── site.ini.append.php  Primary override file (ExFlexed from recipe)
@@ -496,7 +496,7 @@ ezpublish_legacy/
 
 Siteaccess configuration lives in two places:
 
-**1. Symfony side** — `config/packages/ibexa.yaml` declares the siteaccesses and their Platform v5 settings:
+**1. Symfony side** — `config/packages/ibexa.yaml` declares the siteaccesses and their Platform v6 settings:
 
 ```yaml
 ibexa:
@@ -569,7 +569,7 @@ The following extensions are active by default (installed by the Flex recipe):
 | `ngsite` | Netgen site base legacy extension (from `se7enxweb/site-legacy-bundle`, which this project requires; the bridge activates it) |
 | `sevenx_themes_simple` | 7x simple theme base |
 | `ngsymfonytools` | Netgen Symfony tools bridge (share Symfony services in legacy templates) |
-| `ezrichtext` | RichText datatype in legacy (from `se7enxweb/richtext-datatype-bundle` 5.0, which this project requires; the bridge activates it) |
+| `ezrichtext` | RichText datatype in legacy (from `se7enxweb/richtext-datatype-bundle` 6.x, which this project requires; the bridge activates it) |
 | `ezwebin` | Built-in website-in-a-box design and templates |
 | `eztags` | Tag/category management field type |
 | `ezoe` | Legacy online editor (OE) |
@@ -785,27 +785,24 @@ Steps 2–5 are run automatically by the `post-install-cmd` / `post-update-cmd` 
 ### 4a. Composer create-project (recommended)
 
 ```bash
-composer create-project se7enxweb/exponential-platform-legacy:~5.0.3.2 \
+composer create-project se7enxweb/exponential-platform-legacy:6.x-dev \
     my-project
 cd my-project
 ```
 
-Always give the version constraint. The package holds four release lines, and the tag `v5.0.3` was cut from the 2.5
-line by mistake (published tags never move, so it stays). `~5.0.3.2` installs `v5.0.3.2`, the first 5.x release
-that ships a `composer.lock`, and later `5.0.3.x` releases, never `v5.0.3`; the previous release was `v5.0.3.1`
-(`~5.0.3.1`). `5.x-dev` installs the head of the `5.x` branch.
+Always give the version constraint: the package holds every release line. `6.x-dev` installs the head of the
+`6.x` branch, the 6.0 line, while its first release (6.0.0.0) is in preparation; once it is released,
+`~6.0.0.0` installs it and the later 6.0 releases.
 
-The project ships its `composer.lock` and `symfony.lock`, together with the files the Symfony Flex recipes
-created (`bin/`, `public/`, `src/`, `config/`, `templates/`, `translations/`, `.env`). `create-project`
-therefore installs exactly the package versions that were tested for the release (Composer prints
-"Installing dependencies from lock file"), and Flex applies no recipe, because `symfony.lock` records every
-recipe as installed (`composer recipes` lists them). To move to newer dependencies later, run `composer update`
-in your project, test the site again (pages, both admin sign-ins, editing and publishing), and commit the new
-`composer.lock` (see [17](#17-updating-the-codebase)).
+The 6.x branch ships no `composer.lock` yet, so `create-project` resolves the newest 6.x packages (Composer
+prints "Updating dependencies"). The project ships its `symfony.lock` together with the files the Symfony Flex
+recipes created (`bin/`, `public/`, `src/`, `config/`, `templates/`, `translations/`, `.env`), so Flex applies no
+recipe. Commit the `composer.lock` that the install writes, test the site (pages, both admin sign-ins, editing and
+publishing), and update it later with `composer update` (see [17](#17-updating-the-codebase)).
 
 Composer will:
 
-1. Download all PHP packages, at the versions in `composer.lock`, including `se7enxweb/legacy-bridge` and the full legacy kernel
+1. Download all PHP packages, including `se7enxweb/legacy-bridge` and the full legacy kernel
 2. Keep the recipe files the project ships (those of the `se7enxweb/exponential-platform-dxp` recipe include `bin/install-legacy-links` and `src/LegacySettings/override/site.ini.append.php`)
 3. Execute `post-install-cmd` scripts in order:
    - `php bin/install-legacy-links` — creates legacy kernel symlinks
@@ -829,7 +826,7 @@ Continue from Section 5.
 ```bash
 git clone https://github.com/se7enxweb/exponential-platform-legacy.git
 cd exponential-platform-legacy
-git checkout 5.x
+git checkout 6.x
 ```
 
 #### Step 1 — Install PHP dependencies
@@ -924,13 +921,13 @@ All access points after install:
 
 | URL | Description |
 |---|---|
-| `https://127.0.0.1:8000/` | Platform v5 Symfony/Twig public site |
-| `https://127.0.0.1:8000/legacy_site/` | **Legacy site front end** (classic eZ Publish) |
+| `https://127.0.0.1:8000/` | Platform v6 Symfony/Twig public site |
+| `https://127.0.0.1:8000/legacy_site/` | **Legacy site front end** (Exponential 6 legacy) |
 | `https://127.0.0.1:8000/legacy_site/user/login` | Legacy user login |
 | `https://127.0.0.1:8000/legacy_site/ezinfo/about` | Legacy system info |
-| `https://127.0.0.1:8000/legacy_admin/` | **Legacy Admin interface** (classic eZ Publish admin) |
+| `https://127.0.0.1:8000/legacy_admin/` | **Legacy Admin interface** (Exponential 6 legacy admin) |
 | `https://127.0.0.1:8000/legacy_admin/content/dashboard` | Legacy admin dashboard |
-| `https://127.0.0.1:8000/admin/` | **Platform v5 Admin UI** (React) |
+| `https://127.0.0.1:8000/admin/` | **Platform v6 Admin UI** (React) |
 | `https://127.0.0.1:8000/api/ibexa/v2/` | REST API v2 |
 | `https://127.0.0.1:8000/graphql` | GraphQL endpoint |
 
@@ -1100,7 +1097,7 @@ The demo data creates an administrator user:
 - **Username:** `admin`
 - **Password:** `publish`
 
-Change the admin password immediately after installation via the Platform v5 Admin UI. This credential is publicly documented.
+Change the admin password immediately after installation via the Platform v6 Admin UI. This credential is publicly documented.
 
 > 💾 **Git Save Point — Database provisioned**
 > ```bash
@@ -1316,7 +1313,7 @@ Replace `www-data` with your actual web server user (e.g. `apache`, `nginx`, `_w
 setfacl -R  -m u:www-data:rwX -m g:www-data:rwX var/
 setfacl -dR -m u:www-data:rwX -m g:www-data:rwX var/
 
-# Platform v5 public var directory (generated content, thumbnails)
+# Platform v6 public var directory (generated content, thumbnails)
 setfacl -R  -m u:www-data:rwX -m g:www-data:rwX public/var/
 setfacl -dR -m u:www-data:rwX -m g:www-data:rwX public/var/
 ```
@@ -1393,9 +1390,9 @@ yarn watch
 
 ---
 
-## 10. Admin UI Assets (Platform v5 Admin UI)
+## 10. Admin UI Assets (Platform v6 Admin UI)
 
-The Platform v5 Admin UI assets (React components, SCSS, icons) are built separately from the site frontend. They are not rebuilt automatically on `composer install` (no Node.js required on production servers) — deploy pre-built assets or build on demand.
+The Platform v6 Admin UI assets (React components, SCSS, icons) are built separately from the site frontend. They are not rebuilt automatically on `composer install` (no Node.js required on production servers) — deploy pre-built assets or build on demand.
 
 ### Prerequisites
 
@@ -1656,7 +1653,7 @@ php bin/console ezpublish:legacybundles:install_extensions --relative --env=prod
 # 6. Regenerate legacy autoloads (if any extension was added/removed/updated)
 php bin/console ezpublish:legacy:script bin/php/ezpgenerateautoloads.php
 
-# 7. Rebuild Platform v5 Admin UI assets (if admin-ui bundle updated)
+# 7. Rebuild Platform v6 Admin UI assets (if admin-ui bundle updated)
 source ~/.nvm/nvm.sh && nvm use 24 && yarn ibexa:build
 
 # 8. Rebuild frontend site assets (if theme/JS/CSS changed)
@@ -1737,7 +1734,7 @@ yarn dev
 Add to crontab (`crontab -e -u www-data`):
 
 ```bash
-# Platform v5 cron runner (every 5 minutes)
+# Platform v6 cron runner (every 5 minutes)
 */5 * * * * /usr/bin/php /var/www/exponential/bin/console ibexa:cron:run --env=prod >> /var/log/exponential-cron.log 2>&1
 ```
 
@@ -1749,7 +1746,7 @@ Add to crontab (`crontab -e -u www-data`):
 
 1. Set `SEARCH_ENGINE=solr` and `SOLR_DSN`/`SOLR_CORE` in `.env.local`
 2. Clear cache: `php bin/console cache:clear`
-3. Provision the Solr core — use the Solr Admin HTTP API directly (no console command exists in v5):
+3. Provision the Solr core — use the Solr Admin HTTP API directly (no console command exists in v6):
    ```bash
    curl "http://localhost:8983/solr/admin/cores?action=CREATE&name=default&configSet=exponential"
    ```
@@ -1778,7 +1775,7 @@ php bin/console cache:clear
    TRUSTED_PROXIES=127.0.0.1
    ```
 2. Set `APP_HTTP_CACHE=0` in your web server vhost (let Varnish handle caching).
-3. Load the Platform v5 Varnish VCL from `doc/varnish/` (if present) or refer to the upstream Ibexa DXP Varnish documentation.
+3. Load the Platform v6 Varnish VCL from `doc/varnish/` (if present) or refer to the upstream Ibexa DXP Varnish documentation.
 4. Clear cache after any VCL change:
    ```bash
    php bin/console cache:clear
@@ -2411,7 +2408,7 @@ php bin/console doctrine:database:create                          # create the d
 php bin/console doctrine:database:drop --force                    # drop the database (DESTRUCTIVE)
 ```
 
-### 23.3 Platform v5 — `exponential:` Commands
+### 23.3 Platform v6 — `exponential:` Commands
 
 All commands below are canonical `exponential:*` names introduced in Platform v5. For migrated commands, `ibexa:*` remains a deprecated alias. The `ezplatform:*` prefix does **not** exist in v5. Use `exponential:*` for all new scripts and documentation.
 
@@ -2419,7 +2416,7 @@ All commands below are canonical `exponential:*` names introduced in Platform v5
 
 #### `exponential:install` — Initial database install
 
-Installs the Platform v5 schema and seed/demo data into an empty database. **Run once** on a fresh install; it will confirm before overwriting an existing schema.
+Installs the Platform v6 schema and seed/demo data into an empty database. **Run once** on a fresh install; it will confirm before overwriting an existing schema.
 
 ```bash
 php bin/console exponential:install exponential-oss   # recommended — Exponential OSS seed data
@@ -2784,14 +2781,14 @@ The following commands remain under legacy prefixes. They are fully functional �
 
 ```bash
 # ── Cron ───────────────────────────────────────────────────────────────────
-php bin/console ibexa:cron:run                             # run Platform v5 cron scheduler
+php bin/console ibexa:cron:run                             # run Platform v6 cron scheduler
 php bin/console ibexa:cron:run --quiet                     # suppress output (for crontab)
 
 # ── GraphQL schema ─────────────────────────────────────────────────────────
 php bin/console ibexa:graphql:generate-schema              # regenerate GraphQL schema from content model
 
 # ── Solr (when using Solr search engine) ────────────────────────────────────
-# No console command exists in v5 — provision cores via Solr Admin HTTP API:
+# No console command exists in v6 — provision cores via Solr Admin HTTP API:
 # curl "http://localhost:8983/solr/admin/cores?action=CREATE&name=default&configSet=exponential"
 
 # ── HTTP Cache ─────────────────────────────────────────────────────────────
@@ -2828,8 +2825,8 @@ yarn build                             # build minified (production)
 yarn watch                             # watch mode — auto-rebuild on source change
 
 # ── Admin UI asset builds ──────────────────────────────────────────────────
-yarn ibexa:dev                         # build Platform v5 Admin UI — dev mode
-yarn ibexa:build                       # build Platform v5 Admin UI — production
+yarn ibexa:dev                         # build Platform v6 Admin UI — dev mode
+yarn ibexa:build                       # build Platform v6 Admin UI — production
 yarn ibexa:watch                       # watch Admin UI assets for changes
 
 # ── Inspection ─────────────────────────────────────────────────────────────
@@ -2881,7 +2878,7 @@ symfony php bin/console <cmd>           # run console through Symfony CLI's PHP 
 ```bash
 # ── Branching ──────────────────────────────────────────────────────────────
 git checkout -b feature/my-feature          # new feature branch off current
-git checkout 5.x                            # switch to the stable branch of this line
+git checkout 6.x                            # switch to the branch of this line
 
 # ── Save Points ────────────────────────────────────────────────────────────
 git add -A && git commit -m "chore: <description>"
@@ -2928,7 +2925,7 @@ php bin/console ezpublish:legacy:script extension/myext/bin/myscript.php        
 php bin/console cache:clear                  # clears BOTH Symfony and legacy caches (recommended)
 rm -rf ezpublish_legacy/var/site/cache/      # clear legacy template/INI cache only (manual)
 
-# ── SiteAccess Config Inspection (via Platform v5) ─────────────────────────
+# ── SiteAccess Config Inspection (via Platform v6) ─────────────────────────
 php bin/console exponential:debug:config-resolver languages --siteaccess=legacy_site
 php bin/console exponential:debug:config-resolver languages --siteaccess=legacy_admin
 php bin/console exponential:debug:config-resolver http_cache.purge_servers --siteaccess=legacy_site

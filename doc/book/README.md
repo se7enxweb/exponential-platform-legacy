@@ -1,4 +1,5 @@
-> This copy lives on the 5.x branch (the 5 line). The book covers every release line; the newest copy is on
+> This copy lives on the 6.x branch (the 6.0 line). The book covers the release lines 2.5 to 5 in depth; for the 6.0
+> line start with [the README](../../README.md) and [INSTALL.md](../../INSTALL.md) of this branch. The newest copy of the book is on
 > master: [https://github.com/se7enxweb/exponential-platform-legacy/blob/master/doc/book/README.md](https://github.com/se7enxweb/exponential-platform-legacy/blob/master/doc/book/README.md).
 
 # Installing and running Exponential Platform Legacy: the book
