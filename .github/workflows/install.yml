@@ -13,7 +13,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php: ['8.0', '8.1', '8.2', '8.3', '8.4', '8.5', '8.6']
+        # PHP 8.0 cannot resolve: se7enxweb/exponential 6.0.12 and later and se7enxweb/ezplatform-richtext 1.1.x need PHP 8.1.
+        php: ['8.1', '8.2', '8.3', '8.4', '8.5', '8.6']
         db: [mariadb, postgresql, sqlite]
     env:
       SYMFONY_ENV: prod
