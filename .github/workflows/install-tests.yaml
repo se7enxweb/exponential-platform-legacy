@@ -5,7 +5,8 @@ name: Install tests
 # project's own install command, serves it with PHP's built-in server and
 # checks both kernels: the Platform front page and admin login, and the
 # Exponential 6 (Legacy) front siteaccess and admin login. Runs on every
-# supported PHP version and database; no job is allowed to fail.
+# PHP version the line installs on and every database; no job is allowed
+# to fail.
 
 on:
     pull_request:
@@ -33,7 +34,10 @@ jobs:
         strategy:
             fail-fast: false
             matrix:
-                php: ['8.0', '8.1', '8.2', '8.3', '8.4', '8.5', '8.6']
+                # PHP 8.6 cannot install this line yet: Exponential Layouts 1.4
+                # (se7enxweb/layouts-core) requires ezyang/htmlpurifier, and every
+                # release of it (up to 4.19.1) declares PHP ~8.5.0 at most.
+                php: ['8.0', '8.1', '8.2', '8.3', '8.4', '8.5']
                 database: [sqlite, mariadb, postgresql]
         steps:
             - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
