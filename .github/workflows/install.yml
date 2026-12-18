@@ -1,0 +1,123 @@
+name: Install
+
+# Installs Exponential Platform Legacy 3.x from this checkout on every supported PHP
+# version and database, as the README describes (git clone, composer install,
+# exponential:install exponential-oss), serves it with the PHP built-in server and
+# checks the Platform front end, the Platform Admin UI login, the Exponential 6
+# (Legacy) front end and the legacy admin login.
+
+on:
+  push:
+    branches: ['3.x']
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  install:
+    name: PHP ${{ matrix.php }} / ${{ matrix.db }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.0', '8.1', '8.2', '8.3', '8.4', '8.5', '8.6']
+        db: [sqlite, mariadb, postgresql]
+    env:
+      APP_ENV: dev
+      SERVER_ENVIRONMENT: dev
+      COMPOSER_NO_INTERACTION: '1'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: gd, curl, intl, xsl, xml, mbstring, ctype, iconv, zip, pdo_mysql, mysqli, pdo_pgsql, pgsql, pdo_sqlite, sqlite3
+          ini-values: memory_limit=-1, date.timezone=UTC
+          coverage: none
+          tools: composer
+
+      - name: PHP and Composer versions
+        run: |
+          php -v | head -1
+          composer --version
+
+      - name: Start MariaDB
+        if: matrix.db == 'mariadb'
+        run: |
+          docker run -d --name db -p 3306:3306 -e MARIADB_ROOT_PASSWORD=root -e MARIADB_DATABASE=exponential \
+            mariadb:10.11 --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_520_ci
+          for i in $(seq 1 60); do docker exec db mariadb -uroot -proot -e 'select 1' >/dev/null 2>&1 && break; sleep 2; done
+          echo 'DATABASE_URL="mysql://root:root@127.0.0.1:3306/exponential?serverVersion=mariadb-10.11.0&charset=utf8mb4"' >> .env.local
+
+      - name: Start PostgreSQL
+        if: matrix.db == 'postgresql'
+        run: |
+          docker run -d --name db -p 5432:5432 -e POSTGRES_USER=exponential -e POSTGRES_PASSWORD=exponential -e POSTGRES_DB=exponential postgres:16
+          for i in $(seq 1 60); do docker exec db pg_isready -U exponential >/dev/null 2>&1 && break; sleep 2; done
+          echo 'DATABASE_URL="pgsql://exponential:exponential@127.0.0.1:5432/exponential?serverVersion=16&charset=utf8"' >> .env.local
+
+      - name: Use SQLite
+        if: matrix.db == 'sqlite'
+        run: echo 'DATABASE_URL="sqlite:///%kernel.project_dir%/var/data_dev.db"' >> .env.local
+
+      - name: Composer install
+        run: |
+          echo "APP_SECRET=$(php -r 'echo bin2hex(random_bytes(16));')" >> .env.local
+          composer install --no-progress
+          for p in se7enxweb/legacy-bridge se7enxweb/exponential se7enxweb/ezplatform-kernel se7enxweb/oss se7enxweb/twig symfony/http-kernel; do composer show "$p" | grep -E '^versions' | sed "s#^#$p #"; done
+          test -f ezpublish_legacy/index.php
+
+      - name: Install the database
+        run: php bin/console exponential:install exponential-oss --no-interaction
+
+      - name: Project setup
+        run: |
+          php bin/console lexik:jwt:generate-keypair --skip-if-exists
+          php bin/console ezplatform:graphql:generate-schema
+          php bin/console cache:clear
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+
+      - name: Front-end assets
+        run: |
+          corepack enable || npm install -g yarn
+          yarn install --frozen-lockfile --non-interactive
+          yarn build:dev
+          yarn ez
+
+      - name: Start the web server
+        run: |
+          php -S 127.0.0.1:8080 -t public public/index.php > var/server.log 2>&1 &
+          for i in $(seq 1 30); do curl -s -o /dev/null http://127.0.0.1:8080/ && break; sleep 1; done
+
+      - name: Platform front end
+        run: |
+          code=$(curl -s -o var/front.html -w '%{http_code}' http://127.0.0.1:8080/)
+          echo "front end: $code"; test "$code" = 200
+
+      - name: Platform Admin UI login
+        run: |
+          code=$(curl -s -L -o var/admin.html -w '%{http_code}' http://127.0.0.1:8080/adminui/login)
+          echo "Admin UI login: $code"; test "$code" = 200
+          grep -qi 'password' var/admin.html
+
+      - name: Exponential 6 (Legacy) front end
+        run: |
+          code=$(curl -s -o var/legacy_site.html -w '%{http_code}' http://127.0.0.1:8080/legacy_site/)
+          echo "legacy front end: $code"; test "$code" = 200
+
+      - name: Exponential 6 (Legacy) admin login
+        run: |
+          code=$(curl -s -o var/legacy_admin.html -w '%{http_code}' http://127.0.0.1:8080/legacy_admin/user/login)
+          echo "legacy admin login: $code"; test "$code" = 200
+          grep -qi 'password' var/legacy_admin.html
+
+      - name: Logs
+        if: always()
+        run: |
+          tail -n 60 var/server.log || true
+          grep -h 'CRITICAL' var/log/dev.log 2>/dev/null | tail -n 3 | cut -c1-1500 || true
+          tail -n 40 ezpublish_legacy/var/log/error.log ezpublish_legacy/var/site/log/error.log ezpublish_legacy/var/*/log/error.log 2>/dev/null || true
