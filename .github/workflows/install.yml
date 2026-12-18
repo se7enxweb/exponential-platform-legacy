@@ -1,0 +1,134 @@
+name: Install
+
+# Installs Exponential Platform Legacy 2.5 from this checkout on each PHP version and
+# database, as doc/INSTALL.md describes, and proves both kernels answer: the Platform
+# front end and admin login, and the Exponential 6 (Legacy) front end and admin login.
+
+on: [push, pull_request, workflow_dispatch]
+
+jobs:
+  install:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        # PHP 8.0 cannot resolve: se7enxweb/exponential 6.0.12 and later and se7enxweb/ezplatform-richtext 1.1.x need PHP 8.1.
+        php: ['8.1', '8.2', '8.3', '8.4', '8.5', '8.6']
+        db: [mariadb, postgresql, sqlite]
+    env:
+      SYMFONY_ENV: prod
+      SYMFONY_DEBUG: '0'
+      COMPOSER_NO_INTERACTION: '1'
+      COMPOSER_IGNORE_PLATFORM_REQ: 'php+'
+      DATABASE_NAME: exponential
+      DATABASE_USER: exponential
+      DATABASE_PASSWORD: exponential
+      DATABASE_HOST: 127.0.0.1
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: gd, curl, intl, xsl, xml, mbstring, ctype, iconv, zip, fileinfo, pdo_mysql, mysqli, pdo_pgsql, pgsql, pdo_sqlite, sqlite3
+          ini-values: memory_limit=-1, date.timezone=UTC
+          coverage: none
+          tools: composer:v2
+
+      - name: PHP and Composer versions
+        run: |
+          php -v | head -1
+          composer --version
+
+      - name: Start MariaDB
+        if: matrix.db == 'mariadb'
+        run: |
+          docker run -d --name db -p 3306:3306 -e MARIADB_ROOT_PASSWORD=root -e MARIADB_DATABASE=exponential \
+            -e MARIADB_USER=exponential -e MARIADB_PASSWORD=exponential \
+            mariadb:10.11 --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_520_ci
+          for i in $(seq 1 60); do docker exec db mariadb -uroot -proot -e 'select 1' >/dev/null 2>&1 && break; sleep 2; done
+          { echo DATABASE_DRIVER=pdo_mysql; echo DATABASE_PORT=3306; echo DATABASE_CHARSET=utf8mb4; echo INSTALL_TYPE=clean; } >> "$GITHUB_ENV"
+
+      - name: Start PostgreSQL
+        if: matrix.db == 'postgresql'
+        run: |
+          docker run -d --name db -p 5432:5432 -e POSTGRES_USER=exponential -e POSTGRES_PASSWORD=exponential -e POSTGRES_DB=exponential postgres:16
+          for i in $(seq 1 60); do docker exec db pg_isready -U exponential >/dev/null 2>&1 && break; sleep 2; done
+          { echo DATABASE_DRIVER=pdo_pgsql; echo DATABASE_PORT=5432; echo DATABASE_CHARSET=utf8; echo INSTALL_TYPE=clean; } >> "$GITHUB_ENV"
+
+      - name: Use SQLite
+        if: matrix.db == 'sqlite'
+        run: |
+          { echo DATABASE_DRIVER=pdo_sqlite; echo DATABASE_CHARSET=utf8; echo INSTALL_TYPE=exponential-oss; } >> "$GITHUB_ENV"
+
+      - name: Composer install
+        run: |
+          echo "SYMFONY_SECRET=$(php -r 'echo bin2hex(random_bytes(16));')" >> "$GITHUB_ENV"
+          cp app/config/parameters.yml.dist app/config/parameters.yml
+          composer install --no-progress --no-scripts
+          for p in se7enxweb/ezpublish-kernel se7enxweb/exponential se7enxweb/legacy-bridge se7enxweb/symfony se7enxweb/twig se7enxweb/ezplatform-admin-ui doctrine/dbal; do composer show "$p" | grep -E '^versions' | sed "s#^#$p #"; done
+          test -f ezpublish_legacy/index.php
+
+      - name: Install the database (doc/INSTALL.md step 4)
+        run: |
+          php bin/console cache:clear
+          php bin/console ezplatform:install "$INSTALL_TYPE" -vvv
+
+      - name: Legacy kernel, assets and caches (doc/INSTALL.md step 6)
+        run: |
+          php bin/console assets:install --symlink --relative web
+          php bin/console ezpublish:legacy:assets_install --symlink --relative web
+          php bin/console ezpublish:legacybundles:install_extensions
+          php bin/console ezpublish:legacy:script bin/php/ezpgenerateautoloads.php
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '14'
+
+      - name: Front-end assets
+        run: |
+          php bin/console bazinga:js-translation:dump web/assets --merge-domains
+          npm install -g yarn@1
+          yarn install --non-interactive
+          yarn encore production
+          node_modules/.bin/encore production --config-name app
+          php bin/console assetic:dump
+          php bin/console cache:clear
+          php bin/console ezpublish:legacy:script bin/php/ezcache.php --clear-all
+
+      - name: Start the web server
+        run: |
+          php -S 127.0.0.1:8080 -t web web/app.php > var/server.log 2>&1 &
+          for i in $(seq 1 30); do curl -s -o /dev/null http://127.0.0.1:8080/ && break; sleep 1; done
+
+      - name: Platform front end
+        run: |
+          code=$(curl -s -o var/front.html -w '%{http_code}' http://127.0.0.1:8080/)
+          echo "front end: $code"; test "$code" = 200
+          grep -qi '<html' var/front.html
+
+      - name: Platform admin
+        run: |
+          code=$(curl -s -L -o var/admin.html -w '%{http_code}' http://127.0.0.1:8080/admin/login)
+          echo "Platform admin login: $code"; test "$code" = 200
+          grep -qi 'password' var/admin.html
+
+      - name: Exponential 6 (Legacy) front end
+        run: |
+          code=$(curl -s -o var/legacy_site.html -w '%{http_code}' http://127.0.0.1:8080/content/search)
+          echo "legacy front end (legacy fallback of siteaccess site): $code"; test "$code" = 200
+          head -c 600 var/legacy_site.html; echo
+
+      - name: Exponential 6 (Legacy) admin
+        run: |
+          code=$(curl -s -o var/legacy_admin.html -w '%{http_code}' http://127.0.0.1:8080/legacy_admin/user/login)
+          echo "legacy admin login: $code"; test "$code" = 200
+          grep -qi 'password' var/legacy_admin.html
+
+      - name: Logs
+        if: always()
+        run: |
+          tail -n 60 var/server.log || true
+          tail -n 60 var/logs/prod.log 2>/dev/null | cut -c1-600 || true
+          tail -n 60 ezpublish_legacy/var/log/error.log ezpublish_legacy/var/site/log/error.log 2>/dev/null || true
