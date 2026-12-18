@@ -17,3 +17,11 @@ services:
             $projectDir: '%kernel.project_dir%'
         tags:
             - { name: ezplatform.installer, type: exponential-oss }
+
+    # Restores the sequence of ezcontentobject_attribute.id on MySQL, MariaDB and
+    # PostgreSQL, which the kernel's schema file no longer declares (see the class).
+    App\Installer\ContentObjectAttributeIdSubscriber:
+        arguments:
+            $db: '@Doctrine\DBAL\Connection'
+        tags:
+            - { name: kernel.event_subscriber }

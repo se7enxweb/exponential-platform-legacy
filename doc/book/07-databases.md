@@ -228,8 +228,11 @@ SELECT setval('ezcontentobject_id_seq', (SELECT max(id) FROM ezcontentobject));
 Set the driver to `pdo_pgsql` (2.5) or use a `pgsql://` URL (3.x and later); the legacy kernel then runs on
 `eZPostgreSQLDB`. One difference to MySQL matters on fresh installs: the PostgreSQL seed data of the 3.3 kernel
 (`se7enxweb/ezplatform-kernel` v1.3.45, `data/postgresql/cleandata.sql`) creates no tables of its own, so the
-legacy-only tables that the MySQL and SQLite seeds of that kernel add are missing on PostgreSQL. See
-[7.8](#78-which-tables-the-installer-creates) for how to check and add them.
+legacy-only tables that the MySQL and SQLite seeds of that kernel add were missing on PostgreSQL. From the next 3.x
+release on, the `exponential-oss` installer creates them on PostgreSQL from the legacy kernel's
+`kernel/sql/postgresql/kernel_schema.sql`, together with the `pgcrypto` extension whose `digest()` the legacy
+PostgreSQL driver uses for URL aliases. On older installs see [7.8](#78-which-tables-the-installer-creates) for how
+to check and add them.
 
 ## 7.6 SQLite
 
@@ -277,7 +280,7 @@ depends on the line:
 | Line | Platform schema (`schema.yaml` of the kernel) | Legacy-only tables after `exponential-oss` / `clean` |
 |---|---|---|
 | 2.5 | 130 tables, the complete legacy schema (`ezbasket`, `ezcollab_*`, `ezorder`, `ezworkflow*`, `ezpdf_export`, `ezrss_export`, `ezsession`, `ezpending_actions`, `ezinfocollection`, ...) | all present |
-| 3.x | 50 tables | MySQL and SQLite: added by the seed data (73 `CREATE TABLE` in kernel v1.3.45's MySQL and the project's SQLite seed). PostgreSQL: **missing** |
+| 3.x | 50 tables | MySQL and SQLite: added by the seed data (73 `CREATE TABLE` in kernel v1.3.45's MySQL and the project's SQLite seed). PostgreSQL: created by `exponential-oss` from the next 3.x release on, **missing** before |
 | 4.6 | 52 tables | **missing** on every engine (the 4.6 kernel's `CoreInstaller` imports no legacy schema; its MySQL seed creates no tables) |
 | 5.x | 52 tables, renamed to `ibexa_*` | created from `ezpublish_legacy/kernel/sql/<engine>/` by the installer, `IF NOT EXISTS` |
 
