@@ -1,6 +1,8 @@
 default:
     calls:
         error_reporting: -1 # Report all PHP errors
+    formatters:
+        pretty: true
     extensions:
         Behat\MinkExtension:
             base_url: 'http://localhost'
@@ -13,9 +15,12 @@ default:
                 capabilities:
                     extra_capabilities:
                         chromeOptions:
+                            w3c: false
                             args:
                                 - "--window-size=1440,1080"
                                 - "--no-sandbox"
+                                # problem with different iframe host  - https://bugs.chromium.org/p/chromedriver/issues/detail?id=2758
+                                - "--disable-features=site-per-process"
 
         Behat\Symfony2Extension:
             kernel:
@@ -23,7 +28,7 @@ default:
                 path: app/AppKernel.php
                 class: AppKernel
                 env: behat
-                debug: false
+                debug: true
 
         EzSystems\PlatformBehatBundle\ServiceContainer\EzBehatExtension: ~
 

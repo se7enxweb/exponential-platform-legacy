@@ -11,6 +11,8 @@ imports:
 # https://symfony.com/doc/current/best_practices/configuration.html#application-related-configuration
 parameters:
     locale: en
+    # Identifier used to generate the CSRF token. Commenting this line will result in authentication
+    # issues both in AdminUI and REST calls
     ezpublish_rest.csrf_token_intention: authenticate
 
 # Configuration for Database connection, can have several connections used by eZ Repositories in ezplatform.yml
@@ -172,3 +174,7 @@ jms_translation:
 
 fos_js_routing:
     routes_to_expose: ['_ezpublishLocation', 'ez_location_view', 'ez_urlalias']
+
+liip_imagine:
+    # valid drivers options include "gd" or "gmagick" or "imagick"
+    driver: "%liip_imagine_driver%"
