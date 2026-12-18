@@ -73,6 +73,7 @@ jobs:
       - name: Install the database (doc/INSTALL.md step 4)
         run: |
           php bin/console cache:clear
+          if [ "$DATABASE_DRIVER" != pdo_sqlite ]; then php bin/console doctrine:database:create --if-not-exists --connection=default -vvv; fi
           php bin/console ezplatform:install "$INSTALL_TYPE" -vvv
 
       - name: Legacy kernel, assets and caches (doc/INSTALL.md step 6)
