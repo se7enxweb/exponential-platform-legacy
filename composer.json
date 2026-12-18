@@ -33,53 +33,6 @@
         "symfony/stopwatch": "^8.1",
         "symfony/web-profiler-bundle": "^8.1"
     },
-    "repositories": [
-        {
-            "type": "vcs",
-            "url": "https://github.com/se7enxweb/NetgenBirthdayBundle.git",
-            "no-api": true
-        },
-        {
-            "type": "vcs",
-            "url": "https://github.com/se7enxweb/NetgenContentTypeListBundle.git",
-            "no-api": true
-        },
-        {
-            "type": "vcs",
-            "url": "https://github.com/se7enxweb/NetgenEnhancedSelectionBundle.git",
-            "no-api": true
-        },
-        {
-            "type": "vcs",
-            "url": "https://github.com/se7enxweb/ibexa-forms-bundle.git",
-            "no-api": true
-        },
-        {
-            "type": "vcs",
-            "url": "https://github.com/se7enxweb/NetgenOpenGraphBundle.git",
-            "no-api": true
-        },
-        {
-            "type": "vcs",
-            "url": "https://github.com/se7enxweb/NetgenSiteAccessRoutesBundle.git",
-            "no-api": true
-        },
-        {
-            "type": "vcs",
-            "url": "https://github.com/se7enxweb/ibexa-fieldtype-enhanced-link.git",
-            "no-api": true
-        },
-        {
-            "type": "vcs",
-            "url": "https://github.com/se7enxweb/content-browser-ibexa.git",
-            "no-api": true
-        },
-        {
-            "type": "vcs",
-            "url": "https://github.com/se7enxweb/layouts-ibexa.git",
-            "no-api": true
-        }
-    ],
     "config": {
         "allow-plugins": {
             "ibexa/post-install": true,
