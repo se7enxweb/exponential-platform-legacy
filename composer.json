@@ -48,7 +48,8 @@
         "se7enxweb/ez-core-extra-bundle": "3.0.0",
         "se7enxweb/ezplatform-alloyeditor-element-width": "^2.0",
         "se7enxweb/graphql-php": "^0.13.13",
-        "se7enxweb/flysystem": "^1.1.11"
+        "se7enxweb/flysystem": "^1.1.11",
+        "se7enxweb/psr-http-message-bridge": "^2.3.2"
     },
     "require-dev": {
         "symfony/debug-bundle": "5.4.*",
@@ -127,7 +128,9 @@
                     "PKSA-szz8-81wy-3x8z": "CVE-2026-133768 on twig/twig: Fixed in se7enxweb/twig 3.19.2, which backports the upstream fix of Twig 3.31.1 to the 3.19 line (the join filter checks the property allow-list on non-iterable objects).",
                     "PKSA-hjpc-r7p2-zyfx": "CVE-2026-133767 on twig/twig: Fixed in se7enxweb/twig 3.19.2, which backports the upstream fix of Twig 3.31.1 to the 3.19 line (sandbox allow-list and __toString() checks apply to a dynamic embed parent expression).",
                     "PKSA-hs2m-ms65-2zgg": "CVE-2026-133771 on twig/twig: Fixed in se7enxweb/twig 3.19.2, which backports the upstream fix of Twig 3.31.0 to the 3.19 line (a variable named like a macro import alias of another scope is autoescaped).",
-                    "PKSA-k9x8-rxqp-rkb4": "CVE-2026-133772 on twig/twig: Fixed in se7enxweb/twig 3.19.2, which backports the upstream fix of Twig 3.31.0 to the 3.19 line (the non-selected branch of a guard tag no longer registers its parent, blocks and macros)."
+                    "PKSA-k9x8-rxqp-rkb4": "CVE-2026-133772 on twig/twig: Fixed in se7enxweb/twig 3.19.2, which backports the upstream fix of Twig 3.31.0 to the 3.19 line (the non-selected branch of a guard tag no longer registers its parent, blocks and macros).",
+                    "PKSA-q25n-5mw6-kn7b": "CVE-2026-149647 on symfony/psr-http-message-bridge: Fixed in se7enxweb/psr-http-message-bridge 2.3.2, which backports the upstream fix of 6.4.53 to the 2.3 line it replaces symfony/psr-http-message-bridge with (PsrHttpFactory encodes a # of the query string as %23, and HttpFoundationFactory builds the query string from the query params when they differ from the URI, so a # cannot bypass UriSigner or poison HttpCache).",
+                    "PKSA-ybnc-wbff-gtp5": "CVE-2026-149648 on symfony/psr-http-message-bridge: Fixed in se7enxweb/psr-http-message-bridge 2.3.2, which backports the upstream fix of 6.4.53 to the 2.3 line it replaces symfony/psr-http-message-bridge with (header names with an underscore are ignored, with their copies in the HTTP_* server parameters and in CONTENT_TYPE and CONTENT_LENGTH)."
                 }
             }
         },
@@ -175,7 +178,9 @@
                 "PKSA-szz8-81wy-3x8z": "CVE-2026-133768 on twig/twig: Fixed in se7enxweb/twig 3.19.2, which backports the upstream fix of Twig 3.31.1 to the 3.19 line (the join filter checks the property allow-list on non-iterable objects).",
                 "PKSA-hjpc-r7p2-zyfx": "CVE-2026-133767 on twig/twig: Fixed in se7enxweb/twig 3.19.2, which backports the upstream fix of Twig 3.31.1 to the 3.19 line (sandbox allow-list and __toString() checks apply to a dynamic embed parent expression).",
                 "PKSA-hs2m-ms65-2zgg": "CVE-2026-133771 on twig/twig: Fixed in se7enxweb/twig 3.19.2, which backports the upstream fix of Twig 3.31.0 to the 3.19 line (a variable named like a macro import alias of another scope is autoescaped).",
-                "PKSA-k9x8-rxqp-rkb4": "CVE-2026-133772 on twig/twig: Fixed in se7enxweb/twig 3.19.2, which backports the upstream fix of Twig 3.31.0 to the 3.19 line (the non-selected branch of a guard tag no longer registers its parent, blocks and macros)."
+                "PKSA-k9x8-rxqp-rkb4": "CVE-2026-133772 on twig/twig: Fixed in se7enxweb/twig 3.19.2, which backports the upstream fix of Twig 3.31.0 to the 3.19 line (the non-selected branch of a guard tag no longer registers its parent, blocks and macros).",
+                "PKSA-q25n-5mw6-kn7b": "CVE-2026-149647 on symfony/psr-http-message-bridge: Fixed in se7enxweb/psr-http-message-bridge 2.3.2, which backports the upstream fix of 6.4.53 to the 2.3 line it replaces symfony/psr-http-message-bridge with (PsrHttpFactory encodes a # of the query string as %23, and HttpFoundationFactory builds the query string from the query params when they differ from the URI, so a # cannot bypass UriSigner or poison HttpCache).",
+                "PKSA-ybnc-wbff-gtp5": "CVE-2026-149648 on symfony/psr-http-message-bridge: Fixed in se7enxweb/psr-http-message-bridge 2.3.2, which backports the upstream fix of 6.4.53 to the 2.3 line it replaces symfony/psr-http-message-bridge with (header names with an underscore are ignored, with their copies in the HTTP_* server parameters and in CONTENT_TYPE and CONTENT_LENGTH)."
             }
         }
     },
