@@ -2,7 +2,7 @@
     "name": "se7enxweb/exponential-platform-legacy",
     "type": "project",
     "license": "(GPL-2.0-or-later or proprietary)",
-    "description": "A project skeleton for installing 7x Exponential Platform Legacy (Platform v5; Open Source)",
+    "description": "A project skeleton for installing 7x Exponential Platform Legacy (Platform v5; Open Source; PHP 8.3 to 8.6)",
     "require": {
         "php": ">=8.3",
         "ext-ctype": "*",
