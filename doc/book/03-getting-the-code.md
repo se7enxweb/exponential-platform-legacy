@@ -109,7 +109,7 @@ A tilde with all four positions (`~2.5.0.3`) allows the last position to grow an
 
 The 3.x, 4.6.x and 5.x skeletons set `"minimum-stability": "dev"`: even when you create the project from a stable tag,
 some of its dependencies are development branches (`se7enxweb/exponential-platform-dxp 4.6.x-LB-dev` and `dev-5.x-LB`,
-the legacy kernel `dev-main` through LegacyBridge 4 and 5, `se7enxweb/symfony 5.4.x-dev` on 3.x). Two installs of the
+the legacy kernel `dev-main` through LegacyBridge 4 and 5, `se7enxweb/synergy 5.4.x-dev` on 3.x). Two installs of the
 same tag on different days can therefore resolve to different commits of those packages. Keep the `composer.lock` your
 first install writes (section 3.8) to make later installs repeatable.
 

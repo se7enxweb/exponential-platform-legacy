@@ -24,7 +24,7 @@ jobs:
         # PHP 8.6 is not in the matrix yet: it warns about a SessionHandlerInterface
         # class without create_sid(), and in a debug kernel that warning stops the
         # container build. Both the Legacy Bridge 3 session proxy and the session
-        # handlers of Symfony 5.4 (se7enxweb/symfony) need the method first.
+        # handlers of Symfony 5.4 (se7enxweb/synergy) need the method first.
         php: ['8.0', '8.1', '8.2', '8.3', '8.4', '8.5']
         db: [sqlite, mariadb, postgresql]
     env:
@@ -70,7 +70,7 @@ jobs:
         run: |
           echo "APP_SECRET=$(php -r 'echo bin2hex(random_bytes(16));')" >> .env.local
           composer install --no-progress
-          for p in se7enxweb/legacy-bridge se7enxweb/exponential se7enxweb/ezplatform-kernel se7enxweb/oss se7enxweb/twig se7enxweb/symfony se7enxweb/doctrine-dbal-schema doctrine/dbal; do composer show "$p" 2>/dev/null | grep -E '^versions' | sed "s#^#$p #"; done
+          for p in se7enxweb/legacy-bridge se7enxweb/exponential se7enxweb/ezplatform-kernel se7enxweb/oss se7enxweb/twig se7enxweb/synergy se7enxweb/doctrine-dbal-schema doctrine/dbal; do composer show "$p" 2>/dev/null | grep -E '^versions' | sed "s#^#$p #"; done
           test -f ezpublish_legacy/index.php
 
       - name: Install the database
