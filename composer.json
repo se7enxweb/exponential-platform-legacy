@@ -1,6 +1,8 @@
 {
+    "name": "se7enxweb/exponential-platform-legacy",
     "type": "project",
-    "license": "proprietary",
+    "license": "(GPL-2.0-or-later or proprietary)",
+    "description": "A project skeleton for installing 7x Exponential Platform Legacy 4.6 (Platform v4 with the Legacy Bridge; PHP 8.0 to 8.5; Open Source)",
     "require": {
         "php": "^7.4 || ^8.0 || ^8.1 || ^8.2 || ^8.3 || ^8.4 || ^8.5",
         "ext-ctype": "*",
@@ -25,7 +27,7 @@
         "symfony/flex": "^1.21 || ^2",
         "symfony/runtime": "^5.3",
         "se7enxweb/information-collection-bundle": "^3.0.1",
-        "se7enxweb/twig": "~3.11.4 || ~3.19.1",
+        "se7enxweb/twig": "~3.11.5 || ~3.19.2",
         "se7enxweb/layouts-core": "~1.4.14",
         "se7enxweb/content-browser": "^1.4.2@stable",
         "se7enxweb/ibexa-site-api": "~6.2.6",
@@ -74,7 +76,14 @@
                     "PKSA-8zx5-v2nz-58pb": "CVE-2026-49981 on twig/twig: Fixed in se7enxweb/twig 3.11.4, which backports the upstream fix of Twig 3.27.0 to the 3.11 line (compiled templates check the allow-lists on every render; GitHub advisory for the same issue as CVE-2026-46636). Also: CVE-2026-49981 on twig/twig: Fixed in se7enxweb/twig 3.19.1, which backports the upstream fix of Twig 3.27.0 to the 3.19 line (compiled templates check the allow-lists on every render; GitHub advisory for the same issue as CVE-2026-46636).",
                     "PKSA-xwpn-zs9j-6wy5": "GHSA-r7cg-qjjm-xhqq on webonyx/graphql-php: Fixed in se7enxweb/graphql-php 14.11.11, which backports the upstream fix of 15.32.3 to the 14.11 line it replaces webonyx/graphql-php with (the parser bounds the nesting of selection sets, value literals and type references to 256 levels).",
                     "PKSA-sf9j-1gs7-xzvx": "GHSA-fc86-6rv6-2jpm on webonyx/graphql-php: Fixed in se7enxweb/graphql-php 14.11.11, which backports the upstream fix of 15.32.2 to the 14.11 line it replaces webonyx/graphql-php with (OverlappingFieldsCanBeMerged stops after 100000 field comparisons per document).",
-                    "PKSA-7h5p-prw9-w5nr": "CVE-2026-40476 on webonyx/graphql-php: Fixed in se7enxweb/graphql-php 14.11.11, which backports the upstream fix of 15.31.5 to the 14.11 line it replaces webonyx/graphql-php with (OverlappingFieldsCanBeMerged compares structurally identical fields once)."
+                    "PKSA-7h5p-prw9-w5nr": "CVE-2026-40476 on webonyx/graphql-php: Fixed in se7enxweb/graphql-php 14.11.11, which backports the upstream fix of 15.31.5 to the 14.11 line it replaces webonyx/graphql-php with (OverlappingFieldsCanBeMerged compares structurally identical fields once).",
+                    "PKSA-tfq6-ydd8-dhbf": "CVE-2026-133764 on twig/twig: Fixed in se7enxweb/twig 3.11.5 and 3.19.2, which backport the upstream fix of Twig 3.31.1 (sandbox __toString() policy bypass via the input of custom tests).",
+                    "PKSA-v6ry-d7gg-9dnc": "CVE-2026-133770 on twig/twig: Fixed in se7enxweb/twig 3.11.5 and 3.19.2, which backport the upstream fix of Twig 3.31.1 (sandboxed templates can no longer rewrite application-owned Markup objects through their constructor).",
+                    "PKSA-szz8-81wy-3x8z": "CVE-2026-133768 on twig/twig: Fixed in se7enxweb/twig 3.11.5 and 3.19.2, which backport the upstream fix of Twig 3.31.1 (the join filter checks the property allow-list on non-iterable objects).",
+                    "PKSA-hjpc-r7p2-zyfx": "CVE-2026-133767 on twig/twig: Fixed in se7enxweb/twig 3.11.5 and 3.19.2, which backport the upstream fix of Twig 3.31.1 (sandbox allow-list and __toString() checks apply to a dynamic embed parent expression).",
+                    "PKSA-hs2m-ms65-2zgg": "CVE-2026-133771 on twig/twig: Fixed in se7enxweb/twig 3.11.5 and 3.19.2, which backport the upstream fix of Twig 3.31.0 (a variable named like a macro import alias of another scope is autoescaped).",
+                    "PKSA-k9x8-rxqp-rkb4": "CVE-2026-133772 on twig/twig: Fixed in se7enxweb/twig 3.19.2, which backports the upstream fix of Twig 3.31.0 (the non-selected branch of a guard tag no longer registers its parent, blocks and macros). The 3.11 line has no guard tag (added in Twig 3.15) and is not affected.",
+                    "PKSA-gxrx-sxdy-684f": "GHSA-g3gx-p6xp-9gxq on lcobucci/jwt: Not fixable on PHP 7.4 to 8.1, where lexik/jwt-authentication-bundle 2.x can only use lcobucci/jwt 3.x or 4.x and the fixed 5.6.2 needs PHP 8.2. The fault makes ECDSA verify() throw on a correctly-sized signature whose R or S has 17 or more leading zero bytes: verification fails closed (an exception, never an accepted token), and it is reached only when JWT authentication is switched on with an ECDSA algorithm (the lexik default is RS256 with key files; JWT authentication is off by default). On PHP 8.2 and later Composer installs the fixed 5.x line and this entry has no effect."
                 }
             }
         },
@@ -100,7 +109,14 @@
                 "PKSA-8zx5-v2nz-58pb": "CVE-2026-49981 on twig/twig: Fixed in se7enxweb/twig 3.11.4, which backports the upstream fix of Twig 3.27.0 to the 3.11 line (compiled templates check the allow-lists on every render; GitHub advisory for the same issue as CVE-2026-46636). Also: CVE-2026-49981 on twig/twig: Fixed in se7enxweb/twig 3.19.1, which backports the upstream fix of Twig 3.27.0 to the 3.19 line (compiled templates check the allow-lists on every render; GitHub advisory for the same issue as CVE-2026-46636).",
                 "PKSA-xwpn-zs9j-6wy5": "GHSA-r7cg-qjjm-xhqq on webonyx/graphql-php: Fixed in se7enxweb/graphql-php 14.11.11, which backports the upstream fix of 15.32.3 to the 14.11 line it replaces webonyx/graphql-php with (the parser bounds the nesting of selection sets, value literals and type references to 256 levels).",
                 "PKSA-sf9j-1gs7-xzvx": "GHSA-fc86-6rv6-2jpm on webonyx/graphql-php: Fixed in se7enxweb/graphql-php 14.11.11, which backports the upstream fix of 15.32.2 to the 14.11 line it replaces webonyx/graphql-php with (OverlappingFieldsCanBeMerged stops after 100000 field comparisons per document).",
-                "PKSA-7h5p-prw9-w5nr": "CVE-2026-40476 on webonyx/graphql-php: Fixed in se7enxweb/graphql-php 14.11.11, which backports the upstream fix of 15.31.5 to the 14.11 line it replaces webonyx/graphql-php with (OverlappingFieldsCanBeMerged compares structurally identical fields once)."
+                "PKSA-7h5p-prw9-w5nr": "CVE-2026-40476 on webonyx/graphql-php: Fixed in se7enxweb/graphql-php 14.11.11, which backports the upstream fix of 15.31.5 to the 14.11 line it replaces webonyx/graphql-php with (OverlappingFieldsCanBeMerged compares structurally identical fields once).",
+                "PKSA-tfq6-ydd8-dhbf": "CVE-2026-133764 on twig/twig: Fixed in se7enxweb/twig 3.11.5 and 3.19.2, which backport the upstream fix of Twig 3.31.1 (sandbox __toString() policy bypass via the input of custom tests).",
+                "PKSA-v6ry-d7gg-9dnc": "CVE-2026-133770 on twig/twig: Fixed in se7enxweb/twig 3.11.5 and 3.19.2, which backport the upstream fix of Twig 3.31.1 (sandboxed templates can no longer rewrite application-owned Markup objects through their constructor).",
+                "PKSA-szz8-81wy-3x8z": "CVE-2026-133768 on twig/twig: Fixed in se7enxweb/twig 3.11.5 and 3.19.2, which backport the upstream fix of Twig 3.31.1 (the join filter checks the property allow-list on non-iterable objects).",
+                "PKSA-hjpc-r7p2-zyfx": "CVE-2026-133767 on twig/twig: Fixed in se7enxweb/twig 3.11.5 and 3.19.2, which backport the upstream fix of Twig 3.31.1 (sandbox allow-list and __toString() checks apply to a dynamic embed parent expression).",
+                "PKSA-hs2m-ms65-2zgg": "CVE-2026-133771 on twig/twig: Fixed in se7enxweb/twig 3.11.5 and 3.19.2, which backport the upstream fix of Twig 3.31.0 (a variable named like a macro import alias of another scope is autoescaped).",
+                "PKSA-k9x8-rxqp-rkb4": "CVE-2026-133772 on twig/twig: Fixed in se7enxweb/twig 3.19.2, which backports the upstream fix of Twig 3.31.0 (the non-selected branch of a guard tag no longer registers its parent, blocks and macros). The 3.11 line has no guard tag (added in Twig 3.15) and is not affected.",
+                "PKSA-gxrx-sxdy-684f": "GHSA-g3gx-p6xp-9gxq on lcobucci/jwt: Not fixable on PHP 7.4 to 8.1, where lexik/jwt-authentication-bundle 2.x can only use lcobucci/jwt 3.x or 4.x and the fixed 5.6.2 needs PHP 8.2. The fault makes ECDSA verify() throw on a correctly-sized signature whose R or S has 17 or more leading zero bytes: verification fails closed (an exception, never an accepted token), and it is reached only when JWT authentication is switched on with an ECDSA algorithm (the lexik default is RS256 with key files; JWT authentication is off by default). On PHP 8.2 and later Composer installs the fixed 5.x line and this entry has no effect."
             }
         }
     },

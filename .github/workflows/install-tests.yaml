@@ -1,0 +1,193 @@
+name: Install tests
+
+# Creates a project from this branch the way the README does (composer
+# create-project, here from the checkout), installs the database with the
+# project's own install command, serves it with PHP's built-in server and
+# checks both kernels: the Platform front page and admin login, and the
+# Exponential 6 (Legacy) front siteaccess and admin login. Runs on every
+# PHP version the line installs on and every database; no job is allowed
+# to fail.
+
+on:
+    pull_request:
+    push:
+        branches:
+            - '4.6.x'
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+concurrency:
+    group: install-tests-${{ github.ref }}
+    cancel-in-progress: true
+
+env:
+    COMPOSER_NO_INTERACTION: 1
+    COMPOSER_MEMORY_LIMIT: -1
+
+jobs:
+    install:
+        name: PHP ${{ matrix.php }}, ${{ matrix.database }}
+        runs-on: ubuntu-latest
+        timeout-minutes: 75
+        strategy:
+            fail-fast: false
+            matrix:
+                # PHP 8.6 cannot install this line yet: Exponential Layouts 1.4
+                # (se7enxweb/layouts-core) requires ezyang/htmlpurifier, and every
+                # release of it (up to 4.19.1) declares PHP ~8.5.0 at most.
+                php: ['8.0', '8.1', '8.2', '8.3', '8.4', '8.5']
+                database: [sqlite, mariadb, postgresql]
+        steps:
+            - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+              with:
+                  path: package
+
+            - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+              with:
+                  repository: se7enxweb/gh-workflows
+                  ref: main
+                  path: .gh-workflows
+                  sparse-checkout: actions/exponential-browser-tests
+
+            - name: Setup PHP
+              uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240 # 2.37.2
+              with:
+                  php-version: ${{ matrix.php }}
+                  coverage: none
+                  extensions: gd, intl, xsl, curl, mbstring, zip, sodium, pdo_sqlite, sqlite3, pdo_mysql, mysqli, pdo_pgsql, pgsql
+                  ini-values: memory_limit=-1, date.timezone=UTC
+                  tools: composer:v2
+
+            - name: PHP version
+              run: |
+                  php -r 'echo "PHP_VERSION=", PHP_VERSION, PHP_EOL;'
+                  composer --version
+
+            - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+              with:
+                  node-version: '20'
+
+            - name: Composer authentication
+              run: composer config -g github-oauth.github.com "${{ github.token }}"
+
+            - name: Start MariaDB
+              if: matrix.database == 'mariadb'
+              run: |
+                  docker run -d --name exponential-db -p 3306:3306 \
+                      -e MARIADB_ROOT_PASSWORD=root -e MARIADB_DATABASE=exponential mariadb:11.4 \
+                      --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_520_ci
+                  # The image first runs a temporary server without networking; only the
+                  # final server answers over TCP with the root password.
+                  for i in $(seq 1 90); do
+                      docker exec exponential-db mariadb -h127.0.0.1 -uroot -proot -e 'SELECT 1' >/dev/null 2>&1 && break
+                      sleep 2
+                  done
+                  docker exec exponential-db mariadb -h127.0.0.1 -uroot -proot -e 'SELECT VERSION()'
+
+            - name: Start PostgreSQL
+              if: matrix.database == 'postgresql'
+              run: |
+                  docker run -d --name exponential-db -p 5432:5432 \
+                      -e POSTGRES_USER=exponential -e POSTGRES_PASSWORD=exponential -e POSTGRES_DB=exponential postgres:16
+                  for i in $(seq 1 90); do
+                      docker exec exponential-db psql -h127.0.0.1 -Uexponential -c 'SELECT 1' >/dev/null 2>&1 && break
+                      sleep 2
+                  done
+                  docker exec exponential-db psql -h127.0.0.1 -Uexponential -c 'SELECT version()'
+
+            - name: Create the project (composer create-project)
+              run: |
+                  name=$(jq -r .name package/composer.json)
+                  version=4.6.x-dev
+                  repo=$(jq -nc --arg url "$GITHUB_WORKSPACE/package" --arg n "$name" --arg v "$version" \
+                         '{type: "path", url: $url, options: {symlink: false, versions: {($n): $v}}}')
+                  echo "Creating ${name}:${version} from the checkout"
+                  composer create-project "$name" project "$version" --repository="$repo" --no-progress
+                  cd project
+                  composer show | grep -E '^(se7enxweb/(legacy-bridge|exponential|exponential-legacy-installer|exponential-platform-dxp|exponential-platform-dxp-core|exponential-platform-dxp-php-floor|twig|site-legacy-bundle|tagsbundle)|symfony/framework-bundle|doctrine/dbal) ' || true
+                  test -f ezpublish_legacy/index.php
+
+            - name: Configure the environment
+              working-directory: project
+              env:
+                  DATABASE: ${{ matrix.database }}
+              run: |
+                  case "$DATABASE" in
+                      mariadb) url='mysql://root:root@127.0.0.1:3306/exponential?serverVersion=mariadb-11.4.0&charset=utf8mb4' ;;
+                      postgresql) url='postgresql://exponential:exponential@127.0.0.1:5432/exponential?serverVersion=16&charset=utf8' ;;
+                      *) url='sqlite:///%kernel.project_dir%/var/data_%kernel.environment%.db' ;;
+                  esac
+                  {
+                      echo "APP_ENV=prod"
+                      echo "APP_DEBUG=0"
+                      echo "APP_SECRET=$(openssl rand -hex 32)"
+                      echo "DATABASE_URL=\"${url}\""
+                      echo "MESSENGER_TRANSPORT_DSN=sync://"
+                      echo "SEARCH_ENGINE=legacy"
+                  } > .env.local
+
+            - name: Install the database (README, step 3)
+              working-directory: project
+              run: php bin/console exponential:install --no-interaction exponential-oss
+
+            - name: Build assets (README, steps 5 to 7)
+              working-directory: project
+              run: |
+                  php bin/console assets:install --symlink --relative public
+                  php bin/console ezpublish:legacy:assets_install --symlink --relative public
+                  php bin/console ezpublish:legacybundles:install_extensions --relative
+                  php bin/console ezpublish:legacy:script bin/php/ezpgenerateautoloads.php
+                  corepack enable || true
+                  yarn install --non-interactive --network-timeout 600000
+                  if jq -e '.scripts["ibexa:build"]' package.json >/dev/null; then yarn ibexa:build; fi
+                  if jq -e '.scripts.build' package.json >/dev/null; then yarn build; fi
+                  php bin/console cache:clear
+                  php bin/console ezpublish:legacy:script bin/php/ezcache.php --clear-all
+
+            - name: Start the web server
+              working-directory: project
+              run: |
+                  nohup php -S 127.0.0.1:8000 -t public "$GITHUB_WORKSPACE/.gh-workflows/actions/exponential-browser-tests/router.php" > var/php-server.log 2>&1 &
+                  for i in $(seq 1 60); do
+                      curl -s -o /dev/null http://127.0.0.1:8000/ && break
+                      sleep 2
+                  done
+
+            - name: HTTP checks (both kernels)
+              working-directory: project
+              run: |
+                  set -u
+                  base=http://127.0.0.1:8000
+                  fail=0
+                  check() { # name, path, file, pattern
+                      code=$(curl -s -o "var/$3" -w '%{http_code}' "$base$2")
+                      echo "$1 ($2): HTTP $code"
+                      [ "$code" = 200 ] || { echo "::error::$1 ($2) answered HTTP $code"; fail=1; return; }
+                      if [ -n "$4" ]; then grep -qi "$4" "var/$3" || { echo "::error::$1 ($2) has no $4"; fail=1; }; fi
+                  }
+                  check 'Platform front page' / front.html ''
+                  check 'Platform admin login' /admin/login admin-login.html 'name="_username"'
+                  check 'Legacy front siteaccess' /legacy_site/ legacy-site.html ''
+                  check 'Legacy admin login' /legacy_admin/user/login legacy-admin-login.html 'password'
+                  exit $fail
+
+            - name: Install Chromium
+              working-directory: .gh-workflows/actions/exponential-browser-tests
+              run: |
+                  npm init -y >/dev/null
+                  npm install --no-audit --no-fund playwright@1.48.2
+                  npx playwright install --with-deps chromium
+
+            - name: Administrator sign-in (Chromium)
+              working-directory: .gh-workflows/actions/exponential-browser-tests
+              run: node smoke.mjs http://127.0.0.1:8000 /admin/login admin publish "$GITHUB_WORKSPACE/screenshots"
+
+            - name: Logs on failure
+              if: failure()
+              run: |
+                  tail -n 100 project/var/php-server.log 2>/dev/null || true
+                  tail -n 200 project/var/log/*.log 2>/dev/null | cut -c1-600 || true
+                  tail -n 80 project/ezpublish_legacy/var/log/*.log project/ezpublish_legacy/var/*/log/*.log 2>/dev/null || true
+                  for f in front admin-login legacy-site legacy-admin-login; do echo "== $f"; head -c 2000 "project/var/$f.html" 2>/dev/null || true; echo; done
