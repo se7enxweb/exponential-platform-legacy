@@ -21,7 +21,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php: ['8.0', '8.1', '8.2', '8.3', '8.4', '8.5', '8.6']
+        # PHP 8.6 is not in the matrix yet: it warns about a SessionHandlerInterface
+        # class without create_sid(), and in a debug kernel that warning stops the
+        # container build. Both the Legacy Bridge 3 session proxy and the session
+        # handlers of Symfony 5.4 (se7enxweb/symfony) need the method first.
+        php: ['8.0', '8.1', '8.2', '8.3', '8.4', '8.5']
         db: [sqlite, mariadb, postgresql]
     env:
       APP_ENV: dev
