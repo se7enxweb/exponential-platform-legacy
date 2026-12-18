@@ -164,9 +164,9 @@ php bin/console ezpublish:legacy:assets_install --symlink --relative web       #
 php bin/console ezpublish:legacybundles:install_extensions
 php bin/console ezpublish:legacy:script bin/php/ezpgenerateautoloads.php     # legacy autoloads
 
+php bin/console bazinga:js-translation:dump web/assets --merge-domains         # first: the Encore build reads web/assets/translations
 nvm use 14 && yarn install && yarn encore production                          # web/assets/build, web/assets/ezplatform/build
 node_modules/.bin/encore production --config-name app                         # the project's SCSS, web/assets/app
-php bin/console bazinga:js-translation:dump web/assets --merge-domains
 php bin/console assetic:dump --env=prod
 
 php bin/console --env=prod cache:clear

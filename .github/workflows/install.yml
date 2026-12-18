@@ -73,7 +73,7 @@ jobs:
       - name: Install the database (doc/INSTALL.md step 4)
         run: |
           php bin/console cache:clear
-          php bin/console ezplatform:install "$INSTALL_TYPE"
+          php bin/console ezplatform:install "$INSTALL_TYPE" -vvv
 
       - name: Legacy kernel, assets and caches (doc/INSTALL.md step 6)
         run: |
@@ -88,11 +88,11 @@ jobs:
 
       - name: Front-end assets
         run: |
+          php bin/console bazinga:js-translation:dump web/assets --merge-domains
           npm install -g yarn@1
           yarn install --non-interactive
           yarn encore production
           node_modules/.bin/encore production --config-name app
-          php bin/console bazinga:js-translation:dump web/assets --merge-domains
           php bin/console assetic:dump
           php bin/console cache:clear
           php bin/console ezpublish:legacy:script bin/php/ezcache.php --clear-all
