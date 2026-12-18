@@ -58,7 +58,72 @@ final class ExponentialOssInstaller extends CoreInstaller
         }
 
         parent::importData();
+
+        if ($this->db->getDatabasePlatform()->getName() === 'postgresql') {
+            $this->createLegacyPostgreSqlSchema();
+        }
+
         $this->allowLoginToLegacySiteaccesses();
+    }
+
+    /**
+     * The PostgreSQL seed data of the kernel creates none of the tables that only
+     * the legacy kernel uses (ezbasket, ezoperation_memento, ezworkflow*, ...),
+     * which the MySQL and SQLite seeds do create, and the legacy kernel's
+     * PostgreSQL driver hashes URL aliases with digest() from pgcrypto. Without
+     * both, the Exponential 6 (Legacy) kernel fails to publish content on
+     * PostgreSQL. Creates pgcrypto and every table of the legacy kernel's
+     * PostgreSQL schema that does not exist yet, with its sequences, indexes and
+     * primary key; tables the Platform schema already created are left alone.
+     */
+    private function createLegacyPostgreSqlSchema(): void
+    {
+        $file = $this->projectDir . '/ezpublish_legacy/kernel/sql/postgresql/kernel_schema.sql';
+        if (!is_readable($file)) {
+            throw new \RuntimeException("The legacy kernel's PostgreSQL schema $file is missing; run composer install first.");
+        }
+
+        $this->db->exec('CREATE EXTENSION IF NOT EXISTS pgcrypto');
+
+        $existing = array_map('strtolower', $this->db->getSchemaManager()->listTableNames());
+        $statements = array_filter(array_map('trim', explode(';', (string)file_get_contents($file))));
+
+        $sequences = $tables = $rest = [];
+        foreach ($statements as $statement) {
+            if (preg_match('/^CREATE SEQUENCE (\w+)/', $statement, $m)) {
+                $sequences[$m[1]] = preg_replace('/^CREATE SEQUENCE /', 'CREATE SEQUENCE IF NOT EXISTS ', $statement);
+            } elseif (preg_match('/^CREATE TABLE (\w+)/', $statement, $m)) {
+                $tables[$m[1]] = $statement;
+            } elseif (preg_match('/^(?:CREATE (?:UNIQUE )?INDEX \w+ ON|ALTER TABLE ONLY) (\w+)/', $statement, $m)) {
+                $rest[] = [$m[1], $statement];
+            }
+        }
+
+        $missing = array_diff_key($tables, array_flip($existing));
+        $queries = [];
+        foreach ($missing as $table => $create) {
+            preg_match_all("/nextval\\('(\\w+)'/", $create, $m);
+            foreach ($m[1] as $sequence) {
+                if (isset($sequences[$sequence])) {
+                    $queries[] = $sequences[$sequence];
+                }
+            }
+            $queries[] = $create;
+        }
+        foreach ($rest as [$table, $statement]) {
+            if (isset($missing[$table])) {
+                $queries[] = $statement;
+            }
+        }
+
+        $this->output->writeln(sprintf(
+            '<info>Creating %d legacy kernel tables missing on PostgreSQL (%d queries)</info>',
+            count($missing),
+            count($queries)
+        ));
+        foreach ($queries as $query) {
+            $this->db->exec($query);
+        }
     }
 
     /**
