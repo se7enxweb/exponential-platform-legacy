@@ -27,7 +27,7 @@ doctrine:
                 user: '%database_user%'
                 password: '%database_password%'
                 charset: '%database_charset%'
-                # Only used with pdo_sqlite driver; ignored by MySQL/PostgreSQL
+                # Only used with the pdo_sqlite driver; app/config/env/generic.php empties it for other drivers
                 path: '%database_path%'
     orm:
         auto_generate_proxy_classes: '%kernel.debug%'

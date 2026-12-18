@@ -80,3 +80,18 @@ if ($value = getenv('SESSION_SAVE_PATH')) {
 if ($value = getenv('DATABASE_PATH')) {
     $container->setParameter('database_path', $value);
 }
+
+// The connection's path is only for SQLite. doctrine:database:create, which ezplatform:install runs, takes a set
+// path as the name of the database to create, also with MySQL, MariaDB and PostgreSQL, and then fails with
+// "CREATE DATABASE /…/var/data_prod.db". For every other driver the path is left empty.
+$databaseDriver = getenv('DATABASE_DRIVER');
+if ($databaseDriver === false || $databaseDriver === '') {
+    $configured = $container->getParameter('database_driver');
+    if (is_string($configured) && strpos($configured, '%env(') === 0 && $container->hasParameter('env(DATABASE_DRIVER)')) {
+        $configured = $container->getParameter('env(DATABASE_DRIVER)');
+    }
+    $databaseDriver = is_string($configured) ? $configured : '';
+}
+if ($databaseDriver !== 'pdo_sqlite') {
+    $container->setParameter('database_path', null);
+}
