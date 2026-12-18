@@ -1,7 +1,7 @@
 # Exponential Platform Legacy: short installation guide
 
 This is the quick start. It installs the **2.5 line** (this branch, `master`: Symfony 3.4, platform kernel
-`se7enxweb/ezpublish-kernel ~7.5.42`, LegacyBridge 2.x, the Exponential 6 legacy kernel in `ezpublish_legacy/`) and
+`se7enxweb/ezpublish-kernel ~7.5.43`, LegacyBridge 2.x, the Exponential 6 legacy kernel in `ezpublish_legacy/`) and
 points to the chapter of [the book](book/README.md) that explains each step. For the 3.3, 4.6 and 5 lines, follow the
 book's [chapter 4.13](book/04-installing.md#413-the-whole-install-per-line) instead.
 
@@ -9,7 +9,7 @@ book's [chapter 4.13](book/04-installing.md#413-the-whole-install-per-line) inst
 
 | | 2.5 line |
 |---|---|
-| PHP | 8.0 or later (the skeleton says `^7.1.3 \|\| ^8.0`; the legacy kernel `se7enxweb/exponential ^6.0.12` needs 8.0: on PHP 8.0 Composer installs its 6.0.x line, 6.0.15, on 8.1 and later its newest release, see below), with `curl`, `intl`, `mbstring`, `pdo` plus the PDO driver of your database, `xml`, `xsl`, `zip`, `fileinfo`, `gd` or `imagick`; for SQLite both `pdo_sqlite` and `sqlite3` |
+| PHP | 8.1 to 8.6 (tested; the skeleton says `^7.1.3 \|\| ^8.0` and the legacy kernel `se7enxweb/exponential ^6.0.12` needs 8.1, see below), with `curl`, `intl`, `mbstring`, `pdo` plus the PDO driver of your database, `xml`, `xsl`, `zip`, `fileinfo`, `gd` or `imagick`; for SQLite both `pdo_sqlite` and `sqlite3` |
 | `memory_limit` | 256M at least; both kernels run in one process |
 | `date.timezone` | set in `php.ini` |
 | Database | MySQL 5.7+ / MariaDB 10.0+ (`utf8mb4`), PostgreSQL 9.5+, or SQLite 3.35+ for development and tests |
@@ -28,11 +28,11 @@ cd exponential_website
 ```
 
 **`--ignore-platform-req=php+` is needed on every PHP version**, for `create-project`, `install` and `update` alike
-(or set it once in the shell: `export COMPOSER_IGNORE_PLATFORM_REQ=php+`). The legacy kernel needs PHP 8.0 or later,
+(or set it once in the shell: `export COMPOSER_IGNORE_PLATFORM_REQ=php+`). The legacy kernel needs PHP 8.1 or later,
 while packages this line depends on still declare an upper bound below PHP 8: `friendsofsymfony/http-cache-bundle` 1.3
 (through `se7enxweb/ezplatform-http-cache` 0.9 and the platform kernel) and `overblog/graphiql-bundle` 0.1 say
 `^5.4 || ^7.0`, several others `^7.1`. Without the switch Composer stops on PHP 8 with "your php version (8.x...) does
-not satisfy that requirement", and on PHP 7.4 because the legacy kernel needs 8.0. The `+` ignores only those upper
+not satisfy that requirement", and on PHP 8.0 and older because the legacy kernel needs 8.1. The `+` ignores only those upper
 bounds: a PHP older than a package's minimum is still refused, and the extension checks still run. Do not use the
 broader `--ignore-platform-reqs`.
 
@@ -61,12 +61,11 @@ Guzzle 6, for which no fixed release exists; Behat uses the in-process Symfony s
 below 2.3.16 matches PKSA-wtj8-672s-hw2j (BREACH through a VCL that compresses JSON and REST API responses); the 0.9
 VCL never compressed them, so that advisory is listed in the same two places.
 
-**PHP 8.0 gets the legacy kernel's 6.0.x line.** The kernel releases 6.0.12 to 6.0.14 declare PHP `^8.1`; the 6.0.x
-development line (`se7enxweb/exponential` `main`, 6.0.15) declares `^8.0`. On PHP 8.1 and later Composer installs the
-newest release; on PHP 8.0 it installs the 6.0.x line, which the project's `minimum-stability: dev` allows (it shows
-as `dev-main` in `composer show`), until 6.0.15 is released. PHP 8.0 needs `v2.5.0.6` or later: in earlier releases
-several packages of the 2.5 stack declared `^7.1 || ^8.1 || ^8.2`, which leaves 8.0 out. Exponential Velocity needs
-PHP 8.1; on PHP 8.0 serve the site with Apache or nginx (step 7).
+**PHP 8.1 to 8.6 are tested; PHP 8.0 does not install at the moment.** The legacy kernel releases 6.0.12 to 6.0.14
+declare PHP `^8.1`, and on PHP 8.1 and later Composer installs the newest of them. On PHP 8.0 Composer used to take the
+6.0.x development line (`se7enxweb/exponential` `main`), which declares `^8.0`, but since 2026-12-04 that line requires
+`symfony/notifier` 5.4 or later, which cannot be installed next to the Symfony 3.4 of this line, so Composer finds no
+installable set on PHP 8.0. Exponential Velocity needs PHP 8.1 in any case.
 
 Always give the version. Without one, Composer takes the newest stable tag: until 2026-10-05 that was `v5.0.3`, which
 (by a release mistake) contains this 2.5 line; since then it is [`v5.0.3.1`](https://github.com/se7enxweb/exponential-platform-legacy/releases/tag/v5.0.3.1), the 5 line. For the 5 line use `:5.x-dev` or
