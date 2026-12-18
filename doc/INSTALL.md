@@ -49,7 +49,7 @@ new advisory blocks the install until it is fixed and listed. Never set `COMPOSE
 
 The same applies to four more packages the 2.5 stack needs at versions upstream no longer fixes. The line requires
 the se7enxweb forks that carry the backported fixes, and each fork replaces the upstream name: `se7enxweb/twig`
-2.16.5 or later (for `twig/twig` 2.x), `se7enxweb/flysystem` 1.1.11 or later (`league/flysystem` 1.x),
+2.16.6 or later (for `twig/twig` 2.x), `se7enxweb/flysystem` 1.1.11 or later (`league/flysystem` 1.x),
 `se7enxweb/graphql-php` 0.13.12 or later (`webonyx/graphql-php` 0.13) and `se7enxweb/symfony-mime` 5.4.55 or later
 (`symfony/mime`, at the fixed 5.4.54 code). The advisories of the first three name ranges that include the fork's
 version, so they are listed in the same two places with the fix each fork carries. Without the forks Composer 2.10
