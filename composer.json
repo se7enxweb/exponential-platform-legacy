@@ -1,6 +1,8 @@
 {
+    "name": "se7enxweb/exponential-platform-legacy",
     "type": "project",
-    "license": "proprietary",
+    "license": "(GPL-2.0-or-later or proprietary)",
+    "description": "A project skeleton for installing 7x Exponential Platform Legacy 4.6 (Platform v4 with the Legacy Bridge; Open Source)",
     "require": {
         "php": "^7.4 || ^8.0 || ^8.1 || ^8.2 || ^8.3 || ^8.4 || ^8.5",
         "ext-ctype": "*",
