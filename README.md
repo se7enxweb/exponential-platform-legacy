@@ -50,7 +50,7 @@ This is an independent, 7x + community-driven continuation of the platform. The 
 
 The platform is under active maintenance and targeted improvement. The **4.6.x (Platform v4)** release line is the current last stable verion series of the platform v4 Distrobution. This is first LegacyBridge release to successfully bridge Exponential 6.x (Legacy) to Symfony 5.4 LTS with full PHP 8.x support and Exponential Layouts 1.4+ integration. Ongoing work focuses on:
 
-- Continued PHP 8.x compatibility (8.2, 8.3, 8.4, 8.5.4 tested and supported)
+- Continued PHP 8.x compatibility: PHP 8.0 to 8.5, each installed by the install tests on SQLite, MariaDB and PostgreSQL. PHP 8.6 waits for ezyang/htmlpurifier, which Exponential Layouts 1.4 requires and whose releases (up to 4.19.1) stop at PHP 8.5
 - Exponential (Legacy) kernel patches for PHP 8.x runtime compatibility
 - LegacyBridge 4.x compatibility maintenance for Symfony 5.4 LTS alignment
 - Exponential Layouts 1.4+ integration and improvements
@@ -131,7 +131,7 @@ Exponential Platform Legacy is database, platform and browser independent. Becau
 
 ## Requirements
 
-- PHP 8.0+ (8.2, 8.3, or 8.5 recommended)
+- PHP 8.0 to 8.5 (8.2, 8.3, or 8.5 recommended); PHP 8.6 cannot install this line yet, see above
 - A web server: Apache 2.4 or Nginx 1.18+
 - A database server: MySQL 8.0+, MariaDB 10.3+, PostgreSQL 14+, or SQLite 3.x (dev/testing)
 - Composer 2.x
