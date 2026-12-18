@@ -4,7 +4,7 @@
     "license": "(GPL-2.0-or-later or proprietary)",
     "description": "A project skeleton for installing 7x Exponential Platform Legacy (Platform v5; Open Source; PHP 8.3 to 8.6)",
     "require": {
-        "php": ">=8.3",
+        "php": ">=8.4",
         "ext-ctype": "*",
         "ext-curl": "*",
         "ext-gd": "*",
@@ -15,24 +15,71 @@
         "ext-xml": "*",
         "ext-xsl": "*",
         "nyholm/psr7": "^1.0",
-        "se7enxweb/exponential-platform-dxp": "dev-5.x-LB",
-        "se7enxweb/legacy-bridge": "^5.0.15",
-        "se7enxweb/richtext-datatype-bundle": "^5.0",
-        "se7enxweb/site-bundle": "~5.0.5",
-        "se7enxweb/site-legacy-bundle": "^5.0",
-        "se7enxweb/tagsbundle": "~6.0.3",
+        "se7enxweb/exponential-platform-dxp": "dev-6.x-LB",
+        "se7enxweb/synergy": "8.1.x-dev",
+        "se7enxweb/legacy-bridge": "6.x-dev",
+        "se7enxweb/richtext-datatype-bundle": "6.x-dev",
+        "se7enxweb/site-bundle": "6.x-dev",
+        "se7enxweb/site-legacy-bundle": "6.x-dev",
+        "se7enxweb/tagsbundle": "dev-ibexa6",
         "symfony/flex": "^2",
-        "symfony/runtime": "^7.3"
-    },
-    "suggest": {
-        "netgen/layouts-ibexa": "Exponential Layouts for the Platform v5 stack (^2.0). Needs PHP 8.4 or later; see INSTALL.md.",
-        "netgen/layouts-standard": "The standard block types of Exponential Layouts (^2.0). Needs PHP 8.4 or later."
+        "symfony/runtime": "^8.1",
+        "se7enxweb/layouts-core": "dev-master",
+        "se7enxweb/layouts-ibexa": "dev-ibexa6",
+        "netgen/layouts-standard": "~2.0.0"
     },
     "require-dev": {
-        "symfony/debug-bundle": "^7.3",
-        "symfony/stopwatch": "^7.3",
-        "symfony/web-profiler-bundle": "^7.3"
+        "symfony/debug-bundle": "^8.1",
+        "symfony/stopwatch": "^8.1",
+        "symfony/web-profiler-bundle": "^8.1"
     },
+    "repositories": [
+        {
+            "type": "vcs",
+            "url": "https://github.com/se7enxweb/NetgenBirthdayBundle.git",
+            "no-api": true
+        },
+        {
+            "type": "vcs",
+            "url": "https://github.com/se7enxweb/NetgenContentTypeListBundle.git",
+            "no-api": true
+        },
+        {
+            "type": "vcs",
+            "url": "https://github.com/se7enxweb/NetgenEnhancedSelectionBundle.git",
+            "no-api": true
+        },
+        {
+            "type": "vcs",
+            "url": "https://github.com/se7enxweb/ibexa-forms-bundle.git",
+            "no-api": true
+        },
+        {
+            "type": "vcs",
+            "url": "https://github.com/se7enxweb/NetgenOpenGraphBundle.git",
+            "no-api": true
+        },
+        {
+            "type": "vcs",
+            "url": "https://github.com/se7enxweb/NetgenSiteAccessRoutesBundle.git",
+            "no-api": true
+        },
+        {
+            "type": "vcs",
+            "url": "https://github.com/se7enxweb/ibexa-fieldtype-enhanced-link.git",
+            "no-api": true
+        },
+        {
+            "type": "vcs",
+            "url": "https://github.com/se7enxweb/content-browser-ibexa.git",
+            "no-api": true
+        },
+        {
+            "type": "vcs",
+            "url": "https://github.com/se7enxweb/layouts-ibexa.git",
+            "no-api": true
+        }
+    ],
     "config": {
         "allow-plugins": {
             "ibexa/post-install": true,
@@ -43,9 +90,6 @@
         },
         "optimize-autoloader": true,
         "process-timeout": 1800,
-        "platform": {
-            "php": "8.3.0"
-        },
         "preferred-install": {
             "*": "dist"
         },
@@ -109,9 +153,6 @@
             "@php bin/console ezpublish:legacybundles:install_extensions --relative",
             "@php bin/console ezpublish:legacy:script bin/php/ezpgenerateautoloads.php"
         ],
-        "post-create-project-cmd": [
-            "@php bin/add-netgen-layouts"
-        ],
         "post-install-cmd": [
             "php bin/install-legacy-links",
             "@project-scripts",
@@ -124,8 +165,6 @@
         ]
     },
     "conflict": {
-        "netgen/ibexa-site-api": "7.0.1 || 7.0.2",
-        "symfony/symfony": "*",
         "twig/twig": "3.x-dev"
     },
     "minimum-stability": "dev",
@@ -133,7 +172,7 @@
     "extra": {
         "symfony": {
             "allow-contrib": true,
-            "require": "^7.3",
+            "require": "^8.1",
             "endpoint": [
                 "https://api.github.com/repos/ibexa/recipes/contents/index.json?ref=flex/main",
                 "https://api.github.com/repos/se7enxweb/sevenx-recipes/contents/index.json?ref=master",
@@ -141,9 +180,6 @@
             ],
             "docker": false
         },
-        "ezpublish-legacy-dir": "ezpublish_legacy",
-        "branch-alias": {
-            "dev-master": "5.0.x-dev"
-        }
+        "ezpublish-legacy-dir": "ezpublish_legacy"
     }
 }

@@ -7,6 +7,13 @@
 [![GitHub issues](https://img.shields.io/github/issues/se7enxweb/exponential-platform-legacy)](https://github.com/se7enxweb/exponential-platform-legacy/issues)
 [![GitHub stars](https://img.shields.io/github/stars/se7enxweb/exponential-platform-legacy?style=social)](https://github.com/se7enxweb/exponential-platform-legacy)
 
+> **Branch 6.x: Exponential Platform Legacy 6 (in development, first release 6.0.0.0).**
+> This branch moves Platform Legacy to the Exponential Platform 6.x line: Ibexa 6 through the
+> se7enxweb 6.x packages (the DXP metapackage's 6.x Legacy Bridge line), Symfony 8 through
+> **7x Synergy 8**, PHP 8.4 to 8.6, Legacy Bridge 6.x with the Exponential 6 kernel, and
+> Exponential Layouts plus the Netgen site tools from their se7enxweb Ibexa 6 ports, installed
+> by default. No release is tagged before it is approved. The 5.x branch remains the v5 line.
+
 > **Exponential Platform Legacy** is an open-source Digital Experience Platform (DXP/CMS) built on **Symfony 7.4 LTS** with **PHP 8.3 to 8.6** — and ships with the **full Legacy Bridge enabled by default**, giving you the complete classic eZ Publish legacy kernel, legacy admin interface, and all legacy siteaccesses running live out of the box inside a modern Symfony 7.4 LTS application.
 
 This is the **DXP v5 Starter Skeleton** with **full Legacy Bridge support by default** — the recommended starting point for all new Exponential Platform Legacy v5 projects. The Legacy Bridge provides a complete, production-quality classic legacy kernel running in parallel with the modern Platform v5 OSS stack, with no friction between the two.
