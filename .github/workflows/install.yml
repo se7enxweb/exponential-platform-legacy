@@ -67,7 +67,7 @@ jobs:
           echo "SYMFONY_SECRET=$(php -r 'echo bin2hex(random_bytes(16));')" >> "$GITHUB_ENV"
           cp app/config/parameters.yml.dist app/config/parameters.yml
           composer install --no-progress --no-scripts
-          for p in se7enxweb/ezpublish-kernel se7enxweb/exponential se7enxweb/legacy-bridge se7enxweb/symfony se7enxweb/twig se7enxweb/ezplatform-admin-ui doctrine/dbal; do composer show "$p" | grep -E '^versions' | sed "s#^#$p #"; done
+          for p in se7enxweb/ezpublish-kernel se7enxweb/exponential se7enxweb/legacy-bridge se7enxweb/synergy se7enxweb/twig se7enxweb/ezplatform-admin-ui doctrine/dbal; do composer show "$p" | grep -E '^versions' | sed "s#^#$p #"; done
           test -f ezpublish_legacy/index.php
 
       - name: Install the database (doc/INSTALL.md step 4)
