@@ -122,7 +122,7 @@ jobs:
           php tests/DualKernel/symfony_content.php write "dk-symfony-$id" "Written by the Platform kernel"
           php bin/console --siteaccess=legacy_admin ezpublish:legacy:script ../tests/DualKernel/legacy_content.php --dk-mode=read --dk-remote-id="dk-symfony-$id" --dk-name="Written by the Platform kernel"
           php bin/console --siteaccess=legacy_admin ezpublish:legacy:script ../tests/DualKernel/legacy_content.php --dk-mode=write --dk-remote-id="dk-legacy-$id" --dk-name="Written by the Exponential 6 kernel"
-          php bin/console cache:pool:clear --all >/dev/null
+          php bin/console cache:pool:clear cache.global_clearer >/dev/null
           php tests/DualKernel/symfony_content.php read "dk-legacy-$id" "Written by the Exponential 6 kernel"
 
       - name: Logs
