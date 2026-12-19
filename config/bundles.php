@@ -78,4 +78,6 @@ return [
     Netgen\Bundle\SiteLegacyBundle\NetgenSiteLegacyBundle::class => ['all' => true],
     Symfony\Bundle\DebugBundle\DebugBundle::class => ['dev' => true],
     Symfony\Bundle\WebProfilerBundle\WebProfilerBundle::class => ['dev' => true, 'test' => true],
+    Ibexa\Bundle\Translations\IbexaTranslationsBundle::class => ['all' => true],
+    Ibexa\Bundle\DesignSystemTwig\IbexaDesignSystemTwigBundle::class => ['all' => true],
 ];
