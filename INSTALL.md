@@ -359,7 +359,6 @@ After a fresh install, **all of the following URLs are live with no additional c
 | `http://localhost/admin/` | **Platform v6 Admin UI** — React editorial interface |
 | `http://localhost/api/ibexa/v2/` | **REST API v2** — full content API (JWT-authenticated) |
 | `http://localhost/graphql` | **GraphQL** — auto-generated content schema |
-| `http://localhost/graphql/explorer` | GraphiQL browser (APP_ENV=dev only) |
 | `http://localhost/` | Symfony/Twig public site (`site` siteaccess) |
 
 #### Legacy Site Frontend (`/legacy_site/`)
@@ -1478,7 +1477,7 @@ Then clear the Symfony cache:
 php bin/console cache:clear
 ```
 
-The GraphQL endpoint is available at `/graphql` (or the URL configured in `config/packages/graphql.yaml`). The GraphiQL browser UI is available at `/graphql/explorer` when `APP_ENV=dev`.
+The GraphQL endpoint is available at `/graphql` (or the URL configured in `config/packages/graphql.yaml`). Use any GraphQL client against it; the GraphiQL bundle (`/graphql/explorer`) has no Symfony 8 release and is not part of the 6.x line.
 
 ---
 
