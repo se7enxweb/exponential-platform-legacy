@@ -1,6 +1,6 @@
 # Exponential Platform Copyright
 
-Copyright © 1998 - 2025, 7x. All rights reserved.
+Copyright (C) 1998 - 2026 Exponential Foundation and 7x. All rights reserved.
 
 This file is part of Exponential Platform.
 
