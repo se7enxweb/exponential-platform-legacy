@@ -24,6 +24,7 @@
         "se7enxweb/ezplatform-xmltext-fieldtype": "4.x-dev",
         "se7enxweb/site-legacy-bundle": "^2.0.0.1",
         "se7enxweb/tagsbundle": "~5.3.3",
+        "symfony/doctrine-messenger": "5.4.*",
         "symfony/flex": "^1.21 || ^2",
         "symfony/runtime": "^5.3",
         "se7enxweb/information-collection-bundle": "^3.0.1",
