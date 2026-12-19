@@ -45,16 +45,23 @@ This is an independent, 7x + community-driven continuation of the platform. The 
 
 ## Exponential Platform Legacy Project Status
 
-**Exponential Platform Legacy has made it beyond its end of life in 2021 and survived. The Platform v5 (5.0.x) release line is the new-stack, forward thinking release targeting Symfony 7.4 LTS and PHP 8.3 to 8.6.**
+**Current released line: Exponential Platform Legacy 5.0 (releases v5.0.3.x, branch `5.x`).** The Exponential 6 (Legacy) kernel runs next to Exponential Platform DXP 5 (Platform core 5.1) through Legacy Bridge 5.0, on Symfony 7.4 LTS with PHP 8.3 to 8.6. On PHP 8.4 and later, `composer create-project` also adds Exponential Layouts.
 
-The platform is under active development and targeted improvement. The **5.0.x (Platform v5)** release series is the current active development branch. This is the pure single-kernel release and the first major version series to run exclusively on Symfony 7.4 LTS with full PHP 8.3 to 8.6 support. Ongoing work focuses on:
+**What every pull request proves:** the install tests create a project from the checkout with `composer create-project`, install it with `exponential:install` on PHP 8.3, 8.4, 8.5 and 8.6 with SQLite, MariaDB and PostgreSQL, serve it with PHP's built-in server and prove both kernels: the Platform front end and admin login, the Exponential 6 (Legacy) front end and admin login, and content written by one kernel and read by the other. On PHP 8.4 and later they also check that Exponential Layouts is added. No job is allowed to fail.
 
-- Symfony 7.4 LTS new-stack kernel development and stabilisation
-- PHP 8.3, 8.4, 8.5 and 8.6: every new commit installs and runs on each of them with SQLite, MariaDB and PostgreSQL (install tests)
-- REST API v2, GraphQL, and JWT authentication on Symfony 7.4 LTS
-- Dependency upgrades across Composer and Yarn package ecosystems
-- Security patches and vulnerability triage
-- Documentation and developer experience improvements
+Active work on this line:
+
+- The Platform core 5.1 line, Legacy Bridge 5.0 and the database translator for the legacy kernel
+- Exponential Layouts on PHP 8.4 and later
+- User notifications of the Exponential 6 kernel out of the box
+- Security fixes and Composer and Yarn dependency updates
+
+Other lines:
+
+- [`6.x`](https://github.com/se7enxweb/exponential-platform-legacy/tree/6.x): Exponential Platform Legacy 6.0 on DXP v3.0, 7x Synergy 8 (Symfony 8), PHP 8.4 to 8.7. In preparation (`6.x-dev`).
+- [`4.6.x`](https://github.com/se7enxweb/exponential-platform-legacy/tree/4.6.x): Exponential Platform Legacy 4.6, Symfony 5.4 LTS, PHP 8.0 to 8.5. Maintained (v4.6.23.x).
+- [`3.x`](https://github.com/se7enxweb/exponential-platform-legacy/tree/3.x): Exponential Platform Legacy 3.3, 7x Synergy 5.4 (Symfony 5.4 LTS), PHP 8.0 to 8.5. Maintained (v3.3.44.x).
+- [`master`](https://github.com/se7enxweb/exponential-platform-legacy/tree/master): Exponential Platform Legacy 2.5, 7x Synergy 3.4 (Symfony 3.4), PHP 8.1 to 8.6. Maintained (v2.5.0.x).
 
 ---
 
