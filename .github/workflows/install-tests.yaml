@@ -90,8 +90,23 @@ jobs:
                   version=6.x-dev
                   repo=$(jq -nc --arg url "$GITHUB_WORKSPACE/package" --arg n "$name" --arg v "$version" \
                          '{type: "path", url: $url, options: {symlink: false, versions: {($n): $v}}}')
-                  composer create-project "$name" project "$version" --repository="$repo" --no-progress
-                  cd project
+                  # A branch whose name contains "relock", or a checkout without a lock file, resolves
+                  # the dependencies afresh; the lock and every file the Flex recipes wrote are kept
+                  # as artifacts, so they can be committed together (an install from a lock applies
+                  # no recipes).
+                  if [ -f package/composer.lock ] && [[ "${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}" != *relock* ]]; then
+                      composer create-project "$name" project "$version" --repository="$repo" --no-progress
+                      cd project
+                  else
+                      rm -f package/composer.lock
+                      composer create-project "$name" project "$version" --repository="$repo" --no-progress --no-scripts
+                      (cd project && find . -type f -not -path './vendor/*' -not -path './var/*' -not -path './ezpublish_legacy/*' -not -path './node_modules/*' -not -path './public/bundles/*' | sed 's#^\./##' | sort) > "$RUNNER_TEMP/project-files.txt"
+                      while read -r f; do cmp -s "package/$f" "project/$f" || echo "$f"; done < "$RUNNER_TEMP/project-files.txt" > "$RUNNER_TEMP/recipe-files.txt"
+                      cat "$RUNNER_TEMP/recipe-files.txt"
+                      tar czf "$RUNNER_TEMP/recipe-changes.tgz" -C project --ignore-failed-read -T "$RUNNER_TEMP/recipe-files.txt"
+                      cd project
+                      composer run-script post-install-cmd
+                  fi
                   test -d tests/DualKernel || cp -r "$GITHUB_WORKSPACE/package/tests" .
                   for p in se7enxweb/exponential-platform-dxp-core se7enxweb/exponential-platform-dxp se7enxweb/legacy-bridge \
                            se7enxweb/exponential se7enxweb/sevenx_exponential_platform_v5_database_translator \
@@ -109,6 +124,14 @@ jobs:
               with:
                   name: composer-lock-6.x
                   path: project/composer.lock
+                  if-no-files-found: ignore
+
+            - name: Keep the files the Flex recipes wrote
+              if: always() && matrix.php == '8.5' && matrix.database == 'mariadb'
+              uses: actions/upload-artifact@v4
+              with:
+                  name: recipe-changes-6.x
+                  path: ${{ runner.temp }}/recipe-changes.tgz
                   if-no-files-found: ignore
 
             - name: Exponential Layouts is installed
