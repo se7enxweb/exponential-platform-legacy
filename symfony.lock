@@ -638,6 +638,43 @@
     "se7enxweb/site-legacy-bundle": {
         "version": "5.0.x-dev"
     },
+    "se7enxweb/synergy": {
+        "version": "7.4",
+        "recipe": {
+            "repo": "github.com/se7enxweb/sevenx-recipes",
+            "branch": "master",
+            "version": "7.4",
+            "ref": "1811d379df9524c94d9e1d22cfcb339f7024a752"
+        },
+        "files": [
+            "bin/console",
+            "config/packages/cache.yaml",
+            "config/packages/debug.yaml",
+            "config/packages/framework.yaml",
+            "config/packages/mailer.yaml",
+            "config/packages/messenger.yaml",
+            "config/packages/property_info.yaml",
+            "config/packages/routing.yaml",
+            "config/packages/security.yaml",
+            "config/packages/synergy.yaml",
+            "config/packages/translation.yaml",
+            "config/packages/twig.yaml",
+            "config/packages/validator.yaml",
+            "config/packages/web_profiler.yaml",
+            "config/preload.php",
+            "config/routes.yaml",
+            "config/routes/framework.yaml",
+            "config/routes/security.yaml",
+            "config/routes/web_profiler.yaml",
+            "config/services.yaml",
+            "public/index.php",
+            "src/Kernel.php",
+            "src/Controller/.gitignore",
+            ".editorconfig",
+            "templates/base.html.twig",
+            "translations/.gitignore"
+        ]
+    },
     "se7enxweb/system-info": {
         "version": "dev-main"
     },

@@ -1,0 +1,35 @@
+# 7x Synergy is one package with every Symfony component, like symfony/symfony.
+# FrameworkBundle 7.4 switches a feature off by default when it runs from such a
+# full-stack package (the Symfony\Bundle\FullStack class exists), where a project
+# on the separate symfony/* packages gets it on as soon as the package is
+# installed. A project on Synergy turns on here what an Exponential Platform
+# project on the separate packages has on, and the features whose classes
+# bundles find in Synergy and use (API Platform registers JsonStreamer services
+# when the classes exist).
+framework:
+    form:
+        enabled: true
+    csrf_protection:
+        enabled: true
+    assets:
+        enabled: true
+    http_client:
+        enabled: true
+    notifier:
+        enabled: true
+    property_info:
+        enabled: true
+    serializer:
+        enabled: true
+        enable_attributes: true
+    validation:
+        enabled: true
+        enable_attributes: true
+    web_link:
+        enabled: true
+    uid:
+        enabled: true
+    type_info:
+        enabled: true
+    json_streamer:
+        enabled: true
