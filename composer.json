@@ -29,7 +29,7 @@
         "se7enxweb/layouts-ibexa": "dev-ibexa6",
         "netgen/layouts-standard": "~2.0.0",
         "symfony/notifier": "^8.1",
-        "se7enxweb/post-install": "^6.0.0.2"
+        "se7enxweb/post-install": "^6.0.0.3"
     },
     "require-dev": {
         "symfony/debug-bundle": "^8.1",
