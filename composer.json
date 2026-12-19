@@ -118,8 +118,8 @@
             "@auto-scripts"
         ],
         "ibexa-assets": [
-            "@php bin/console ibexa:encore:compile --frontend-configs-name ibexa,internals,libs,richtext",
-            "yarn ibexa-generate-tsconfig --use-relative-paths"
+            "yarn ibexa-generate-tsconfig --use-relative-paths",
+            "@php bin/console ibexa:encore:compile --frontend-configs-name ibexa,internals,libs,richtext"
         ]
     },
     "conflict": {
