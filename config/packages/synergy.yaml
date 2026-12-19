@@ -1,0 +1,10 @@
+# 7x Synergy is one package with every Symfony component, like symfony/symfony.
+# FrameworkBundle switches forms and CSRF protection off by default when it runs
+# from such a full-stack package (the Symfony\Bundle\FullStack class exists), so
+# a project on Synergy turns them on here, as a project on the separate
+# symfony/form and symfony/security-csrf packages gets them by default.
+framework:
+    form:
+        enabled: true
+    csrf_protection:
+        enabled: true
