@@ -125,7 +125,7 @@ The detailed sections below expand each step.
 - **PHP 8.4+** on the 6.x line (8.4, 8.5 and 8.6 are tested; 8.3 follows once the Exponential Platform 6.x
   line supports it). The 6.x branch ships no `composer.lock` yet: `composer create-project` resolves the
   6.x line (Ibexa 6 through the se7enxweb 6.x packages, Symfony 8 through 7x Synergy 8).
-- **Exponential Layouts is always installed on the 6.x line**: `se7enxweb/layouts-ibexa` (its Ibexa 6 port),
+- **Exponential Platform Layouts is always installed on the 6.x line**: `se7enxweb/layouts-ibexa` (its Ibexa 6 port),
   `netgen/layouts-standard` and the se7enxweb Layouts core are regular requirements, and `exponential:install`
   creates the `nglayouts_*` tables. The legacy layouts extensions (`explayouts`) are installed as well.
   Its bundles are listed in `config/bundles.php` and its routes in `config/routes/netgen_*.php`; they take

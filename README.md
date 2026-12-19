@@ -13,7 +13,7 @@ Symfony application, on one database:
 - **The Exponential 6 kernel** (the legacy kernel) with its admin interface, siteaccesses, templates and
   extensions, booted inside Symfony by **Legacy Bridge 6.x**.
 
-Content written by either kernel is read by the other. **Exponential Layouts** is installed by default, and
+Content written by either kernel is read by the other. **Exponential Platform Layouts** is installed by default, and
 **7x Synergy 8** provides Symfony 8. Supported PHP versions are **8.4 to 8.7**.
 
 The 6.x branch is the 6.0 line. Its first release, **6.0.0.0**, is in preparation and is tagged once it is
@@ -63,7 +63,7 @@ The PHP ranges are the versions each line is tested on in CI. Upgrading from one
 | Symfony | 8, provided by [7x Synergy 8](https://github.com/se7enxweb/synergy) (`se7enxweb/synergy`) |
 | Legacy kernel | Exponential 6 (`se7enxweb/exponential`) in `ezpublish_legacy/` |
 | Bridge | Legacy Bridge 6.x (`se7enxweb/legacy-bridge`), site legacy bundle 6.x, RichText datatype bundle 6.x |
-| Page builder | Exponential Layouts 2.0 with its Ibexa 6 integration (`se7enxweb/layouts-ibexa`) |
+| Page builder | Exponential Platform Layouts 2.0 with its Ibexa 6 integration (`se7enxweb/layouts-ibexa`) |
 | Site tools | Site bundle 6.x, Site API, Tags, enhanced selection, information collection, forms, Open Graph and more (see [the package list](#packages-of-the-6x-line)) |
 | Databases | MariaDB / MySQL, PostgreSQL, SQLite |
 | Front end build | Webpack Encore, Yarn 1.x, Node.js 24 |
@@ -103,7 +103,7 @@ cp .env .env.local
 #   DATABASE_URL="sqlite:///%kernel.project_dir%/var/data_%kernel.environment%.db"
 # Set APP_SECRET, and for a first install MESSENGER_TRANSPORT_DSN=sync:// and SEARCH_ENGINE=legacy.
 
-# 3. Install the database (both kernels' tables, Exponential Layouts included, and the demo content)
+# 3. Install the database (both kernels' tables, Exponential Platform Layouts included, and the demo content)
 php bin/console exponential:install --no-interaction exponential-oss
 
 # 4. Legacy extensions, autoloads and bundle assets
@@ -156,7 +156,7 @@ public/index.php ── Symfony kernel (DXP v3.0, Symfony 8 through 7x Synergy 8
 | `/admin/login` | Platform Admin UI sign-in |
 | `/legacy_site/` | Exponential 6 front end (`legacy_site`) |
 | `/legacy_admin/user/login` | Exponential 6 admin interface sign-in (`legacy_admin`) |
-| `/nglayouts/admin` | Exponential Layouts admin |
+| `/nglayouts/admin` | Exponential Platform Layouts admin |
 | `/api/ibexa/v2/` | REST API v2 |
 | `/graphql` | GraphQL |
 
@@ -185,7 +185,7 @@ The 6.x line is built from se7enxweb packages, all on Packagist:
 | Platform | `se7enxweb/exponential-platform-dxp` (Legacy Bridge line), `se7enxweb/exponential-platform-dxp-core`, `se7enxweb/rest`, `se7enxweb/admin-ui` and the other `se7enxweb` 6.x platform packages (`6.x`) |
 | Symfony | `se7enxweb/synergy` 8 |
 | Legacy | `se7enxweb/exponential`, `se7enxweb/legacy-bridge`, `se7enxweb/site-legacy-bundle`, `se7enxweb/richtext-datatype-bundle`, `se7enxweb/ezplatform-xmltext-fieldtype` (`6.x`) |
-| Exponential Layouts | `se7enxweb/layouts-core`, `se7enxweb/layouts-ibexa`, `se7enxweb/content-browser-ibexa` (`ibexa6`), `netgen/layouts-standard`, `netgen/layouts-ui`, `netgen/content-browser` 2.0 |
+| Exponential Platform Layouts | `se7enxweb/layouts-core`, `se7enxweb/layouts-ibexa`, `se7enxweb/content-browser-ibexa` (`ibexa6`), `netgen/layouts-standard`, `netgen/layouts-ui`, `netgen/content-browser` 2.0 |
 | Site tools | `se7enxweb/site-bundle` (`6.x`); `se7enxweb/ibexa-site-api`, `se7enxweb/tagsbundle`, `se7enxweb/ibexa-search-extra`, `se7enxweb/ibexa-fieldtype-enhanced-link`, `se7enxweb/enhanced-selection-bundle`, `se7enxweb/information-collection-bundle`, `se7enxweb/ibexa-forms-bundle`, `se7enxweb/content-type-list-bundle`, `se7enxweb/birthday-bundle`, `se7enxweb/open-graph-bundle`, `se7enxweb/siteaccess-routes-bundle`, `se7enxweb/ez-core-extra-bundle` (`ibexa6`) |
 | Legacy extensions | `se7enxweb/eztags`, `se7enxweb/enhancedselection2`, `se7enxweb/ngclasslist`, `se7enxweb/birthday`, `se7enxweb/hideuntildate`, `se7enxweb/expchangeclass`, `se7enxweb/xrowmetadata` and the extensions the Exponential 6 kernel brings |
 
@@ -202,7 +202,7 @@ Packages that keep their own version numbers carry their Ibexa 6 work on an `ibe
 | Documentation hub | [doc.exponential.earth](https://doc.exponential.earth) |
 | The Exponential 6 kernel | [github.com/se7enxweb/exponential](https://github.com/se7enxweb/exponential) |
 | Legacy Bridge | [github.com/se7enxweb/LegacyBridge](https://github.com/se7enxweb/LegacyBridge) |
-| Exponential Platform Nexus 6 (the Exponential Layouts media site on the same 6.x stack) | [exponential-platform-nexus, branch 6.x](https://github.com/se7enxweb/exponential-platform-nexus/tree/6.x) |
+| Exponential Platform Nexus 6 (the Exponential Platform Layouts media site on the same 6.x stack) | [exponential-platform-nexus, branch 6.x](https://github.com/se7enxweb/exponential-platform-nexus/tree/6.x) |
 | Platform website | [platform.exponential.earth](https://platform.exponential.earth) |
 | 7x | [se7enx.com](https://se7enx.com) |
 | Issues | [github.com/se7enxweb/exponential-platform-legacy/issues](https://github.com/se7enxweb/exponential-platform-legacy/issues) |
