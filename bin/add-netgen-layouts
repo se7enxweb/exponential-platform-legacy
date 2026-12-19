@@ -13,8 +13,8 @@
  *
  * The update also takes the Platform core (se7enxweb/exponential-platform-dxp-core) and every installed package the
  * core lists under "conflict" (the core guards against broken releases, e.g. of symfony/finder): otherwise Composer
- * could not keep the core on its main line and fell back to an older core line that does not boot. Afterwards the
- * core must still be on main.
+ * could not keep the core on its main line and fell back to an older core line that does not boot. The update keeps
+ * the core on main (--with=se7enxweb/exponential-platform-dxp-core:dev-main), and afterwards checks that it is.
  *
  * A failure is loud: composer.json and composer.lock are restored, the packages reinstalled, and the script exits
  * with an error that says what failed and how to add Exponential Layouts by hand (INSTALL.md, "Exponential Layouts");
@@ -91,13 +91,16 @@ $coreOnMain = static function () use ($root, $core): bool {
 
     return true; // the project does not use the core package directly
 };
+// Keep the core on main for this update only (Composer's --with): otherwise the solver may satisfy the Layouts
+// requirement on ibexa/core with the upstream package and an older core line instead.
+$keepCore = $coreOnMain() ? ['--with=' . $core . ':dev-main'] : [];
 $failed = null;
 if ($run(['config', 'platform.php', $platform]) !== 0) {
     $failed = 'composer config platform.php failed';
 } elseif ($run(array_merge(['require', '--no-interaction', '--no-update'], $packages)) !== 0) {
     $failed = 'composer require of ' . implode(', ', $packages) . ' failed';
 } elseif ($run(array_merge(['update', '--no-interaction', '--with-dependencies'], $names,
-        ['se7enxweb/exponential-php-floor', $core], $coreConflicts)) !== 0) {
+        ['se7enxweb/exponential-php-floor', $core], $coreConflicts, $keepCore)) !== 0) {
     $failed = 'composer update of Exponential Layouts failed (see the output above)';
 } elseif (!$coreOnMain()) {
     $failed = "the update moved $core off its main line";
