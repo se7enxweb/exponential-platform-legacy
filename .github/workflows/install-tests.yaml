@@ -106,12 +106,15 @@ jobs:
             - name: Core from a branch of se7enxweb/core (test branch only)
               working-directory: project
               run: |
-                  composer config repositories.core-branch vcs https://github.com/se7enxweb/core
-                  composer config repositories.rtdt-branch vcs https://github.com/se7enxweb/NetgenRichTextDataTypeBundle
+                  set -o pipefail
+                  # no-api: clone with git instead of the GitHub API, whose shared hourly limit runs out.
+                  composer config repositories.core-branch '{"type": "vcs", "url": "https://github.com/se7enxweb/core.git", "no-api": true}'
+                  composer config repositories.rtdt-branch '{"type": "vcs", "url": "https://github.com/se7enxweb/NetgenRichTextDataTypeBundle.git", "no-api": true}'
                   composer require --no-progress -W 'se7enxweb/exponential-platform-dxp-core:dev-fix/anonymous-login-all-siteaccesses as 6.0.0.3' 'se7enxweb/richtext-datatype-bundle:dev-fix/richtext-storage-dom-document-loader as 6.x-dev' 2>&1 | tail -n 20
                   composer show se7enxweb/richtext-datatype-bundle | grep -E '^(versions|source)'
                   composer show se7enxweb/exponential-platform-dxp-core | grep -E '^(versions|source)'
-                  grep -c "1766001124" vendor/se7enxweb/exponential-platform-dxp-core/src/bundle/RepositoryInstaller/Migration/sql/import-data-*.sql || true
+                  composer show se7enxweb/exponential-platform-dxp-core | grep -q 'dev-fix/anonymous-login-all-siteaccesses'
+                  composer show se7enxweb/richtext-datatype-bundle | grep -q 'dev-fix/richtext-storage-dom-document-loader'
 
             - name: Exponential Layouts is installed
               working-directory: project
