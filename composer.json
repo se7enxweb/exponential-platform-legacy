@@ -16,6 +16,7 @@
         "ext-xsl": "*",
         "nyholm/psr7": "^1.0",
         "se7enxweb/exponential-platform-dxp": "dev-5.x-LB",
+        "se7enxweb/exponential-platform-dxp-core": "^5.1@dev || dev-main",
         "se7enxweb/legacy-bridge": "^5.0.15",
         "se7enxweb/richtext-datatype-bundle": "^5.0",
         "se7enxweb/site-bundle": "~5.0.5",
