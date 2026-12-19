@@ -450,7 +450,7 @@ Every contribution — from a one-time thank-you donation to an ongoing support 
 
 ## COPYRIGHT
 
-Copyright (C) 1998 - 2026 7x. All rights reserved.
+Copyright (C) 1998 - 2026 Exponential Foundation and 7x. All rights reserved.
 
 Copyright (C) 1999-2020 Ibexa AS (formerly eZ Systems AS). All rights reserved.
 
