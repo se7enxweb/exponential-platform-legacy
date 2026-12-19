@@ -97,12 +97,12 @@
     },
     "scripts": {
         "auto-scripts": {
-            "bazinga:js-translation:dump public/assets --merge-domains": "symfony-cmd",
-            "assets:install --symlink --relative %PUBLIC_DIR%": "symfony-cmd",
-            "ezpublish:legacy:assets_install --symlink --relative %PUBLIC_DIR%": "symfony-cmd",
-            "ezpublish:legacybundles:install_extensions --relative": "symfony-cmd",
-            "cache:clear": "symfony-cmd",
-            "assets:install %PUBLIC_DIR%": "symfony-cmd"
+            "php bin/console bazinga:js-translation:dump public/assets --merge-domains": "script",
+            "php bin/console assets:install --symlink --relative %PUBLIC_DIR%": "script",
+            "php bin/console ezpublish:legacy:assets_install --symlink --relative %PUBLIC_DIR%": "script",
+            "php bin/console ezpublish:legacybundles:install_extensions --relative": "script",
+            "php bin/console cache:clear": "script",
+            "php bin/console assets:install %PUBLIC_DIR%": "script"
         },
         "project-scripts": [
             "@php bin/console ezpublish:legacybundles:install_extensions --relative",
