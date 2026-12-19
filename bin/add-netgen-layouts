@@ -11,8 +11,14 @@
  *   php bin/add-netgen-layouts            run by composer create-project; safe to run again later
  *   EXP_WITHOUT_NETGEN_LAYOUTS=1          create the project without Exponential Layouts on PHP 8.4+ too
  *
- * A failure here never fails the project: it stays a complete installation without Exponential Layouts, and the
- * message says how to add it by hand (INSTALL.md, "Exponential Layouts").
+ * The update also takes the Platform core (se7enxweb/exponential-platform-dxp-core) and every installed package the
+ * core lists under "conflict" (the core guards against broken releases, e.g. of symfony/finder): otherwise Composer
+ * could not keep the core on its main line and fell back to an older core line that does not boot. Afterwards the
+ * core must still be on main.
+ *
+ * A failure is loud: composer.json and composer.lock are restored, the packages reinstalled, and the script exits
+ * with an error that says what failed and how to add Exponential Layouts by hand (INSTALL.md, "Exponential Layouts");
+ * EXP_WITHOUT_NETGEN_LAYOUTS=1 creates the project without it.
  */
 
 $packages = ['netgen/layouts-ibexa:^2.0', 'netgen/layouts-standard:^2.0'];
@@ -53,18 +59,61 @@ foreach (['composer.json', 'composer.lock'] as $file) {
     $backup[$file] = is_file($root . '/' . $file) ? file_get_contents($root . '/' . $file) : null;
 }
 $names = array_map(static fn (string $package): string => explode(':', $package)[0], $packages);
-if ($run(['config', 'platform.php', $platform]) !== 0
-    || $run(array_merge(['require', '--no-interaction', '--no-update'], $packages)) !== 0
-    || $run(array_merge(['update', '--no-interaction', '--with-dependencies'], $names, ['se7enxweb/exponential-php-floor'])) !== 0) {
+$core = 'se7enxweb/exponential-platform-dxp-core';
+// The installed packages the core conflicts with may have to move with it (e.g. symfony/finder away from a release
+// the core refuses); every one of them is listed for the update.
+$coreConflicts = [];
+$coreJson = $root . '/vendor/' . $core . '/composer.json';
+$installedNames = [];
+if (is_file($installed)) {
+    $data = json_decode((string) file_get_contents($installed), true);
+    foreach ((array) ($data['packages'] ?? $data) as $package) {
+        if (is_array($package) && isset($package['name'])) {
+            $installedNames[$package['name']] = true;
+        }
+    }
+}
+if (is_file($coreJson)) {
+    $data = json_decode((string) file_get_contents($coreJson), true);
+    foreach (array_keys((array) ($data['conflict'] ?? [])) as $name) {
+        if (isset($installedNames[$name])) {
+            $coreConflicts[] = $name;
+        }
+    }
+}
+$coreOnMain = static function () use ($root, $core): bool {
+    $lock = json_decode((string) @file_get_contents($root . '/composer.lock'), true);
+    foreach ((array) ($lock['packages'] ?? []) as $package) {
+        if (($package['name'] ?? '') === $core) {
+            return ($package['version'] ?? '') === 'dev-main';
+        }
+    }
+
+    return true; // the project does not use the core package directly
+};
+$failed = null;
+if ($run(['config', 'platform.php', $platform]) !== 0) {
+    $failed = 'composer config platform.php failed';
+} elseif ($run(array_merge(['require', '--no-interaction', '--no-update'], $packages)) !== 0) {
+    $failed = 'composer require of ' . implode(', ', $packages) . ' failed';
+} elseif ($run(array_merge(['update', '--no-interaction', '--with-dependencies'], $names,
+        ['se7enxweb/exponential-php-floor', $core], $coreConflicts)) !== 0) {
+    $failed = 'composer update of Exponential Layouts failed (see the output above)';
+} elseif (!$coreOnMain()) {
+    $failed = "the update moved $core off its main line";
+}
+if ($failed !== null) {
     foreach ($backup as $file => $contents) {
         if ($contents !== null) {
             file_put_contents($root . '/' . $file, $contents);
         }
     }
     $run(['install', '--no-interaction']);
-    fwrite(STDERR, "Exponential Layouts: could not be added; the project is complete without it.\n"
-        . "  To add it later: php bin/add-netgen-layouts (see INSTALL.md, \"Exponential Layouts\").\n");
-    exit(0);
+    fwrite(STDERR, "Exponential Layouts: could not be added: $failed.\n"
+        . "  composer.json and composer.lock are restored and the project works without it.\n"
+        . "  To add it later: php bin/add-netgen-layouts (see INSTALL.md, \"Exponential Layouts\");\n"
+        . "  to create the project without it: EXP_WITHOUT_NETGEN_LAYOUTS=1.\n");
+    exit(1);
 }
 fwrite(STDOUT, "Exponential Layouts: added. exponential:install creates its tables. If the database is installed already:\n"
     . "  php bin/console doctrine:migrations:migrate --configuration=vendor/netgen/layouts-core/migrations/doctrine.yaml\n");
