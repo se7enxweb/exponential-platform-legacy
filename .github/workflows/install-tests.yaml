@@ -1,7 +1,7 @@
 name: Install tests
 
 # Creates a project from this checkout the way the README does (composer create-project, which
-# installs the tested versions from composer.lock and adds Exponential Layouts on PHP 8.4 and later),
+# installs the tested versions from composer.lock and adds Exponential Platform Layouts on PHP 8.4 and later),
 # installs it with the project's own install command on SQLite, MariaDB and PostgreSQL, serves it with
 # PHP's built-in server and proves both kernels: the Platform front end and admin login, the
 # Exponential 6 (Legacy) front end and admin login, and content written by one kernel and read by the
@@ -103,7 +103,7 @@ jobs:
                   php -r 'require "vendor/autoload.php"; exit(interface_exists("Symfony\\Component\\Notifier\\Channel\\ChannelInterface") ? 0 : 1);'
                   test -d ezpublish_legacy/extension/sevenx_exponential_platform_v5_database_translator
 
-            - name: Exponential Layouts is added on PHP 8.4 and later
+            - name: Exponential Platform Layouts is added on PHP 8.4 and later
               if: matrix.php != '8.3'
               working-directory: project
               run: composer show netgen/layouts-ibexa | grep -E '^versions'
