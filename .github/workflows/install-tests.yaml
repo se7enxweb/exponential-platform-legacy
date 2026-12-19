@@ -108,6 +108,8 @@ jobs:
                   cd project
                   composer show | grep -E '^(se7enxweb/(legacy-bridge|exponential|exponential-legacy-installer|exponential-platform-dxp|exponential-platform-dxp-core|exponential-platform-dxp-php-floor|twig|site-legacy-bundle|tagsbundle)|symfony/framework-bundle|doctrine/dbal) ' || true
                   test -f ezpublish_legacy/index.php
+                  # user notifications work out of the box: symfony/notifier is installed with the project
+                  php -r 'require "vendor/autoload.php"; exit(interface_exists("Symfony\\Component\\Notifier\\Channel\\ChannelInterface") ? 0 : 1);'
 
             - name: Configure the environment
               working-directory: project
