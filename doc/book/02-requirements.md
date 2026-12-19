@@ -88,7 +88,7 @@ A typical result on a server prepared for the 4.6.x line, and how to read it:
 
 ```text
 $ php -v
-PHP 8.3.12 (cli) (built: Sep 24 2026 10:12:44) (NTS)       <- 8.3: fine for every line; 5.x then has no Exponential Layouts
+PHP 8.3.12 (cli) (built: Sep 24 2026 10:12:44) (NTS)       <- 8.3: fine for every line; 5.x then has no Exponential Platform Layouts
 $ php --ini
 Loaded Configuration File:         /etc/php/8.3/cli/php.ini <- the CLI's file; FPM reads /etc/php/8.3/fpm/php.ini
 ```
