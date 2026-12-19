@@ -30,14 +30,9 @@
         "se7enxweb/layouts-core": "dev-master",
         "se7enxweb/layouts-ibexa": "dev-ibexa6",
         "netgen/layouts-standard": "~2.0.0",
-        "symfony/notifier": "^8.1",
         "se7enxweb/post-install": "^6.0.0.3"
     },
-    "require-dev": {
-        "symfony/debug-bundle": "^8.1",
-        "symfony/stopwatch": "^8.1",
-        "symfony/web-profiler-bundle": "^8.1"
-    },
+    "require-dev": {},
     "config": {
         "allow-plugins": {
             "ibexa/post-install": true,
@@ -121,6 +116,10 @@
             "php bin/install-legacy-links",
             "@project-scripts",
             "@auto-scripts"
+        ],
+        "ibexa-assets": [
+            "@php bin/console ibexa:encore:compile --frontend-configs-name ibexa,internals,libs,richtext",
+            "yarn ibexa-generate-tsconfig --use-relative-paths"
         ]
     },
     "conflict": {

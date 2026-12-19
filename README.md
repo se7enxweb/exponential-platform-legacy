@@ -116,6 +116,7 @@ php bin/console lexik:jwt:generate-keypair --skip-if-exists
 # 5. Front end and Admin UI assets (Node.js 24)
 corepack enable
 yarn install
+composer run-script ibexa-assets   # var/encore and tsconfig.ibexa.json for the Ibexa 6 webpack configs
 yarn build
 yarn ibexa:build
 

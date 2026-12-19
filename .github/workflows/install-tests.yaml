@@ -145,6 +145,8 @@ jobs:
               run: |
                   corepack enable || npm install -g yarn
                   yarn install --non-interactive --network-timeout 600000
+                  # var/encore and tsconfig.ibexa.json, which the Ibexa 6 webpack configs read
+                  composer run-script ibexa-assets
                   yarn build
                   yarn ibexa:build
 

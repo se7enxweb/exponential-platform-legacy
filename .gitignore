@@ -51,3 +51,5 @@ package-lock.json
 .php-cs-fixer.cache
 .idea/
 .DS_Store
+
+/tsconfig.ibexa.json

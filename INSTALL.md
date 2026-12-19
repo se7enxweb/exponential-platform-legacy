@@ -42,6 +42,7 @@
 6. **Build frontend assets**:
    ```bash
    yarn install
+   composer run-script ibexa-assets   # var/encore and tsconfig.ibexa.json for the Ibexa 6 webpack configs
    yarn dev
    ```
 7. **Configure the web server** to point `DocumentRoot` at `public/` and restart PHP-FPM / the web server.
@@ -858,6 +859,7 @@ See Section 8.
 ```bash
 source ~/.nvm/nvm.sh && nvm use 24
 yarn install
+composer run-script ibexa-assets   # var/encore and tsconfig.ibexa.json for the Ibexa 6 webpack configs
 yarn dev
 ```
 
@@ -1353,6 +1355,7 @@ corepack enable    # activates yarn 1.22.22 as declared in package.json
 
 ```bash
 yarn install
+composer run-script ibexa-assets   # var/encore and tsconfig.ibexa.json for the Ibexa 6 webpack configs
 ```
 
 ### Build for development (with source maps)
