@@ -49,7 +49,8 @@
         "se7enxweb/ezplatform-alloyeditor-element-width": "^2.0",
         "se7enxweb/graphql-php": "^0.13.13",
         "se7enxweb/flysystem": "^1.1.11",
-        "se7enxweb/psr-http-message-bridge": "^2.3.2"
+        "se7enxweb/psr-http-message-bridge": "^2.3.2",
+        "symfony/notifier": "5.4.*"
     },
     "require-dev": {
         "symfony/debug-bundle": "5.4.*",
