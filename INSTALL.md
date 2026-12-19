@@ -128,7 +128,10 @@ The detailed sections below expand each step.
   (and its Content Browser) is written for PHP 8.4. `composer create-project` runs `bin/add-netgen-layouts` at
   the end: on PHP 8.4 or 8.5 it sets `config.platform.php` to the running PHP and adds
   `netgen/layouts-ibexa` and `netgen/layouts-standard`; on PHP 8.3 it adds nothing and the project works
-  without them. The legacy layouts extensions (`explayouts`) are installed either way.
+  without them. The legacy layouts extensions (`explayouts`) are installed either way. The step also updates the
+  Platform core and the packages the core lists under `conflict` (e.g. `symfony/finder`), so the core stays on its
+  main line; if Exponential Layouts cannot be added, `composer.json` and `composer.lock` are restored and
+  `composer create-project` stops with the reason, instead of finishing quietly without it.
   - To create a project without Exponential Layouts on PHP 8.4+ too, set `EXP_WITHOUT_NETGEN_LAYOUTS=1` for
     `composer create-project`.
   - To add it later (after moving to PHP 8.4+, or after creating without it), run `php bin/add-netgen-layouts`.

@@ -99,6 +99,8 @@ jobs:
                       composer show "$p" 2>/dev/null | grep -E '^versions' | sed "s#^#$p #" || echo "$p not installed"
                   done
                   test -f ezpublish_legacy/index.php
+                  # user notifications work out of the box: symfony/notifier is installed with the project
+                  php -r 'require "vendor/autoload.php"; exit(interface_exists("Symfony\\Component\\Notifier\\Channel\\ChannelInterface") ? 0 : 1);'
                   test -d ezpublish_legacy/extension/sevenx_exponential_platform_v5_database_translator
 
             - name: Exponential Layouts is added on PHP 8.4 and later
