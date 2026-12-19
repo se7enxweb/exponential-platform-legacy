@@ -27,7 +27,8 @@
         "symfony/runtime": "^8.1",
         "se7enxweb/layouts-core": "dev-master",
         "se7enxweb/layouts-ibexa": "dev-ibexa6",
-        "netgen/layouts-standard": "~2.0.0"
+        "netgen/layouts-standard": "~2.0.0",
+        "symfony/notifier": "^8.1"
     },
     "require-dev": {
         "symfony/debug-bundle": "^8.1",
