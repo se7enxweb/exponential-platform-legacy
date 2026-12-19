@@ -1,15 +1,15 @@
 #!/usr/bin/env php
 <?php
 /**
- * Adds Exponential Layouts 2 to a new project on PHP 8.4 or later (Composer's post-create-project-cmd).
+ * Adds Exponential Platform Layouts 2 to a new project on PHP 8.4 or later (Composer's post-create-project-cmd).
  *
- * Exponential Layouts 2 and its Content Browser need PHP 8.4. The shipped composer.lock is resolved for PHP 8.3, so
+ * Exponential Platform Layouts 2 and its Content Browser need PHP 8.4. The shipped composer.lock is resolved for PHP 8.3, so
  * they are not part of it: on PHP 8.4 and later this script adds them right after `composer create-project`, so
  * Layouts is there by default; on PHP 8.3 the project installs without it. Its bundles and routes are already
  * listed in the project and take effect once the packages are installed (src/Kernel.php).
  *
  *   php bin/add-netgen-layouts            run by composer create-project; safe to run again later
- *   EXP_WITHOUT_NETGEN_LAYOUTS=1          create the project without Exponential Layouts on PHP 8.4+ too
+ *   EXP_WITHOUT_NETGEN_LAYOUTS=1          create the project without Exponential Platform Layouts on PHP 8.4+ too
  *
  * The update also takes the Platform core (se7enxweb/exponential-platform-dxp-core) and every installed package the
  * core lists under "conflict" (the core guards against broken releases, e.g. of symfony/finder): otherwise Composer
@@ -18,7 +18,7 @@
  * and afterwards checks that it is still on main.
  *
  * A failure is loud: composer.json and composer.lock are restored, the packages reinstalled, and the script exits
- * with an error that says what failed and how to add Exponential Layouts by hand (INSTALL.md, "Exponential Layouts");
+ * with an error that says what failed and how to add Exponential Platform Layouts by hand (INSTALL.md, "Exponential Platform Layouts");
  * EXP_WITHOUT_NETGEN_LAYOUTS=1 creates the project without it.
  */
 
@@ -26,17 +26,17 @@ $packages = ['netgen/layouts-ibexa:^2.0', 'netgen/layouts-standard:^2.0'];
 $root = dirname(__DIR__);
 
 if (getenv('EXP_WITHOUT_NETGEN_LAYOUTS')) {
-    fwrite(STDOUT, "Exponential Layouts: not added (EXP_WITHOUT_NETGEN_LAYOUTS is set).\n");
+    fwrite(STDOUT, "Exponential Platform Layouts: not added (EXP_WITHOUT_NETGEN_LAYOUTS is set).\n");
     exit(0);
 }
 if (PHP_VERSION_ID < 80400) {
-    fwrite(STDOUT, 'Exponential Layouts: not added. It needs PHP 8.4 or later, this is PHP ' . PHP_VERSION . ".\n"
+    fwrite(STDOUT, 'Exponential Platform Layouts: not added. It needs PHP 8.4 or later, this is PHP ' . PHP_VERSION . ".\n"
         . "  The project works without it. On PHP 8.4+ add it later with: php bin/add-netgen-layouts\n");
     exit(0);
 }
 $installed = $root . '/vendor/composer/installed.json';
 if (is_file($installed) && str_contains((string) file_get_contents($installed), '"name": "netgen/layouts-ibexa"')) {
-    fwrite(STDOUT, "Exponential Layouts: already installed.\n");
+    fwrite(STDOUT, "Exponential Platform Layouts: already installed.\n");
     exit(0);
 }
 
@@ -52,9 +52,9 @@ $run = static function (array $args) use ($composer, $root): int {
 };
 
 $platform = PHP_MAJOR_VERSION . '.' . PHP_MINOR_VERSION . '.0';
-fwrite(STDOUT, "Exponential Layouts: adding it for PHP $platform (the lock was resolved for PHP 8.3).\n");
+fwrite(STDOUT, "Exponential Platform Layouts: adding it for PHP $platform (the lock was resolved for PHP 8.3).\n");
 // se7enxweb/exponential-php-floor is locked at its PHP 8.3 line (1.2.x, PHP < 8.4); its 1.3.x line is the one for
-// PHP 8.4 and later, so it is updated together with Exponential Layouts, or the update cannot be resolved.
+// PHP 8.4 and later, so it is updated together with Exponential Platform Layouts, or the update cannot be resolved.
 $backup = [];
 foreach (['composer.json', 'composer.lock'] as $file) {
     $backup[$file] = is_file($root . '/' . $file) ? file_get_contents($root . '/' . $file) : null;
@@ -111,7 +111,7 @@ if ($run(['config', 'platform.php', $platform]) !== 0) {
     $failed = 'composer require of ' . implode(', ', $packages) . ' failed';
 } elseif ($run(array_merge(['update', '--no-interaction', '--with-dependencies'], $names,
         ['se7enxweb/exponential-php-floor', $core], $coreConflicts, $keepCore)) !== 0) {
-    $failed = 'composer update of Exponential Layouts failed (see the output above)';
+    $failed = 'composer update of Exponential Platform Layouts failed (see the output above)';
 } elseif (!$coreOnMain()) {
     $failed = "the update moved $core off its main line";
 }
@@ -122,12 +122,12 @@ if ($failed !== null) {
         }
     }
     $run(['install', '--no-interaction']);
-    fwrite(STDERR, "Exponential Layouts: could not be added: $failed.\n"
+    fwrite(STDERR, "Exponential Platform Layouts: could not be added: $failed.\n"
         . "  composer.json and composer.lock are restored and the project works without it.\n"
-        . "  To add it later: php bin/add-netgen-layouts (see INSTALL.md, \"Exponential Layouts\");\n"
+        . "  To add it later: php bin/add-netgen-layouts (see INSTALL.md, \"Exponential Platform Layouts\");\n"
         . "  to create the project without it: EXP_WITHOUT_NETGEN_LAYOUTS=1.\n");
     exit(1);
 }
-fwrite(STDOUT, "Exponential Layouts: added. exponential:install creates its tables. If the database is installed already:\n"
+fwrite(STDOUT, "Exponential Platform Layouts: added. exponential:install creates its tables. If the database is installed already:\n"
     . "  php bin/console doctrine:migrations:migrate --configuration=vendor/netgen/layouts-core/migrations/doctrine.yaml\n");
 exit(0);
