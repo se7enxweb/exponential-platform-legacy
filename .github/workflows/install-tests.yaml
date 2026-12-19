@@ -103,6 +103,14 @@ jobs:
                   php -r 'require "vendor/autoload.php"; exit(interface_exists("Symfony\\Component\\Notifier\\Channel\\ChannelInterface") ? 0 : 1);'
                   test -d ezpublish_legacy/extension/sevenx_exponential_platform_v5_database_translator
 
+            - name: Core from a branch of se7enxweb/core (test branch only)
+              working-directory: project
+              run: |
+                  composer config repositories.core-branch vcs https://github.com/se7enxweb/core
+                  composer require --no-progress -W 'se7enxweb/exponential-platform-dxp-core:dev-fix/anonymous-login-all-siteaccesses as 6.0.0.3' 2>&1 | tail -n 20
+                  composer show se7enxweb/exponential-platform-dxp-core | grep -E '^(versions|source)'
+                  grep -c "1766001124" vendor/se7enxweb/exponential-platform-dxp-core/src/bundle/RepositoryInstaller/Migration/sql/import-data-*.sql || true
+
             - name: Exponential Layouts is installed
               working-directory: project
               run: composer show se7enxweb/layouts-ibexa | grep -E '^versions'
