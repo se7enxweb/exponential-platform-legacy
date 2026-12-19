@@ -184,7 +184,7 @@ Browser Request
                  REST API v2 (/api/ezp/v2/)
                  GraphQL API
                  Platform Admin UI (/adminui/)
-                 Exponential Layouts (NOT included in Platform v3)
+                 Exponential Platform Layouts (NOT included in Platform v3)
 ```
 
 **Both kernels share the same database.** Doctrine ORM (new stack) and the Legacy database abstraction layer both connect to the same MySQL/MariaDB/PostgreSQL database. The Legacy kernel writes to `ezpublish_legacy/var/` for cache and compiled templates; the new stack uses `var/` for Symfony cache.
