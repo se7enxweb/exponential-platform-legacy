@@ -100,12 +100,12 @@
     },
     "scripts": {
         "auto-scripts": {
-            "bazinga:js-translation:dump public/assets --merge-domains": "symfony-cmd",
-            "assets:install --symlink --relative %PUBLIC_DIR%": "symfony-cmd",
-            "ezpublish:legacy:assets_install --symlink --relative %PUBLIC_DIR%": "symfony-cmd",
-            "ezpublish:legacybundles:install_extensions --relative": "symfony-cmd",
-            "cache:clear": "symfony-cmd",
-            "assets:install %PUBLIC_DIR%": "symfony-cmd"
+            "bin/console bazinga:js-translation:dump public/assets --merge-domains": "php-script",
+            "bin/console assets:install --symlink --relative %PUBLIC_DIR%": "php-script",
+            "bin/console ezpublish:legacy:assets_install --symlink --relative %PUBLIC_DIR%": "php-script",
+            "bin/console ezpublish:legacybundles:install_extensions --relative": "php-script",
+            "bin/console cache:clear": "php-script",
+            "bin/console assets:install %PUBLIC_DIR%": "php-script"
         },
         "project-scripts": [
             "@php bin/console ezpublish:legacybundles:install_extensions --relative",
@@ -127,7 +127,6 @@
     },
     "conflict": {
         "netgen/ibexa-site-api": "7.0.1 || 7.0.2",
-        "symfony/symfony": "*",
         "twig/twig": "3.x-dev"
     },
     "minimum-stability": "dev",
