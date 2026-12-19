@@ -34,7 +34,7 @@ jobs:
         strategy:
             fail-fast: false
             matrix:
-                # PHP 8.6 cannot install this line yet: Exponential Layouts 1.4
+                # PHP 8.6 cannot install this line yet: Exponential Platform Layouts 1.4
                 # (se7enxweb/layouts-core) requires ezyang/htmlpurifier, and every
                 # release of it (up to 4.19.1) declares PHP ~8.5.0 at most.
                 php: ['8.0', '8.1', '8.2', '8.3', '8.4', '8.5']
