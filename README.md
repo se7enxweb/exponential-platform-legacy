@@ -231,9 +231,11 @@ Exponential Platform Legacy is maintained by [7x](https://se7enx.com) and the Ex
   6.x line in their se7enxweb ports;
 - Symfony by Symfony SAS and its contributors, provided here through 7x Synergy.
 
+Copyright (C) 1998-2026 Exponential Foundation and 7x (se7enx.com). All rights reserved unless otherwise noted.
+
 Copyright (C) 1999-2025 Ibexa AS (formerly eZ Systems AS). All rights reserved.
 
-Copyright (C) 2025-2026 7x (se7enx.com). Changes by 7x are available under the same open-source license (GNU GPL v2).
+Copyright (C) 1998-2026 7x (se7enx.com). Changes by 7x are available under the same open-source license (GNU GPL v2).
 
 This source code is available separately under the Ibexa Business Use License Agreement (Ibexa BUL),
 version 2.4 or later versions, granted by having a valid Ibexa DXP subscription
