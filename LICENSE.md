@@ -1,4 +1,4 @@
-Copyright (C) 2025-2026 7x (se7enx.com). Changes by 7x are available under the same open-source license (GNU GPL v2).
+Copyright (C) 1998-2026 7x (se7enx.com). Changes by 7x are available under the same open-source license (GNU GPL v2).
 
 # GNU GENERAL PUBLIC LICENSE
 
