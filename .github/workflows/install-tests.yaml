@@ -107,7 +107,9 @@ jobs:
               working-directory: project
               run: |
                   composer config repositories.core-branch vcs https://github.com/se7enxweb/core
-                  composer require --no-progress -W 'se7enxweb/exponential-platform-dxp-core:dev-fix/anonymous-login-all-siteaccesses as 6.0.0.3' 2>&1 | tail -n 20
+                  composer config repositories.rtdt-branch vcs https://github.com/se7enxweb/NetgenRichTextDataTypeBundle
+                  composer require --no-progress -W 'se7enxweb/exponential-platform-dxp-core:dev-fix/anonymous-login-all-siteaccesses as 6.0.0.3' 'se7enxweb/richtext-datatype-bundle:dev-fix/richtext-storage-dom-document-loader as 6.x-dev' 2>&1 | tail -n 20
+                  composer show se7enxweb/richtext-datatype-bundle | grep -E '^(versions|source)'
                   composer show se7enxweb/exponential-platform-dxp-core | grep -E '^(versions|source)'
                   grep -c "1766001124" vendor/se7enxweb/exponential-platform-dxp-core/src/bundle/RepositoryInstaller/Migration/sql/import-data-*.sql || true
 
