@@ -27,7 +27,7 @@
         "se7enxweb/tagsbundle": "^7.0.0",
         "symfony/flex": "^2",
         "symfony/runtime": "^8.1",
-        "se7enxweb/layouts-core": "dev-master",
+        "se7enxweb/layouts-core": "^2.0.0",
         "se7enxweb/layouts-ibexa": "^3.0.0",
         "netgen/layouts-standard": "~2.0.0",
         "se7enxweb/post-install": "^6.0.0.3"
