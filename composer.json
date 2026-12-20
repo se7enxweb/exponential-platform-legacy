@@ -17,7 +17,7 @@
         "netgen/layouts-ibexa": "^1.4",
         "netgen/layouts-standard": "^1.4",
         "nyholm/psr7": "^1.0",
-        "se7enxweb/exponential-platform-dxp": "^1.2.0.0",
+        "se7enxweb/exponential-platform-dxp": "~1.2.0.0",
         "se7enxweb/legacy-bridge": "^4.0.0.0",
         "se7enxweb/ngsymfonytools": "^4.0.0.0",
         "se7enxweb/richtext-datatype-bundle": "*",
@@ -34,7 +34,8 @@
         "se7enxweb/layouts-core": "~1.4.14",
         "se7enxweb/content-browser": "^1.4.2@stable",
         "se7enxweb/ibexa-site-api": "~6.2.6",
-        "se7enxweb/site-bundle": "~3.3.6",
+        "se7enxweb/site-bundle": "~3.3.9",
+        "se7enxweb/query-translator": "^1.1.0.1",
         "se7enxweb/ibexa-search-extra": "~3.6.3",
         "se7enxweb/exponential-platform-dxp-php-floor": "^1.0",
         "symfony/notifier": "5.4.*"

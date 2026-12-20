@@ -116,10 +116,11 @@ requires se7enxweb forks that carry them, and lists the advisory ids those forks
   PhpSpreadsheet up to 5.x, so the current Netgen site bundle installs on PHP 8.5 too
 - `se7enxweb/twig` 3.19.1 (3.11.4 on PHP 7.4) replaces `twig/twig` and `twig/intl-extra` with the 2026 fixes backported (on PHP 7.4
   and 8.0 no fixed upstream Twig release installs)
-- `se7enxweb/ibexa-site-api` 6.2.7, `se7enxweb/ibexa-search-extra` 3.6.4 and `se7enxweb/site-bundle` 3.3.7
+- `se7enxweb/ibexa-site-api` 6.2.7, `se7enxweb/ibexa-search-extra` 3.6.4 and `se7enxweb/site-bundle` 3.3.9
   replace the Netgen packages; they are Netgen's 6.2.5, 3.6.2 and 3.3.5 with the code in PHP 7.4 syntax; the
   Netgen releases need PHP 8.1, and the older ones that run on PHP 7.4 and 8.0 do not match the platform core
 - `se7enxweb/layouts-core` and `se7enxweb/content-browser` 1.4 replace the Netgen packages and run on PHP 7.4 and 8.0
+- `se7enxweb/query-translator` 1.1.0.1 replaces `netgen/query-translator` 1.1, which the platform Solr search engine requires
 - On PHP 7.4 only: `se7enxweb/exponential-platform-dxp-php-floor` 1.0.0 requires `se7enxweb/graphql-php` 14.11.11
   (webonyx/graphql-php 14 with the 2026 fixes; the GraphQL bundle that installs on PHP 7.4 needs 14.x); on PHP 8.0
   and later its 1.1.0 requires nothing. A conflict keeps out the webonyx releases those advisories cover.
