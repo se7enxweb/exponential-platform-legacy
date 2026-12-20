@@ -26,7 +26,7 @@
         "se7enxweb/exponential-platform-dxp": "^3.3.44.1",
         "se7enxweb/ezplatform-admin-ui-assets": "^5.3.7",
         "se7enxweb/legacy-bridge": "^3.0.0.35",
-        "se7enxweb/synergy": "5.4.x-dev",
+        "se7enxweb/synergy": "~5.4.61",
         "se7enxweb/symfony-flex": "^2.10.3",
         "symfony/console": "5.4.*",
         "symfony/dotenv": "5.4.*",
@@ -68,7 +68,7 @@
         "symfony/css-selector": "5.4.*",
         "symfony/phpunit-bridge": "5.4.*"
     },
-    "minimum-stability": "dev",
+    "minimum-stability": "stable",
     "prefer-stable": true,
     "config": {
         "allow-plugins": {
