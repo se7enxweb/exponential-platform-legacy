@@ -9,7 +9,7 @@ book's [chapter 4.13](book/04-installing.md#413-the-whole-install-per-line) inst
 
 | | 2.5 line |
 |---|---|
-| PHP | 8.1 to 8.6 (tested; the skeleton says `^7.1.3 \|\| ^8.0` and the legacy kernel `se7enxweb/exponential ^6.0.12` needs 8.1, see below), with `curl`, `intl`, `mbstring`, `pdo` plus the PDO driver of your database, `xml`, `xsl`, `zip`, `fileinfo`, `gd` or `imagick`; for SQLite both `pdo_sqlite` and `sqlite3` |
+| PHP | 8.1 to 8.6 (tested; the skeleton says `^7.1.3 \|\| ^8.0` and the legacy kernel `se7enxweb/exponential dev-main` declares `^7.4 \|\| ^8.0 ...`, see below), with `curl`, `intl`, `mbstring`, `pdo` plus the PDO driver of your database, `xml`, `xsl`, `zip`, `fileinfo`, `gd` or `imagick`; for SQLite both `pdo_sqlite` and `sqlite3` |
 | `memory_limit` | 256M at least; both kernels run in one process |
 | `date.timezone` | set in `php.ini` |
 | Database | MySQL 5.7+ / MariaDB 10.0+ (`utf8mb4`), PostgreSQL 9.5+, or SQLite 3.35+ for development and tests |
@@ -60,11 +60,10 @@ Guzzle 6, for which no fixed release exists; Behat uses the in-process Symfony s
 below 2.3.16 matches PKSA-wtj8-672s-hw2j (BREACH through a VCL that compresses JSON and REST API responses); the 0.9
 VCL never compressed them, so that advisory is listed in the same two places.
 
-**PHP 8.1 to 8.6 are tested; PHP 8.0 does not install at the moment.** The legacy kernel releases 6.0.12 to 6.0.14
-declare PHP `^8.1`, and on PHP 8.1 and later Composer installs the newest of them. On PHP 8.0 Composer used to take the
-6.0.x development line (`se7enxweb/exponential` `main`), which declares `^8.0`, but since 2026-12-04 that line requires
-`symfony/notifier` 5.4 or later, which cannot be installed next to the Symfony 3.4 of this line, so Composer finds no
-installable set on PHP 8.0. Exponential Velocity needs PHP 8.1 in any case.
+**PHP 8.1 to 8.6 are tested.** The legacy kernel always comes from its main branch: the project requires
+`se7enxweb/exponential` as `dev-main` (aliased `6.0.x-dev`) on every PHP version, never a kernel release (6.0.12 to
+6.0.14). Main declares `^7.4 || ^8.0 ...`, and the project resolves on PHP 8.0 as well (not tested end to end).
+Exponential Velocity needs PHP 8.1 in any case.
 
 Always give the version. Without one, Composer takes the newest stable tag: until 2026-10-05 that was `v5.0.3`, which
 (by a release mistake) contains this 2.5 line; since then it is [`v5.0.3.1`](https://github.com/se7enxweb/exponential-platform-legacy/releases/tag/v5.0.3.1), the 5 line. For the 5 line use `:5.x-dev` or

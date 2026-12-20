@@ -51,8 +51,8 @@ states the widest range; required packages narrow it.
 
 | Line | Skeleton `composer.json` | Narrowed by | Floor in practice |
 |---|---|---|---|
-| 2.5 | `^7.1.3 \|\| ^8.0` (from `v2.5.0.6`; `^7.1.3 \|\| ^8.1 \|\| ^8.2` before) | `se7enxweb/exponential ^6.0.12`: the releases 6.0.12 to 6.0.14 declare `^8.1 \|\| ... \|\| ^8.8`, the 6.0.x line (`main`, 6.0.15) `^8.0 \|\| ... \|\| ^8.8` | **8.0** (8.1 up to `v2.5.0.5`) |
-| 3.x | `^8.0` | the same kernel range, through LegacyBridge 3 (`se7enxweb/exponential ^6.0.12`) | **8.1** |
+| 2.5 | `^7.1.3 \|\| ^8.0` (from `v2.5.0.6`; `^7.1.3 \|\| ^8.1 \|\| ^8.2` before) | `se7enxweb/exponential dev-main` (the kernel always comes from its main branch, which declares `^7.4 \|\| ^8.0 \|\| ... \|\| ^8.8`) | **8.0** (8.1 up to `v2.5.0.5`) |
+| 3.x | `^8.0` | LegacyBridge 3; the kernel is required as `dev-main` from `v3.3.44.19` | **8.0** |
 | 4.6.x | `^7.4 \|\| ^8.0 \|\| ... \|\| ^8.5` | LegacyBridge 4 (`php ^8.0`); the kernel's `dev-main` declares `^8.0 ...` | **8.0** |
 | 5.x | `>=8.3` | LegacyBridge 5 (`php ^8.4`, every release from 5.0.0.0 to 5.0.10) | **8.4** |
 
