@@ -119,7 +119,7 @@ Exponential Platform Legacy is database, platform and browser independent. Becau
 | **Language** | PHP 8.0 → 8.5 |
 | **Framework** | Symfony 5.4 LTS |
 | **CMS Core (legacy)** | Exponential (Legacy) 6.x (`ezpublish_legacy/`) |
-| **CMS Core (new stack)** | Exponential Platform 3.3 OSS (`se7enxweb/oss ~3.3`) |
+| **CMS Core (new stack)** | Exponential Platform 3.3 OSS (`se7enxweb/exponential-platform-dxp ^3.3.44.1`) |
 | **Bridge** | LegacyBridge 3.x (`se7enxweb/legacy-bridge`) |
 | **ORM** | Doctrine ORM 2.x |
 | **Template Engine** | Legacy TPL (legacy) + Twig 3.x (new stack) |
