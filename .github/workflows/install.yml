@@ -20,7 +20,6 @@ jobs:
       SYMFONY_ENV: prod
       SYMFONY_DEBUG: '0'
       COMPOSER_NO_INTERACTION: '1'
-      COMPOSER_IGNORE_PLATFORM_REQ: 'php+'
       DATABASE_NAME: exponential
       DATABASE_USER: exponential
       DATABASE_PASSWORD: exponential

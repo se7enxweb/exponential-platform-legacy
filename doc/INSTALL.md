@@ -13,7 +13,7 @@ book's [chapter 4.13](book/04-installing.md#413-the-whole-install-per-line) inst
 | `memory_limit` | 256M at least; both kernels run in one process |
 | `date.timezone` | set in `php.ini` |
 | Database | MySQL 5.7+ / MariaDB 10.0+ (`utf8mb4`), PostgreSQL 9.5+, or SQLite 3.35+ for development and tests |
-| Composer | 2.2 or later (step 2 uses `--ignore-platform-req=php+`) |
+| Composer | 2.2 or later |
 | Asset build | Node.js 14 LTS and Yarn 1.22 (Webpack Encore 1.8.2 and webpack 4.46 do not build on Node.js 16 and later) |
 | Web server | Exponential Velocity, Apache 2.4 or nginx with PHP-FPM ([book, chapter 6](book/06-serving-the-site.md)) |
 
@@ -22,19 +22,16 @@ Details: [chapter 2](book/02-requirements.md).
 ## 2. Get the code
 
 ```bash
-composer create-project --ignore-platform-req=php+ se7enxweb/exponential-platform-legacy:~2.5.0.8 exponential_website
+composer create-project se7enxweb/exponential-platform-legacy:~2.5.0.12 exponential_website
 # or the branch head: se7enxweb/exponential-platform-legacy:dev-master  (also known as 2.5.x-dev)
 cd exponential_website
 ```
 
-**`--ignore-platform-req=php+` is needed on every PHP version**, for `create-project`, `install` and `update` alike
-(or set it once in the shell: `export COMPOSER_IGNORE_PLATFORM_REQ=php+`). The legacy kernel needs PHP 8.1 or later,
-while packages this line depends on still declare an upper bound below PHP 8: `friendsofsymfony/http-cache-bundle` 1.3
-(through `se7enxweb/ezplatform-http-cache` 0.9 and the platform kernel) and `overblog/graphiql-bundle` 0.1 say
-`^5.4 || ^7.0`, several others `^7.1`. Without the switch Composer stops on PHP 8 with "your php version (8.x...) does
-not satisfy that requirement", and on PHP 8.0 and older because the legacy kernel needs 8.1. The `+` ignores only those upper
-bounds: a PHP older than a package's minimum is still refused, and the extension checks still run. Do not use the
-broader `--ignore-platform-reqs`.
+**No platform option is needed since `v2.5.0.12`**: the line installs on PHP 8.1 to 8.5 with Composer's platform and
+security checks on. The packages of the Symfony 3.4 stack that declared PHP 7 ranges only (`friendsofsymfony/http-cache-bundle`
+1.3, `doctrine/orm` 2.7, `symfony-cmf/routing` 2.2, `cron/cron` 1.4 and others) come as 7x forks that allow PHP 8, through
+`se7enxweb/exponential-platform-dxp` 2.5.32.2. Releases up to `v2.5.0.11` still need `--ignore-platform-req=php+` on
+every Composer command; never use the broader `--ignore-platform-reqs`.
 
 **Composer 2.9 and later block packages with security advisories, and this line works with that left on.** The
 2.5 stack runs on 7x Synergy, `se7enxweb/synergy` 3.4 (formerly `se7enxweb/symfony`), which replaces every `symfony/*`
@@ -231,7 +228,7 @@ Chapter: [9.4](book/09-operations.md#94-search) and [9.8](book/09-operations.md#
 ## 10. Updating and troubleshooting
 
 ```bash
-git pull --ff-only && composer install --ignore-platform-req=php+
+git pull --ff-only && composer install
 php bin/console --env=prod cache:clear
 php bin/console --env=prod ezpublish:legacy:script bin/php/ezcache.php --clear-all
 ```
