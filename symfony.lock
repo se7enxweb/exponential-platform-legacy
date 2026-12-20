@@ -434,6 +434,18 @@
     "se7enxweb/admin-ui-assets": {
         "version": "5.0.0.x-dev"
     },
+    "se7enxweb/doctrine-migrations": {
+        "version": "5.0.x-dev"
+    },
+    "se7enxweb/doctrine-schema": {
+        "version": "5.0",
+        "recipe": {
+            "repo": "github.com/se7enxweb/sevenx-recipes",
+            "branch": "master",
+            "version": "5.0",
+            "ref": "1413692e3ec5e26140b7d9d1d57d950ff38d5381"
+        }
+    },
     "se7enxweb/exponential-platform-dxp": {
         "version": "1.4",
         "recipe": {
@@ -617,8 +629,29 @@
     "se7enxweb/ezplatform-xmltext-fieldtype": {
         "version": "5.x-dev"
     },
+    "se7enxweb/fieldtype-richtext": {
+        "version": "5.0",
+        "recipe": {
+            "repo": "github.com/se7enxweb/sevenx-recipes",
+            "branch": "master",
+            "version": "5.0",
+            "ref": "1413692e3ec5e26140b7d9d1d57d950ff38d5381"
+        }
+    },
+    "se7enxweb/jms-translation-bundle": {
+        "version": "2.x-dev"
+    },
     "se7enxweb/legacy-bridge": {
         "version": "5.x-dev"
+    },
+    "se7enxweb/rest": {
+        "version": "5.0",
+        "recipe": {
+            "repo": "github.com/se7enxweb/sevenx-recipes",
+            "branch": "master",
+            "version": "5.0",
+            "ref": "1413692e3ec5e26140b7d9d1d57d950ff38d5381"
+        }
     },
     "se7enxweb/richtext-datatype-bundle": {
         "version": "5.x-dev"
@@ -676,6 +709,21 @@
         ]
     },
     "se7enxweb/system-info": {
+        "version": "dev-main"
+    },
+    "se7enxweb/tagsbundle": {
+        "version": "6.0",
+        "recipe": {
+            "repo": "github.com/se7enxweb/sevenx-recipes",
+            "branch": "master",
+            "version": "5.0",
+            "ref": "6bdb4570eecf0db4c8ebe8201c106212e953f95c"
+        },
+        "files": [
+            "config/routes/netgen_tags.yaml"
+        ]
+    },
+    "se7enxweb/templated-uri-bundle": {
         "version": "dev-main"
     },
     "symfony/console": {
