@@ -150,9 +150,9 @@ from the configuration the skeleton or its Symfony Flex recipe installs.
 | Platform new stack | `se7enxweb/ezpublish-kernel ~7.5.42` | `se7enxweb/oss ~3.3.0.0`, `se7enxweb/ezplatform-kernel ~1.3.43` | `se7enxweb/exponential-platform-dxp 4.6.x-LB-dev` | `se7enxweb/exponential-platform-dxp dev-5.x-LB` |
 | Upstream it was built from | eZ Platform 2.5 | Ibexa OSS 3.3 | Ibexa DXP 4.6 (OSS) | Ibexa DXP 5.0 (OSS) |
 | LegacyBridge (`se7enxweb/legacy-bridge`) | `^2.1` (2.1.x) | `^3.0.0.35` (3.0.0.x) | `^4.0.0.0` (4.0.0.x) | `^5.0.0.0` (5.0.x) |
-| Legacy kernel (`se7enxweb/exponential`) | `^6.0.12`, required directly | `^6.0.12`, through the bridge | `dev-main`, through the bridge | `dev-main`, through the bridge |
+| Legacy kernel (`se7enxweb/exponential`) | `dev-main`, required directly | `dev-main`, required directly (from `v3.3.44.19`) | `dev-main`, through the bridge | `dev-main`, through the bridge |
 | PHP in `composer.json` | `^7.1.3 \|\| ^8.0` (`^7.1.3 \|\| ^8.1 \|\| ^8.2` up to `v2.5.0.5`) | `^8.0` | `^7.4 \|\| ^8.0 ... \|\| ^8.5` | `>=8.3` |
-| PHP that resolves in practice | **8.0 or later** from `v2.5.0.6` (on 8.0 Composer installs the kernel's 6.0.x line, 6.0.15, which declares `^8.0`; on 8.1 and later the newest release, as 6.0.12 to 6.0.14 declare `^8.1 \|\| ... \|\| ^8.8`) | **8.1 or later** (same kernel range) | **8.0 or later** (LegacyBridge 4 declares `^8.0`) | **8.4 or later** (LegacyBridge 5 declares `^8.4`) |
+| PHP that resolves in practice | **8.0 or later** from `v2.5.0.6` (the kernel comes from its main branch, which declares `^7.4 \|\| ^8.0 ...`) | **8.0 or later** (same kernel) | **8.0 or later** (LegacyBridge 4 declares `^8.0`) | **8.4 or later** (LegacyBridge 5 declares `^8.4`) |
 | Web root | `web/` | `public/` | `public/` | `public/` |
 | Front controller | `web/app.php` (and `web/app_dev.php`) | `public/index.php` | `public/index.php` (Symfony Runtime) | `public/index.php` (Symfony Runtime) |
 | Console | `bin/console` | `bin/console` | `bin/console` | `bin/console` |
