@@ -142,6 +142,10 @@ Exponential Platform Legacy is database, platform and browser independent. Becau
 ## Requirements
 
 - PHP 8.0+ (8.2, 8.3, or 8.5 recommended)
+  - On PHP 8.0 the Exponential 6 (Legacy) kernel comes from its development line (`se7enxweb/exponential` `main`,
+    `6.0.x-dev`): the released 6.0.12 to 6.0.14 need PHP 8.1, and the project requires
+    `^6.0.12 || 6.0.x-dev@dev` so that Composer takes the newest release on PHP 8.1 and later and `main` only where
+    no release fits. This lasts until 6.0.15, which supports PHP 7.4 and later, is released.
 - A web server: Apache 2.4 or Nginx 1.18+
 - A database server: MySQL 8.0+, MariaDB 10.3+, PostgreSQL 14+, or SQLite 3.35+ (dev/testing — zero config, no server needed)
 - Composer 2.x

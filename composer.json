@@ -24,6 +24,7 @@
         "ext-ctype": "*",
         "ext-iconv": "*",
         "se7enxweb/exponential-platform-dxp": "^3.3.44.1",
+        "se7enxweb/exponential": "^6.0.12 || 6.0.x-dev@dev",
         "se7enxweb/ezplatform-admin-ui-assets": "^5.3.7",
         "se7enxweb/legacy-bridge": "^3.0.0.35",
         "se7enxweb/synergy": "~5.4.61",
