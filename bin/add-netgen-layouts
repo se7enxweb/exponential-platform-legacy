@@ -13,9 +13,10 @@
  *
  * The update also takes the Platform core (se7enxweb/exponential-platform-dxp-core) and every installed package the
  * core lists under "conflict" (the core guards against broken releases, e.g. of symfony/finder): otherwise Composer
- * could not keep the core on its main line and fell back to an older core line that does not boot. The update keeps
- * the core at the commit the project was locked with (--with=se7enxweb/exponential-platform-dxp-core:dev-main#<ref>),
- * and afterwards checks that it is still on main.
+ * could not keep the core on its line and fell back to an older core line that does not boot. The update keeps the
+ * core at what the project was locked with (--with=se7enxweb/exponential-platform-dxp-core:dev-main#<ref> on main,
+ * --with=se7enxweb/exponential-platform-dxp-core:<version> on a release), and afterwards checks that it is still on
+ * that line (main, or the same released minor version).
  *
  * A failure is loud: composer.json and composer.lock are restored, the packages reinstalled, and the script exits
  * with an error that says what failed and how to add Exponential Platform Layouts by hand (INSTALL.md, "Exponential Platform Layouts");
@@ -93,17 +94,28 @@ $lockedCore = static function () use ($root, $core): ?array {
     return null; // the project does not use the core package directly
 };
 $coreBefore = $lockedCore();
-$coreOnMain = static function () use ($lockedCore): bool {
+// The core has to stay on the line the project was created with: on main when it was locked from main, else on
+// the same released minor version (e.g. v5.1.x), never an older core line.
+$coreLine = static fn (string $version): string => $version === 'dev-main'
+    ? 'dev-main'
+    : implode('.', array_slice(explode('.', ltrim($version, 'v')), 0, 2));
+$coreOnMain = static function () use ($lockedCore, $coreBefore, $coreLine): bool {
     $now = $lockedCore();
+    if ($now === null || $coreBefore === null) {
+        return true;
+    }
 
-    return $now === null || $now['version'] === 'dev-main';
+    return $coreLine($now['version']) === $coreLine($coreBefore['version']);
 };
 // Keep the core at the commit the project was created with, for this update only (Composer's --with): otherwise the
 // solver either takes a newer main of the core than the rest of the project was locked with, or satisfies the
 // Layouts requirement on ibexa/core with the upstream package and an older core line.
-$keepCore = $coreBefore !== null && $coreBefore['version'] === 'dev-main' && $coreBefore['reference'] !== ''
-    ? ['--with=' . $core . ':dev-main#' . $coreBefore['reference']]
-    : [];
+$keepCore = [];
+if ($coreBefore !== null && $coreBefore['version'] === 'dev-main' && $coreBefore['reference'] !== '') {
+    $keepCore = ['--with=' . $core . ':dev-main#' . $coreBefore['reference']];
+} elseif ($coreBefore !== null && $coreBefore['version'] !== '' && !str_starts_with($coreBefore['version'], 'dev-')) {
+    $keepCore = ['--with=' . $core . ':' . ltrim($coreBefore['version'], 'v')];
+}
 $failed = null;
 if ($run(['config', 'platform.php', $platform]) !== 0) {
     $failed = 'composer config platform.php failed';
@@ -113,7 +125,7 @@ if ($run(['config', 'platform.php', $platform]) !== 0) {
         ['se7enxweb/exponential-php-floor', $core], $coreConflicts, $keepCore)) !== 0) {
     $failed = 'composer update of Exponential Platform Layouts failed (see the output above)';
 } elseif (!$coreOnMain()) {
-    $failed = "the update moved $core off its main line";
+    $failed = "the update moved $core off the line the project was created with";
 }
 if ($failed !== null) {
     foreach ($backup as $file => $contents) {
