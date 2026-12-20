@@ -222,7 +222,7 @@ ls -d web public 2>/dev/null
 |---|---|---|---|
 | `Symfony 3.4.x (kernel: app, env: dev, debug: true)` (the 2.5 console defaults to `dev`) | `se7enxweb/ezpublish-kernel`, `legacy-bridge ^2.1` | `web` | 2.5 |
 | `Symfony 5.4.x ...` | `se7enxweb/ezplatform-kernel`, `legacy-bridge ^3.0.0.35` | `public` | 3.x |
-| `Symfony 5.4.x ...` | `exponential-platform-dxp 4.6.x-LB-dev`, `legacy-bridge ^4.0.0.0` | `public` | 4.6.x |
+| `Symfony 5.4.x ...` | `exponential-platform-dxp ^1.2.0.0`, `legacy-bridge ^4.0.0.0` | `public` | 4.6.x |
 | `Symfony 7.4.x ...` | `exponential-platform-dxp dev-5.x-LB`, `legacy-bridge ^5.0.0.0` | `public` | 5.x |
 
 The first line of `--version` also names the environment and the debug flag the console runs with, which is the first

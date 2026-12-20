@@ -43,8 +43,8 @@ tag is never moved or re-cut, and a mistake in one is corrected by publishing th
 
 Within the 3.x line, the `v3.0.0.x` series came first; `v3.3.44.x` is the current series. The `v4.6.23.0` tag still
 required `se7enxweb/exponential-platform-dxp 4.6.x-dev`; from `v4.6.23.1` on the skeleton requires the
-LegacyBridge branch `4.6.x-LB-dev` of that package. `v5.0.0` required LegacyBridge `^4.0.0.0`; from `v5.0.1` on it is
-`^5.0.0.0`.
+LegacyBridge branch `4.6.x-LB-dev` of that package, and from `v4.6.23.13` on its first release, `^1.2.0.0`.
+`v5.0.0` required LegacyBridge `^4.0.0.0`; from `v5.0.1` on it is `^5.0.0.0`.
 
 The releases of 2026-10-05, [`v2.5.0.4`](https://github.com/se7enxweb/exponential-platform-legacy/releases/tag/v2.5.0.4), [`v3.3.44.8`](https://github.com/se7enxweb/exponential-platform-legacy/releases/tag/v3.3.44.8), [`v4.6.23.3`](https://github.com/se7enxweb/exponential-platform-legacy/releases/tag/v4.6.23.3) and [`v5.0.3.1`](https://github.com/se7enxweb/exponential-platform-legacy/releases/tag/v5.0.3.1), carry the branch fixes listed in
 chapter 1, [Fixes released on 2026-10-05](01-introduction.md#fixes-released-on-2026-10-05).
@@ -108,7 +108,7 @@ line, checked against the versions Packagist publishes:
 A tilde with all four positions (`~2.5.0.3`) allows the last position to grow and nothing else: `>=2.5.0.3 <2.5.1`.
 
 The 3.x, 4.6.x and 5.x skeletons set `"minimum-stability": "dev"`: even when you create the project from a stable tag,
-some of its dependencies are development branches (`se7enxweb/exponential-platform-dxp 4.6.x-LB-dev` and `dev-5.x-LB`,
+some of its dependencies are development branches (`se7enxweb/exponential-platform-dxp dev-5.x-LB`,
 the legacy kernel `dev-main` through LegacyBridge 4 and 5, `se7enxweb/symfony 5.4.x-dev` on 3.x). Two installs of the
 same tag on different days can therefore resolve to different commits of those packages. Keep the `composer.lock` your
 first install writes (section 3.8) to make later installs repeatable.
