@@ -135,7 +135,7 @@ Exponential Platform Legacy is database, platform and browser independent. Becau
 - Required PHP extensions: `curl`, `intl`, `mbstring`, `pdo`, `pdo_mysql` or `pdo_pgsql` or `pdo_sqlite`, `xml`, `zip`, `fileinfo`, `imagick` or `gd`, `xsl`
 - A web server: Apache 2.4 or Nginx 1.18+
 - A database server: MySQL 5.7+, MariaDB 10.0+, PostgreSQL 9.5+, or **SQLite 3.35+** (zero-config; dev / testing only — requires `pdo_sqlite` + `sqlite3` PHP extensions)
-- Composer 2.2 or later (the install uses `--ignore-platform-req=php+`, see [doc/INSTALL.md](doc/INSTALL.md) step 2)
+- Composer 2.2 or later
 - Node.js 14 LTS (via nvm recommended)
 - Yarn 1.22.x
 
@@ -163,7 +163,7 @@ Exponential Platform Legacy is database, platform and browser independent. Becau
 
 ```bash
 # 1. Create project
-composer create-project --ignore-platform-req=php+ se7enxweb/exponential-platform-legacy:~2.5.0.8 exponential_website
+composer create-project se7enxweb/exponential-platform-legacy:~2.5.0.12 exponential_website
 cd exponential_website
 
 # 2. Configure environment
@@ -272,7 +272,7 @@ symfony server:start
 Create a new project using Composer:
 
 ```bash
-composer create-project --ignore-platform-req=php+ se7enxweb/exponential-platform-legacy:~2.5.0.8 exponential_website
+composer create-project se7enxweb/exponential-platform-legacy:~2.5.0.12 exponential_website
 ```
 
 Always name the version. The other release lines are `:3.x-dev`, `:4.6.x-dev` and, for Symfony 7, `:5.x-dev` (or the
