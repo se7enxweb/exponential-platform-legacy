@@ -23,7 +23,7 @@
         "se7enxweb/richtext-datatype-bundle": "*",
         "se7enxweb/ezplatformsearch": "^2.0.0",
         "se7enxweb/ezplatform-xmltext-fieldtype": "^4.0.0",
-        "se7enxweb/site-legacy-bundle": "^2.0.0.1",
+        "se7enxweb/site-legacy-bundle": "^2.0.0.7",
         "se7enxweb/tagsbundle": "~5.3.3",
         "symfony/doctrine-messenger": "5.4.*",
         "symfony/flex": "^1.21 || ^2",
