@@ -53,7 +53,7 @@ This is an independent, 7x + community-driven continuation of the platform. The 
 
 Active work on this line:
 
-- Security fixes through the se7enxweb package forks (PSR-7 bridge 2.3.2, graphql-php 0.13.13, Twig 3.19.3)
+- Security fixes through the se7enxweb package forks (PSR-7 bridge 2.3.2, graphql-php 0.13.13, Twig 3.19.3, JWT 4.3.1)
 - PostgreSQL installs of the Exponential 6 (Legacy) kernel tables
 - User notifications of the Exponential 6 kernel out of the box
 - Documentation (the book in `doc/book`)
