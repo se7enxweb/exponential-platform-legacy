@@ -72,7 +72,7 @@
         "symfony/thanks": "^1.1.0",
         "symfony/webpack-encore-bundle": "^1.0.0",
         "twig/extensions": "^1.5.3",
-        "se7enxweb/twig": "^2.16.6",
+        "se7enxweb/twig": "^2.16.7",
         "white-october/pagerfanta-bundle": "^1.2.2",
         "willdurand/js-translation-bundle": "^2.6.6",
         "symfony/http-client": "*",
@@ -317,7 +317,11 @@
                     "PKSA-py9k-9mpw-spyn": "CVE-2026-151726 on symfony/symfony: Fixed in se7enxweb/synergy 3.4.61, which backports the upstream fix to the 3.4 line it replaces symfony/* with (PdoSessionHandler keeps the TLS options of PostgreSQL URLs).",
                     "PKSA-zpmq-mjc2-6kzv": "CVE-2026-151726 on symfony/http-foundation: Fixed in se7enxweb/synergy 3.4.61, which backports the upstream fix to the 3.4 line it replaces symfony/* with (PdoSessionHandler keeps the TLS options of PostgreSQL URLs).",
                     "PKSA-43dx-xrdt-nw5t": "CVE-2026-151744 on symfony/validator: Fixed in se7enxweb/synergy 3.4.61, which backports the upstream fix to the 3.4 line it replaces symfony/* with (ImageValidator no longer decodes an image it already rejected).",
-                    "PKSA-53jx-rzzc-fwmm": "CVE-2026-151744 on symfony/symfony: Fixed in se7enxweb/synergy 3.4.61, which backports the upstream fix to the 3.4 line it replaces symfony/* with (ImageValidator no longer decodes an image it already rejected)."
+                    "PKSA-53jx-rzzc-fwmm": "CVE-2026-151744 on symfony/symfony: Fixed in se7enxweb/synergy 3.4.61, which backports the upstream fix to the 3.4 line it replaces symfony/* with (ImageValidator no longer decodes an image it already rejected).",
+                    "PKSA-f86z-x44d-xqqr": "CVE-2026-156285 on twig/twig: Fixed in se7enxweb/twig 2.16.7, which backports the upstream fix of Twig 3.32.1 to the 2.x line it replaces twig/twig with (the blocks of a template embedded inside an autoescape tag use the enclosing tag's strategy, not the default one).",
+                    "PKSA-z3tt-2wwq-j9dq": "CVE-2026-156286 on twig/twig: Fixed in se7enxweb/twig 2.16.7, which backports the upstream fix of Twig 3.32.1 to the 2.x line it replaces twig/twig with (macros, and blocks defined in macros, use the strategy of an enclosing autoescape tag).",
+                    "PKSA-rgff-47cp-r7qy": "CVE-2026-156287 on twig/twig: Fixed in se7enxweb/twig 2.16.7, which backports the upstream fix of Twig 3.32.1 to the 2.x line it replaces twig/twig with (the sandbox tag and a sandboxed include() count the sandboxed sections they enter, so an interleaved render leaving its section no longer disables the sandbox for another).",
+                    "PKSA-hw1r-dr9r-zdcm": "CVE-2026-156288 on twig/twig: Fixed in se7enxweb/twig 2.16.7, which backports the upstream fix of Twig 3.32.1 to the 2.x line it replaces twig/twig with (the sandbox checks __toString() on the result of operators that can hold their operands, such as the array union and arithmetic)."
                 }
             }
         },
@@ -495,7 +499,11 @@
                 "PKSA-py9k-9mpw-spyn": "CVE-2026-151726 on symfony/symfony: Fixed in se7enxweb/synergy 3.4.61, which backports the upstream fix to the 3.4 line it replaces symfony/* with (PdoSessionHandler keeps the TLS options of PostgreSQL URLs).",
                 "PKSA-zpmq-mjc2-6kzv": "CVE-2026-151726 on symfony/http-foundation: Fixed in se7enxweb/synergy 3.4.61, which backports the upstream fix to the 3.4 line it replaces symfony/* with (PdoSessionHandler keeps the TLS options of PostgreSQL URLs).",
                 "PKSA-43dx-xrdt-nw5t": "CVE-2026-151744 on symfony/validator: Fixed in se7enxweb/synergy 3.4.61, which backports the upstream fix to the 3.4 line it replaces symfony/* with (ImageValidator no longer decodes an image it already rejected).",
-                "PKSA-53jx-rzzc-fwmm": "CVE-2026-151744 on symfony/symfony: Fixed in se7enxweb/synergy 3.4.61, which backports the upstream fix to the 3.4 line it replaces symfony/* with (ImageValidator no longer decodes an image it already rejected)."
+                "PKSA-53jx-rzzc-fwmm": "CVE-2026-151744 on symfony/symfony: Fixed in se7enxweb/synergy 3.4.61, which backports the upstream fix to the 3.4 line it replaces symfony/* with (ImageValidator no longer decodes an image it already rejected).",
+                "PKSA-f86z-x44d-xqqr": "CVE-2026-156285 on twig/twig: Fixed in se7enxweb/twig 2.16.7, which backports the upstream fix of Twig 3.32.1 to the 2.x line it replaces twig/twig with (the blocks of a template embedded inside an autoescape tag use the enclosing tag's strategy, not the default one).",
+                "PKSA-z3tt-2wwq-j9dq": "CVE-2026-156286 on twig/twig: Fixed in se7enxweb/twig 2.16.7, which backports the upstream fix of Twig 3.32.1 to the 2.x line it replaces twig/twig with (macros, and blocks defined in macros, use the strategy of an enclosing autoescape tag).",
+                "PKSA-rgff-47cp-r7qy": "CVE-2026-156287 on twig/twig: Fixed in se7enxweb/twig 2.16.7, which backports the upstream fix of Twig 3.32.1 to the 2.x line it replaces twig/twig with (the sandbox tag and a sandboxed include() count the sandboxed sections they enter, so an interleaved render leaving its section no longer disables the sandbox for another).",
+                "PKSA-hw1r-dr9r-zdcm": "CVE-2026-156288 on twig/twig: Fixed in se7enxweb/twig 2.16.7, which backports the upstream fix of Twig 3.32.1 to the 2.x line it replaces twig/twig with (the sandbox checks __toString() on the result of operators that can hold their operands, such as the array union and arithmetic)."
             }
         }
     },
