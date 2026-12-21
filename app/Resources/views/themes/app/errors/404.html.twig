@@ -1,4 +1,4 @@
-{% extends nglayouts.layoutTemplate %}
+{% extends nglayouts is defined and nglayouts.layoutTemplate is not empty ? nglayouts.layoutTemplate : '@ezdesign/pagelayout.html.twig' %}
 
 {% trans_default_domain 'ngsite_errors' %}
 
