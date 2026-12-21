@@ -37,7 +37,7 @@
         "sentry/sentry-symfony": "^4.0",
         "twig/twig": "^3.0",
         "twig/intl-extra": "^3.0",
-        "se7enxweb/twig": "~3.19.3",
+        "se7enxweb/twig": "~3.19.4",
         "se7enxweb/jwt": "~4.3.1",
         "se7enxweb/ezplatform-kernel": "~1.3.47",
         "se7enxweb/ezplatform-rest": "~1.3.27",
@@ -134,7 +134,11 @@
                     "PKSA-k9x8-rxqp-rkb4": "CVE-2026-133772 on twig/twig: Fixed in se7enxweb/twig 3.19.2, which backports the upstream fix of Twig 3.31.0 to the 3.19 line (the non-selected branch of a guard tag no longer registers its parent, blocks and macros).",
                     "PKSA-q25n-5mw6-kn7b": "CVE-2026-149647 on symfony/psr-http-message-bridge: Fixed in se7enxweb/psr-http-message-bridge 2.3.2, which backports the upstream fix of 6.4.53 to the 2.3 line it replaces symfony/psr-http-message-bridge with (PsrHttpFactory encodes a # of the query string as %23, and HttpFoundationFactory builds the query string from the query params when they differ from the URI, so a # cannot bypass UriSigner or poison HttpCache).",
                     "PKSA-ybnc-wbff-gtp5": "CVE-2026-149648 on symfony/psr-http-message-bridge: Fixed in se7enxweb/psr-http-message-bridge 2.3.2, which backports the upstream fix of 6.4.53 to the 2.3 line it replaces symfony/psr-http-message-bridge with (header names with an underscore are ignored, with their copies in the HTTP_* server parameters and in CONTENT_TYPE and CONTENT_LENGTH).",
-                    "PKSA-gxrx-sxdy-684f": "GHSA-g3gx-p6xp-9gxq on lcobucci/jwt: Fixed in se7enxweb/jwt 4.3.1, which backports the upstream fix of 5.6.2 to the 4.3 line it replaces lcobucci/jwt with (MultibyteStringConverter::toAsn1())."
+                    "PKSA-gxrx-sxdy-684f": "GHSA-g3gx-p6xp-9gxq on lcobucci/jwt: Fixed in se7enxweb/jwt 4.3.1, which backports the upstream fix of 5.6.2 to the 4.3 line it replaces lcobucci/jwt with (MultibyteStringConverter::toAsn1()).",
+                    "PKSA-f86z-x44d-xqqr": "CVE-2026-156285 on twig/twig: Fixed in se7enxweb/twig 3.19.4, which backports the upstream fix of Twig 3.32.1 to the 3.19 line (the blocks of a template embedded inside an autoescape tag use the enclosing tag's strategy, not the default one).",
+                    "PKSA-z3tt-2wwq-j9dq": "CVE-2026-156286 on twig/twig: Fixed in se7enxweb/twig 3.19.4, which backports the upstream fix of Twig 3.32.1 to the 3.19 line (macros, and blocks defined in macros, use the strategy of an enclosing autoescape tag).",
+                    "PKSA-rgff-47cp-r7qy": "CVE-2026-156287 on twig/twig: Fixed in se7enxweb/twig 3.19.4, which backports the upstream fix of Twig 3.32.1 to the 3.19 line (the sandbox tag and a sandboxed include() count the sandboxed sections they enter, so an interleaved render leaving its section no longer disables the sandbox for another).",
+                    "PKSA-hw1r-dr9r-zdcm": "CVE-2026-156288 on twig/twig: Fixed in se7enxweb/twig 3.19.4, which backports the upstream fix of Twig 3.32.1 to the 3.19 line (the sandbox checks __toString() on the result of operators that can hold their operands, such as the array union and arithmetic)."
                 }
             }
         },
@@ -185,7 +189,11 @@
                 "PKSA-k9x8-rxqp-rkb4": "CVE-2026-133772 on twig/twig: Fixed in se7enxweb/twig 3.19.2, which backports the upstream fix of Twig 3.31.0 to the 3.19 line (the non-selected branch of a guard tag no longer registers its parent, blocks and macros).",
                 "PKSA-q25n-5mw6-kn7b": "CVE-2026-149647 on symfony/psr-http-message-bridge: Fixed in se7enxweb/psr-http-message-bridge 2.3.2, which backports the upstream fix of 6.4.53 to the 2.3 line it replaces symfony/psr-http-message-bridge with (PsrHttpFactory encodes a # of the query string as %23, and HttpFoundationFactory builds the query string from the query params when they differ from the URI, so a # cannot bypass UriSigner or poison HttpCache).",
                 "PKSA-ybnc-wbff-gtp5": "CVE-2026-149648 on symfony/psr-http-message-bridge: Fixed in se7enxweb/psr-http-message-bridge 2.3.2, which backports the upstream fix of 6.4.53 to the 2.3 line it replaces symfony/psr-http-message-bridge with (header names with an underscore are ignored, with their copies in the HTTP_* server parameters and in CONTENT_TYPE and CONTENT_LENGTH).",
-                "PKSA-gxrx-sxdy-684f": "GHSA-g3gx-p6xp-9gxq on lcobucci/jwt: Fixed in se7enxweb/jwt 4.3.1, which backports the upstream fix of 5.6.2 to the 4.3 line it replaces lcobucci/jwt with (MultibyteStringConverter::toAsn1())."
+                "PKSA-gxrx-sxdy-684f": "GHSA-g3gx-p6xp-9gxq on lcobucci/jwt: Fixed in se7enxweb/jwt 4.3.1, which backports the upstream fix of 5.6.2 to the 4.3 line it replaces lcobucci/jwt with (MultibyteStringConverter::toAsn1()).",
+                "PKSA-f86z-x44d-xqqr": "CVE-2026-156285 on twig/twig: Fixed in se7enxweb/twig 3.19.4, which backports the upstream fix of Twig 3.32.1 to the 3.19 line (the blocks of a template embedded inside an autoescape tag use the enclosing tag's strategy, not the default one).",
+                "PKSA-z3tt-2wwq-j9dq": "CVE-2026-156286 on twig/twig: Fixed in se7enxweb/twig 3.19.4, which backports the upstream fix of Twig 3.32.1 to the 3.19 line (macros, and blocks defined in macros, use the strategy of an enclosing autoescape tag).",
+                "PKSA-rgff-47cp-r7qy": "CVE-2026-156287 on twig/twig: Fixed in se7enxweb/twig 3.19.4, which backports the upstream fix of Twig 3.32.1 to the 3.19 line (the sandbox tag and a sandboxed include() count the sandboxed sections they enter, so an interleaved render leaving its section no longer disables the sandbox for another).",
+                "PKSA-hw1r-dr9r-zdcm": "CVE-2026-156288 on twig/twig: Fixed in se7enxweb/twig 3.19.4, which backports the upstream fix of Twig 3.32.1 to the 3.19 line (the sandbox checks __toString() on the result of operators that can hold their operands, such as the array union and arithmetic)."
             }
         }
     },
@@ -232,8 +240,8 @@
         "phpstan": "@php vendor/bin/phpstan analyse -c phpstan.neon --level=8 --ansi src tests"
     },
     "conflict": {
-        "twig/intl-extra": "<3.19.2 || >3.19.3 <3.31.1",
-        "twig/twig": "<3.19.2 || >3.19.3 <3.31.1",
+        "twig/intl-extra": "<3.19.4 || >3.19.4 <3.32.1",
+        "twig/twig": "<3.19.4 || >3.19.4 <3.32.1",
         "lcobucci/jwt": "<4.3.1 || >4.3.1 <5.6.2"
     },
     "extra": {
