@@ -157,8 +157,8 @@
                 <div class="nw-mhd-links">
                     {% for child in children %}
                         {% if loop.index <= 5 %}
-                            {%- set cc = child.getContent() -%}
-                            <a href="{{ path('ez_urlalias', {locationId: child.id}) }}" class="nw-mhd-link">
+                            {%- set cc = child.content -%}
+                            <a href="{{ path('ez_urlalias', {locationId: child.location.id}) }}" class="nw-mhd-link">
                                 <span class="nw-mhd-link-n">0{{ loop.index }}</span>
                                 <span class="nw-mhd-link-title">{{ ez_content_name(cc) }}</span>
                             </a>
@@ -688,10 +688,10 @@
 
     <div class="nw-sub-grid" id="nw-sub-grid">
         {% for child in children %}
-            {%- set cc  = child.getContent() -%}
+            {%- set cc  = child.content -%}
             {%- set tid = cc.contentType.identifier -%}
             {%- set col = subColors[tid|length % 12] -%}
-            <a href="{{ path('ez_urlalias', {locationId: child.id}) }}"
+            <a href="{{ path('ez_urlalias', {locationId: child.location.id}) }}"
                class="nw-sub-card"
                data-type="{{ tid }}"
                tabindex="0"
@@ -721,7 +721,7 @@
                     </div>
                 </div>
                 <div class="nw-sub-foot">
-                    <span class="nw-sub-loc">loc:{{ child.id }}</span>
+                    <span class="nw-sub-loc">loc:{{ child.location.id }}</span>
                     <span class="nw-sub-more">Read →</span>
                 </div>
             </a>
