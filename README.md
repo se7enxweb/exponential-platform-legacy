@@ -52,7 +52,7 @@ This is an independent, 7x + community-driven continuation of the platform. The 
 
 Active work on this line:
 
-- Security fixes through the se7enxweb package forks (Twig 3.11.5 and 3.19.2)
+- Security fixes through the se7enxweb package forks (Twig 3.11.7 and 3.19.4)
 - User notifications of the Exponential 6 kernel out of the box
 - PHP 8.0 to 8.5 compatibility of both kernels, and Composer and Yarn dependency updates
 - Documentation and developer experience
