@@ -51,7 +51,7 @@ This is an independent, 7x + community-driven continuation of the platform. The 
 
 Active work on this line:
 
-- Security fixes through the se7enxweb package forks (7x Synergy 3.4, Twig 2.16.6, graphql-php 0.13.13)
+- Security fixes through the se7enxweb package forks (7x Synergy 3.4, Twig 2.16.7, graphql-php 0.13.13)
 - The installer on MySQL, MariaDB and PostgreSQL
 - PHP 8.1 to 8.6 compatibility of both kernels
 - Documentation (the book in `doc/book`)
