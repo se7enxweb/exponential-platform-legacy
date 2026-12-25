@@ -46,15 +46,15 @@ This is an independent, 7x + community-driven continuation of the platform. The 
 
 ## Exponential Platform Legacy Project Status
 
-**Maintained line: Exponential Platform Legacy 4.6 (releases v4.6.23.x, branch `4.6.x`).** The Exponential 6 (Legacy) kernel runs next to Exponential Platform DXP 4.6 through Legacy Bridge 4.x, on Symfony 5.4 LTS with PHP 8.0 to 8.5.
+**Maintained line: Exponential Platform Legacy 4.6 (releases v4.6.23.x, branch `4.6.x`).** The Exponential 6 (Legacy) kernel runs next to Exponential Platform DXP 4.6 through Legacy Bridge 4.x, on Symfony 5.4 LTS with PHP 7.4 and PHP 8.0 to 8.5.
 
-**What every pull request proves:** the install tests create a project from the checkout with `composer create-project`, install the database with the project's install command on PHP 8.0, 8.1, 8.2, 8.3, 8.4 and 8.5 with SQLite, MariaDB and PostgreSQL, serve it with PHP's built-in server, check both kernels (the Platform front page and admin login, the Exponential 6 (Legacy) front siteaccess and admin login) and sign in as the administrator in Chromium. No job is allowed to fail.
+**What every pull request proves:** the install tests create a project from the checkout with `composer create-project`, install the database with the project's install command on PHP 7.4, 8.0, 8.1, 8.2, 8.3, 8.4 and 8.5 with SQLite, MariaDB and PostgreSQL, serve it with PHP's built-in server, check both kernels (the Platform front page and admin login, the Exponential 6 (Legacy) front siteaccess and admin login) and sign in as the administrator in Chromium. No job is allowed to fail.
 
 Active work on this line:
 
-- Security fixes through the se7enxweb package forks (Twig 3.11.5 and 3.19.2)
+- Security fixes through the se7enxweb package forks (Twig 3.11.7 and 3.19.4)
 - User notifications of the Exponential 6 kernel out of the box
-- PHP 8.0 to 8.5 compatibility of both kernels, and Composer and Yarn dependency updates
+- PHP 7.4 and 8.0 to 8.5 compatibility of both kernels, and Composer and Yarn dependency updates
 - Documentation and developer experience
 
 Other lines:
@@ -115,7 +115,7 @@ Exponential Platform Legacy is database, platform and browser independent. Becau
 
 | Layer | Technology |
 |---|---|
-| **Language** | PHP 8.0 → 8.5 |
+| **Language** | PHP 7.4, 8.0 → 8.5 |
 | **Framework** | Symfony 5.4 LTS |
 | **CMS Core (legacy)** | Exponential (Legacy) 6.x (`ezpublish_legacy/`) |
 | **CMS Core (new stack)** | Exponential Platform v4 OSS |
