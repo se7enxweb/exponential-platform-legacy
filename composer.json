@@ -52,7 +52,8 @@
         "se7enxweb/graphql-php": "^0.13.13",
         "se7enxweb/flysystem": "^1.1.11",
         "se7enxweb/psr-http-message-bridge": "^2.3.2",
-        "symfony/notifier": "5.4.*"
+        "symfony/notifier": "5.4.*",
+        "se7enxweb/exponential-platform-custom-tags-bundle": "^3.0@dev"
     },
     "require-dev": {
         "symfony/debug-bundle": "5.4.*",
