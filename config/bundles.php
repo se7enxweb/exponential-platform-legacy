@@ -59,4 +59,5 @@ return [
     MediataCom\MediataEzpageFieldtypeBundle\MediataEzpageFieldtypeBundle::class => ['all' => true],
     Novactive\Bundle\eZSEOBundle\NovaeZSEOBundle::class => ['all' => true],
     Netgen\Bundle\RichTextDataTypeBundle\NetgenRichTextDataTypeBundle::class => ['all' => true],
+    Exponential\Platform\CustomTags\ExponentialPlatformCustomTagsBundle::class => ['all' => true],
 ];
