@@ -1,0 +1,14 @@
+# The Exponential Platform custom tag library (se7enxweb/exponential-platform-custom-tags-bundle, branch 6.x).
+# Every setting is optional; these are the defaults. Docs: doc/custom-tags.md
+exponential_platform_custom_tags:
+    # default: the curated set; all: every tag of the library; none: no tag in the editor
+    tag_set: default
+    # tags offered in addition to the set, and tags taken out of the editor (stored content still renders)
+    enabled: []
+    disabled: []
+    # the siteaccess scopes whose editor offers the tags
+    scopes: [admin_group]
+    # your own library files or directories, e.g. '%kernel.project_dir%/config/custom_tags'
+    library_paths: []
+    # check typed values and nesting of library tags when content is saved
+    validation: true
