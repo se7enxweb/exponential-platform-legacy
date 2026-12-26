@@ -6,6 +6,7 @@ imports:
     - { resource: env/generic.php }
     - { resource: env/platformsh.php }
     - { resource: services.yml }
+    - { resource: exponential_platform_custom_tags.yaml }
 
 # Put parameters here that don't need to change on each machine where the app is deployed
 # https://symfony.com/doc/current/best_practices/configuration.html#application-related-configuration

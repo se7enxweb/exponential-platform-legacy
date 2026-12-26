@@ -78,7 +78,8 @@
         "symfony/http-client": "*",
         "se7enxweb/flysystem": "^1.1.11",
         "se7enxweb/symfony-mime": "^5.4.55",
-        "se7enxweb/graphql-php": "^0.13.13"
+        "se7enxweb/graphql-php": "^0.13.13",
+        "se7enxweb/exponential-platform-custom-tags-bundle": "^2.0@dev"
     },
     "require-dev": {
         "behat/behat": "^3.5.0",

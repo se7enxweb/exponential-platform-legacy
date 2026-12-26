@@ -59,6 +59,7 @@ class AppKernel extends Kernel
             new Netgen\Bundle\RichTextDataTypeBundle\NetgenRichTextDataTypeBundle(),
             // Application
             new AppBundle\AppBundle(),
+            new Exponential\Platform\CustomTags\ExponentialPlatformCustomTagsBundle(),
         ];
 
         switch ($this->getEnvironment()) {
