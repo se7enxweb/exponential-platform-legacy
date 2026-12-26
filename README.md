@@ -514,3 +514,10 @@ https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
 
 *Copyright &copy; 1998 – 2026 Exponential Foundation and 7x (se7enx.com). All rights reserved unless otherwise noted.*  
 *Exponential Platform Legacy is Open Source software released under the GNU GPL v2 or any later version.*
+
+## Custom tags
+
+Rich text custom tags come from the Exponential Platform custom tag library
+([`se7enxweb/exponential-platform-custom-tags-bundle`](https://github.com/se7enxweb/exponential-platform-custom-tags-bundle), branch 4.x): ready-made tags with typed
+attributes, nesting rules, English and German labels and accessible templates. See
+[doc/custom-tags.md](doc/custom-tags.md) (Deutsch: [doc/ger-de/custom-tags.md](doc/ger-de/custom-tags.md)).
