@@ -80,4 +80,5 @@ return [
     Symfony\Bundle\WebProfilerBundle\WebProfilerBundle::class => ['dev' => true, 'test' => true],
     Ibexa\Bundle\Translations\IbexaTranslationsBundle::class => ['all' => true],
     Ibexa\Bundle\DesignSystemTwig\IbexaDesignSystemTwigBundle::class => ['all' => true],
+    Exponential\Platform\CustomTags\ExponentialPlatformCustomTagsBundle::class => ['all' => true],
 ];
