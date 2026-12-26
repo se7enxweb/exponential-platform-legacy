@@ -38,7 +38,8 @@
         "se7enxweb/query-translator": "^1.1.0.1",
         "se7enxweb/ibexa-search-extra": "~3.6.3",
         "se7enxweb/exponential-platform-dxp-php-floor": "^1.0",
-        "symfony/notifier": "5.4.*"
+        "symfony/notifier": "5.4.*",
+        "se7enxweb/exponential-platform-custom-tags-bundle": "^4.0@dev"
     },
     "require-dev": {
         "symfony/debug-bundle": "^5.3",
