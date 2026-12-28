@@ -9,7 +9,7 @@ name: Install
 
 on:
   push:
-    branches: ['3.x']
+    branches: ['3.x', 'release-*']
   pull_request:
   workflow_dispatch:
 
