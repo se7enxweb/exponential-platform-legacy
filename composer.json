@@ -69,7 +69,6 @@
         "symfony/assetic-bundle": "^2.8.2",
         "symfony/monolog-bundle": "^3.3.1",
         "symfony/swiftmailer-bundle": "^3.2.4",
-        "symfony/thanks": "^1.1.0",
         "symfony/webpack-encore-bundle": "^1.0.0",
         "twig/extensions": "^1.5.3",
         "se7enxweb/twig": "^2.16.7",
@@ -140,8 +139,7 @@
             "ezsystems/ezpublish-legacy-installer": true,
             "php-http/discovery": true,
             "se7enxweb/ezpublish-legacy-installer": true,
-            "se7enxweb/exponential-legacy-installer": true,
-            "symfony/thanks": true
+            "se7enxweb/exponential-legacy-installer": true
         },
         "policy": {
             "advisories": {
