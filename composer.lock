@@ -3248,16 +3248,16 @@
         },
         {
             "name": "league/commonmark",
-            "version": "2.10.15",
+            "version": "2.11.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/thephpleague/commonmark.git",
-                "reference": "6834fd5fd833f721fdfe2786b91a06516a47acd9"
+                "reference": "8e4f42619bc20a38add5d6b901420d5fea19b98d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/thephpleague/commonmark/zipball/6834fd5fd833f721fdfe2786b91a06516a47acd9",
-                "reference": "6834fd5fd833f721fdfe2786b91a06516a47acd9",
+                "url": "https://api.github.com/repos/thephpleague/commonmark/zipball/8e4f42619bc20a38add5d6b901420d5fea19b98d",
+                "reference": "8e4f42619bc20a38add5d6b901420d5fea19b98d",
                 "shasum": ""
             },
             "require": {
@@ -3294,7 +3294,7 @@
             "type": "library",
             "extra": {
                 "branch-alias": {
-                    "dev-main": "2.11-dev"
+                    "dev-main": "2.12-dev"
                 }
             },
             "autoload": {
@@ -3347,8 +3347,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-18T04:09:16+00:00",
-            "published-time": "2026-12-18T04:16:28+00:00"
+            "time": "2026-12-22T01:44:06+00:00",
+            "published-time": "2026-12-22T01:50:10+00:00"
         },
         {
             "name": "league/config",
@@ -13894,16 +13894,16 @@
         },
         {
             "name": "se7enxweb/ezflow",
-            "version": "v6.1.20",
+            "version": "v6.1.21",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/ezflow.git",
-                "reference": "9d557242631163c303459483297ddee91ace671b"
+                "reference": "ef681dcbc45b6209e3510036df999f51eeaf10c5"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/ezflow/zipball/9d557242631163c303459483297ddee91ace671b",
-                "reference": "9d557242631163c303459483297ddee91ace671b",
+                "url": "https://api.github.com/repos/se7enxweb/ezflow/zipball/ef681dcbc45b6209e3510036df999f51eeaf10c5",
+                "reference": "ef681dcbc45b6209e3510036df999f51eeaf10c5",
                 "shasum": ""
             },
             "require": {
@@ -13939,7 +13939,7 @@
             "description": "eZ Publish Legacy Flow extension",
             "support": {
                 "issues": "https://github.com/se7enxweb/ezflow/issues",
-                "source": "https://github.com/se7enxweb/ezflow/tree/v6.1.20"
+                "source": "https://github.com/se7enxweb/ezflow/tree/v6.1.21"
             },
             "funding": [
                 {
@@ -13967,8 +13967,8 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2026-12-03T18:55:58+00:00",
-            "published-time": "2026-12-03T18:56:04+00:00"
+            "time": "2026-12-23T22:07:05+00:00",
+            "published-time": "2026-12-23T22:07:28+00:00"
         },
         {
             "name": "se7enxweb/ezgmaplocation",
@@ -18069,21 +18069,22 @@
         },
         {
             "name": "se7enxweb/sevenx_smarty",
-            "version": "v1.0.0",
+            "version": "v1.0.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/sevenx_smarty.git",
-                "reference": "1cda8850e60b2821aba4f280abd3a2c1889cd0d0"
+                "reference": "0867777cf454820bc950e8a7e4663c347dd07f10"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/sevenx_smarty/zipball/1cda8850e60b2821aba4f280abd3a2c1889cd0d0",
-                "reference": "1cda8850e60b2821aba4f280abd3a2c1889cd0d0",
+                "url": "https://api.github.com/repos/se7enxweb/sevenx_smarty/zipball/0867777cf454820bc950e8a7e4663c347dd07f10",
+                "reference": "0867777cf454820bc950e8a7e4663c347dd07f10",
                 "shasum": ""
             },
             "require": {
                 "php": ">=5.0.0",
-                "se7enxweb/exponential-legacy-installer": "^2.2.6"
+                "se7enxweb/exponential-legacy-installer": "^2.2.6",
+                "smarty/smarty": "^5.9.5"
             },
             "type": "exponential-extension",
             "extra": {
@@ -18120,7 +18121,7 @@
             ],
             "support": {
                 "issues": "https://github.com/se7enxweb/sevenx_smarty/issues",
-                "source": "https://github.com/se7enxweb/sevenx_smarty/tree/v1.0.0"
+                "source": "https://github.com/se7enxweb/sevenx_smarty/tree/v1.0.1"
             },
             "funding": [
                 {
@@ -18148,8 +18149,8 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2026-12-03T18:10:02+00:00",
-            "published-time": "2026-12-03T18:10:33+00:00"
+            "time": "2026-12-21T04:58:25+00:00",
+            "published-time": "2026-12-21T04:59:39+00:00"
         },
         {
             "name": "se7enxweb/sevenx_themes_simple",
@@ -19934,16 +19935,16 @@
         },
         {
             "name": "smarty/smarty",
-            "version": "v5.9.1",
+            "version": "v5.9.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/smarty-php/smarty.git",
-                "reference": "0bf498be1fa80e71de6c0ad4cfb4b724e59ad21e"
+                "reference": "9ec3f10379582ca3623859c64f99ff978a49fa96"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/smarty-php/smarty/zipball/0bf498be1fa80e71de6c0ad4cfb4b724e59ad21e",
-                "reference": "0bf498be1fa80e71de6c0ad4cfb4b724e59ad21e",
+                "url": "https://api.github.com/repos/smarty-php/smarty/zipball/9ec3f10379582ca3623859c64f99ff978a49fa96",
+                "reference": "9ec3f10379582ca3623859c64f99ff978a49fa96",
                 "shasum": ""
             },
             "require": {
@@ -19998,7 +19999,7 @@
             "support": {
                 "forum": "https://github.com/smarty-php/smarty/discussions",
                 "issues": "https://github.com/smarty-php/smarty/issues",
-                "source": "https://github.com/smarty-php/smarty/tree/v5.9.1"
+                "source": "https://github.com/smarty-php/smarty/tree/v5.9.5"
             },
             "funding": [
                 {
@@ -20006,8 +20007,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-27T09:56:25+00:00",
-            "published-time": "2026-11-27T10:36:55+00:00"
+            "time": "2026-12-20T23:30:20+00:00",
+            "published-time": "2026-12-20T23:32:11+00:00"
         },
         {
             "name": "symfony-cmf/routing",
@@ -22386,16 +22387,16 @@
         },
         {
             "name": "twig/twig",
-            "version": "v3.32.0",
+            "version": "v3.32.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/twigphp/Twig.git",
-                "reference": "2b7fbfe19db684d368a8543aa6c36cca915a1c65"
+                "reference": "8e37d923b298a6a82023b741ec49db46bf443689"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/twigphp/Twig/zipball/2b7fbfe19db684d368a8543aa6c36cca915a1c65",
-                "reference": "2b7fbfe19db684d368a8543aa6c36cca915a1c65",
+                "url": "https://api.github.com/repos/twigphp/Twig/zipball/8e37d923b298a6a82023b741ec49db46bf443689",
+                "reference": "8e37d923b298a6a82023b741ec49db46bf443689",
                 "shasum": ""
             },
             "require": {
@@ -22450,7 +22451,7 @@
             ],
             "support": {
                 "issues": "https://github.com/twigphp/Twig/issues",
-                "source": "https://github.com/twigphp/Twig/tree/v3.32.0"
+                "source": "https://github.com/twigphp/Twig/tree/v3.32.1"
             },
             "funding": [
                 {
@@ -22462,8 +22463,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-19T18:43:43+00:00",
-            "published-time": "2026-12-19T18:43:57+00:00"
+            "time": "2026-12-21T07:59:46+00:00",
+            "published-time": "2026-12-21T08:00:16+00:00"
         },
         {
             "name": "webmozart/assert",
