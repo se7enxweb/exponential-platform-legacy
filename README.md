@@ -58,7 +58,7 @@ Active work on this line:
 
 Other lines:
 
-- [`6.x`](https://github.com/se7enxweb/exponential-platform-legacy/tree/6.x): Exponential Platform Legacy 6.0 on DXP v3.0, 7x Synergy 8 (Symfony 8), PHP 8.4 to 8.7. In preparation (`6.x-dev`).
+- [`6.x`](https://github.com/se7enxweb/exponential-platform-legacy/tree/6.x): Exponential Platform Legacy 6.0 on DXP v3.0, 7x Synergy 8 (Symfony 8), PHP 8.4 to 8.7. Released as `v6.0.0.x` (`~6.0.0.0`).
 - [`4.6.x`](https://github.com/se7enxweb/exponential-platform-legacy/tree/4.6.x): Exponential Platform Legacy 4.6, Symfony 5.4 LTS, PHP 8.0 to 8.5. Maintained (v4.6.23.x).
 - [`3.x`](https://github.com/se7enxweb/exponential-platform-legacy/tree/3.x): Exponential Platform Legacy 3.3, 7x Synergy 5.4 (Symfony 5.4 LTS), PHP 8.0 to 8.5. Maintained (v3.3.44.x).
 - [`master`](https://github.com/se7enxweb/exponential-platform-legacy/tree/master): Exponential Platform Legacy 2.5, 7x Synergy 3.4 (Symfony 3.4), PHP 8.1 to 8.6. Maintained (v2.5.0.x).
