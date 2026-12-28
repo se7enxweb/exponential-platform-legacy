@@ -11,12 +11,12 @@
  *   php bin/add-netgen-layouts            run by composer create-project; safe to run again later
  *   EXP_WITHOUT_NETGEN_LAYOUTS=1          create the project without Exponential Platform Layouts on PHP 8.4+ too
  *
- * The update also takes the Platform core (se7enxweb/exponential-platform-dxp-core) and every installed package the
- * core lists under "conflict" (the core guards against broken releases, e.g. of symfony/finder): otherwise Composer
- * could not keep the core on its line and fell back to an older core line that does not boot. The update keeps the
- * core at what the project was locked with (--with=se7enxweb/exponential-platform-dxp-core:dev-main#<ref> on main,
- * --with=se7enxweb/exponential-platform-dxp-core:<version> on a release), and afterwards checks that it is still on
- * that line (main, or the same released minor version).
+ * Every installed package stays at the version of composer.lock. Only the packages whose locked version does not run
+ * on this PHP move (se7enxweb/exponential-php-floor has one line for PHP 8.3 and one for PHP 8.4 and later), and the
+ * packages Exponential Platform Layouts needs are added. If Composer cannot resolve that, the update may also move
+ * what Layouts depends on, as little as possible. Packages that come from a branch (dev-main, 5.x-dev ...) keep their
+ * commit in every case, and the Platform core (se7enxweb/exponential-platform-dxp-core) keeps its line; both are
+ * checked afterwards. The script ends with the list of the packages it moved.
  *
  * A failure is loud: composer.json and composer.lock are restored, the packages reinstalled, and the script exits
  * with an error that says what failed and how to add Exponential Platform Layouts by hand (INSTALL.md, "Exponential Platform Layouts");
@@ -54,78 +54,82 @@ $run = static function (array $args) use ($composer, $root): int {
 
 $platform = PHP_MAJOR_VERSION . '.' . PHP_MINOR_VERSION . '.0';
 fwrite(STDOUT, "Exponential Platform Layouts: adding it for PHP $platform (the lock was resolved for PHP 8.3).\n");
-// se7enxweb/exponential-php-floor is locked at its PHP 8.3 line (1.2.x, PHP < 8.4); its 1.3.x line is the one for
-// PHP 8.4 and later, so it is updated together with Exponential Platform Layouts, or the update cannot be resolved.
 $backup = [];
 foreach (['composer.json', 'composer.lock'] as $file) {
     $backup[$file] = is_file($root . '/' . $file) ? file_get_contents($root . '/' . $file) : null;
 }
 $names = array_map(static fn (string $package): string => explode(':', $package)[0], $packages);
 $core = 'se7enxweb/exponential-platform-dxp-core';
-// The installed packages the core conflicts with may have to move with it (e.g. symfony/finder away from a release
-// the core refuses); every one of them is listed for the update.
-$coreConflicts = [];
-$coreJson = $root . '/vendor/' . $core . '/composer.json';
-$installedNames = [];
-if (is_file($installed)) {
-    $data = json_decode((string) file_get_contents($installed), true);
-    foreach ((array) ($data['packages'] ?? $data) as $package) {
-        if (is_array($package) && isset($package['name'])) {
-            $installedNames[$package['name']] = true;
-        }
-    }
-}
-if (is_file($coreJson)) {
-    $data = json_decode((string) file_get_contents($coreJson), true);
-    foreach (array_keys((array) ($data['conflict'] ?? [])) as $name) {
-        if (isset($installedNames[$name])) {
-            $coreConflicts[] = $name;
-        }
-    }
-}
-$lockedCore = static function () use ($root, $core): ?array {
+// name => version, commit and PHP requirement of every package in composer.lock
+$locked = static function () use ($root): array {
     $lock = json_decode((string) @file_get_contents($root . '/composer.lock'), true);
-    foreach ((array) ($lock['packages'] ?? []) as $package) {
-        if (($package['name'] ?? '') === $core) {
-            return ['version' => (string) ($package['version'] ?? ''), 'reference' => (string) ($package['source']['reference'] ?? '')];
+    $found = [];
+    foreach (array_merge((array) ($lock['packages'] ?? []), (array) ($lock['packages-dev'] ?? [])) as $package) {
+        $version = (string) ($package['version'] ?? '');
+        $found[$package['name']] = [
+            'version' => $version,
+            'reference' => (string) ($package['source']['reference'] ?? $package['dist']['reference'] ?? ''),
+            'branch' => str_starts_with($version, 'dev-') || str_ends_with($version, '-dev'),
+            'php' => (string) ($package['require']['php'] ?? '*'),
+        ];
+    }
+
+    return $found;
+};
+$label = static fn (array $package): string => $package['version']
+    . ($package['branch'] ? '#' . substr($package['reference'], 0, 10) : '');
+$line = static fn (string $version): string => implode('.', array_slice(explode('.', ltrim($version, 'v')), 0, 2));
+$before = $locked();
+
+// The locked versions that do not run on this PHP have to move.
+$autoload = $root . '/vendor/autoload.php';
+if (is_file($autoload)) {
+    require_once $autoload;
+}
+$move = [];
+if (class_exists(\Composer\Semver\Semver::class)) {
+    foreach ($before as $name => $package) {
+        if (!\Composer\Semver\Semver::satisfies($platform, $package['php'])) {
+            $move[] = $name;
         }
     }
-
-    return null; // the project does not use the core package directly
-};
-$coreBefore = $lockedCore();
-// The core has to stay on the line the project was created with: on main when it was locked from main, else on
-// the same released minor version (e.g. v5.1.x), never an older core line.
-$coreLine = static fn (string $version): string => $version === 'dev-main'
-    ? 'dev-main'
-    : implode('.', array_slice(explode('.', ltrim($version, 'v')), 0, 2));
-$coreOnMain = static function () use ($lockedCore, $coreBefore, $coreLine): bool {
-    $now = $lockedCore();
-    if ($now === null || $coreBefore === null) {
-        return true;
-    }
-
-    return $coreLine($now['version']) === $coreLine($coreBefore['version']);
-};
-// Keep the core at the commit the project was created with, for this update only (Composer's --with): otherwise the
-// solver either takes a newer main of the core than the rest of the project was locked with, or satisfies the
-// Layouts requirement on ibexa/core with the upstream package and an older core line.
-$keepCore = [];
-if ($coreBefore !== null && $coreBefore['version'] === 'dev-main' && $coreBefore['reference'] !== '') {
-    $keepCore = ['--with=' . $core . ':dev-main#' . $coreBefore['reference']];
-} elseif ($coreBefore !== null && $coreBefore['version'] !== '' && !str_starts_with($coreBefore['version'], 'dev-')) {
-    $keepCore = ['--with=' . $core . ':' . ltrim($coreBefore['version'], 'v')];
 }
+// For the second attempt: branch packages at their commit, the core at its version.
+$keep = [];
+foreach ($before as $name => $package) {
+    if ($package['branch'] && $package['reference'] !== '') {
+        $keep[] = '--with=' . $name . ':' . $package['version'] . '#' . $package['reference'];
+    } elseif ($name === $core) {
+        $keep[] = '--with=' . $name . ':' . ltrim($package['version'], 'v');
+    }
+}
+$update = array_merge(['update', '--no-interaction'], $names, $move);
 $failed = null;
 if ($run(['config', 'platform.php', $platform]) !== 0) {
     $failed = 'composer config platform.php failed';
 } elseif ($run(array_merge(['require', '--no-interaction', '--no-update'], $packages)) !== 0) {
     $failed = 'composer require of ' . implode(', ', $packages) . ' failed';
-} elseif ($run(array_merge(['update', '--no-interaction', '--with-dependencies'], $names,
-        ['se7enxweb/exponential-php-floor', $core], $coreConflicts, $keepCore)) !== 0) {
+} elseif ($run(array_merge($update, ['--dry-run', '--no-scripts', '--quiet'])) !== 0) {
+    fwrite(STDOUT, "Exponential Platform Layouts: it needs newer versions of installed packages, trying again with them.\n");
+    if ($run(array_merge($update, ['--with-dependencies', '--minimal-changes'], $keep)) !== 0) {
+        $failed = 'composer update of Exponential Platform Layouts failed (see the output above)';
+    }
+} elseif ($run($update) !== 0) {
     $failed = 'composer update of Exponential Platform Layouts failed (see the output above)';
-} elseif (!$coreOnMain()) {
-    $failed = "the update moved $core off the line the project was created with";
+}
+$after = $locked();
+$moved = [];
+foreach ($before as $name => $package) {
+    $now = $after[$name] ?? null;
+    if ($now !== null && $label($now) === $label($package)) {
+        continue;
+    }
+    $moved[] = $name . ' ' . $label($package) . ' -> ' . ($now === null ? 'removed' : $label($now));
+    if ($failed === null && $package['branch']) {
+        $failed = "the update moved $name off the commit the project was created with";
+    } elseif ($failed === null && $name === $core && ($now === null || $line($now['version']) !== $line($package['version']))) {
+        $failed = "the update moved $core off the line the project was created with";
+    }
 }
 if ($failed !== null) {
     foreach ($backup as $file => $contents) {
@@ -140,6 +144,8 @@ if ($failed !== null) {
         . "  to create the project without it: EXP_WITHOUT_NETGEN_LAYOUTS=1.\n");
     exit(1);
 }
+fwrite(STDOUT, 'Exponential Platform Layouts: ' . count(array_diff_key($after, $before)) . " packages added.\n"
+    . 'Exponential Platform Layouts: ' . count($moved) . " installed packages moved" . ($moved ? ":\n  " . implode("\n  ", $moved) : '.') . "\n");
 fwrite(STDOUT, "Exponential Platform Layouts: added. exponential:install creates its tables. If the database is installed already:\n"
     . "  php bin/console doctrine:migrations:migrate --configuration=vendor/netgen/layouts-core/migrations/doctrine.yaml\n");
 exit(0);

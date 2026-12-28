@@ -144,6 +144,25 @@ jobs:
               working-directory: project
               run: composer show netgen/layouts-ibexa | grep -E '^versions'
 
+            # Adding Layouts keeps the tested versions: only packages whose locked version does not run on this
+            # PHP move. A new name in this list needs a look before it is accepted here.
+            - name: The other packages stay at the versions of the lock file
+              if: hashFiles('package/composer.lock') != ''
+              run: |
+                  case "${{ matrix.php }}" in
+                      8.3) expected='' ;;
+                      8.4|8.5) expected='se7enxweb/exponential-php-floor' ;;
+                      *) expected='lcobucci/clock lcobucci/jwt se7enxweb/exponential-php-floor' ;;
+                  esac
+                  list() { jq -r '(.packages + ."packages-dev")[] | "\(.name) \(.version) \(if (.version | test("^dev-|-dev$")) then .source.reference else "" end)"' "$1" | sort; }
+                  list package/composer.lock > "$RUNNER_TEMP/lock-before"
+                  list project/composer.lock > "$RUNNER_TEMP/lock-after"
+                  moved=$(comm -23 "$RUNNER_TEMP/lock-before" "$RUNNER_TEMP/lock-after" | cut -d' ' -f1 | xargs)
+                  echo "expected: ${expected:-none}"
+                  echo "moved:    ${moved:-none}"
+                  grep '^se7enxweb/exponential ' "$RUNNER_TEMP/lock-before" "$RUNNER_TEMP/lock-after"
+                  [ "$moved" = "$expected" ]
+
             - name: Configure the environment
               working-directory: project
               env:
