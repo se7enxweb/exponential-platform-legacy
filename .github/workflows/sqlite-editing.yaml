@@ -1,0 +1,71 @@
+name: Editing on SQLite
+
+# A complete project with the released packages on SQLite: content, a content type and a translation are edited.
+
+on:
+  push:
+    branches: ['ci/master-sqlite-editing']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  editing:
+    name: PHP ${{ matrix.php }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.1', '8.5']
+    env:
+      SYMFONY_ENV: prod
+      SYMFONY_DEBUG: '0'
+      COMPOSER_NO_INTERACTION: '1'
+      DATABASE_NAME: exponential
+      DATABASE_USER: exponential
+      DATABASE_PASSWORD: exponential
+      DATABASE_HOST: 127.0.0.1
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: gd, curl, intl, xsl, xml, mbstring, ctype, iconv, zip, fileinfo, pdo_mysql, mysqli, pdo_pgsql, pgsql, pdo_sqlite, sqlite3
+          ini-values: memory_limit=-1, date.timezone=UTC
+          coverage: none
+          tools: composer:v2
+
+      - name: PHP and Composer versions
+        run: |
+          php -v | head -1
+          composer --version
+
+      - name: Use SQLite
+        run: |
+          { echo DATABASE_DRIVER=pdo_sqlite; echo DATABASE_CHARSET=utf8; echo INSTALL_TYPE=exponential-oss; } >> "$GITHUB_ENV"
+
+      - name: Composer install
+        run: |
+          echo "SYMFONY_SECRET=$(php -r 'echo bin2hex(random_bytes(16));')" >> "$GITHUB_ENV"
+          cp app/config/parameters.yml.dist app/config/parameters.yml
+          composer install --no-progress --no-scripts
+          for p in se7enxweb/ezpublish-kernel se7enxweb/exponential se7enxweb/legacy-bridge se7enxweb/synergy se7enxweb/twig se7enxweb/ezplatform-admin-ui doctrine/dbal; do composer show "$p" | grep -E '^versions' | sed "s#^#$p #"; done
+          test -f ezpublish_legacy/index.php
+
+      - name: Install the database (doc/INSTALL.md step 4)
+        run: |
+          php bin/console cache:clear
+          php bin/console ezplatform:install "$INSTALL_TYPE" -vvv
+
+      - name: Legacy kernel, assets and caches (doc/INSTALL.md step 6)
+        run: |
+          php bin/console assets:install --symlink --relative web
+          php bin/console ezpublish:legacy:assets_install --symlink --relative web
+          php bin/console ezpublish:legacybundles:install_extensions
+          php bin/console ezpublish:legacy:script bin/php/ezpgenerateautoloads.php
+
+      - name: An article, a content type and a translation are edited
+        run: php tests/sqlite/edit.php
