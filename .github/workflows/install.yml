@@ -131,6 +131,10 @@ jobs:
           php bin/console cache:pool:clear cache.global_clearer >/dev/null
           php tests/DualKernel/symfony_content.php read "dk-legacy-$id" "Written by the Exponential 6 kernel"
 
+      - name: An article, a content type and a translation are edited
+        if: matrix.db == 'sqlite'
+        run: php tests/sqlite/edit_content.php
+
       - name: Logs
         if: always()
         run: |
