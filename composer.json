@@ -14,6 +14,7 @@
         "ext-mbstring": "*",
         "ext-xml": "*",
         "ext-xsl": "*",
+        "netgen/layouts-ibexa-site-api": "~1.4.0",
         "netgen/layouts-standard": "^1.4",
         "nyholm/psr7": "^1.0",
         "se7enxweb/exponential-platform-dxp": "~1.2.0.0",
