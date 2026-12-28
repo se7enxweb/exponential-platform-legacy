@@ -12,6 +12,7 @@ on:
     push:
         branches:
             - 6.x
+            - 'release-*'
     workflow_dispatch:
 
 permissions:
