@@ -11182,16 +11182,16 @@
         },
         {
             "name": "se7enxweb/exponential-platform-dxp-core",
-            "version": "v5.1.4",
+            "version": "v5.1.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/core.git",
-                "reference": "b57f83cc484041ebba21b3484e93851b162d9f22"
+                "reference": "23a7e8063c7ea7a045e2a9ace5481ca1026c0f00"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/core/zipball/b57f83cc484041ebba21b3484e93851b162d9f22",
-                "reference": "b57f83cc484041ebba21b3484e93851b162d9f22",
+                "url": "https://api.github.com/repos/se7enxweb/core/zipball/23a7e8063c7ea7a045e2a9ace5481ca1026c0f00",
+                "reference": "23a7e8063c7ea7a045e2a9ace5481ca1026c0f00",
                 "shasum": ""
             },
             "require": {
@@ -11300,10 +11300,10 @@
             "description": "7x Exponential Platform DXP (Stable; Open Source) core. Provides the Content Repository, its APIs, and the application's Symfony framework integration.",
             "homepage": "https://se7enx.com",
             "support": {
-                "source": "https://github.com/se7enxweb/core/tree/v5.1.4"
+                "source": "https://github.com/se7enxweb/core/tree/v5.1.5"
             },
-            "time": "2026-12-19T15:24:28+00:00",
-            "published-time": "2026-12-19T15:42:36+00:00"
+            "time": "2026-12-28T01:57:20+00:00",
+            "published-time": "2026-12-28T03:28:27+00:00"
         },
         {
             "name": "se7enxweb/exponential-velocity",
