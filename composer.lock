@@ -4,20 +4,20 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "a2b7b2d0bc053731790244aff10f5173",
+    "content-hash": "06ceacc7a299dc2569601ad75c090527",
     "packages": [
         {
             "name": "api-platform/core",
-            "version": "v5.0.15",
+            "version": "v5.0.16",
             "source": {
                 "type": "git",
                 "url": "https://github.com/api-platform/core.git",
-                "reference": "ebf1018bafac9ec2e39ad913aeaf54219144422d"
+                "reference": "07cd752aa43ae39ca307ba43202204ab68a248c0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/api-platform/core/zipball/ebf1018bafac9ec2e39ad913aeaf54219144422d",
-                "reference": "ebf1018bafac9ec2e39ad913aeaf54219144422d",
+                "url": "https://api.github.com/repos/api-platform/core/zipball/07cd752aa43ae39ca307ba43202204ab68a248c0",
+                "reference": "07cd752aa43ae39ca307ba43202204ab68a248c0",
                 "shasum": ""
             },
             "require": {
@@ -221,10 +221,10 @@
             ],
             "support": {
                 "issues": "https://github.com/api-platform/core/issues",
-                "source": "https://github.com/api-platform/core/tree/v5.0.15"
+                "source": "https://github.com/api-platform/core/tree/v5.0.16"
             },
-            "time": "2026-12-18T08:53:46+00:00",
-            "published-time": "2026-12-18T08:55:10+00:00"
+            "time": "2026-12-28T08:01:11+00:00",
+            "published-time": "2026-12-28T08:01:23+00:00"
         },
         {
             "name": "babdev/pagerfanta-bundle",
@@ -2096,16 +2096,16 @@
         },
         {
             "name": "egulias/email-validator",
-            "version": "4.0.5",
+            "version": "4.0.7",
             "source": {
                 "type": "git",
                 "url": "https://github.com/egulias/EmailValidator.git",
-                "reference": "9bef884e12278a7b89b64adbfb9379c021d3c102"
+                "reference": "e5e9c9f956ab8539002cc7c5569f119cd7b599b5"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/egulias/EmailValidator/zipball/9bef884e12278a7b89b64adbfb9379c021d3c102",
-                "reference": "9bef884e12278a7b89b64adbfb9379c021d3c102",
+                "url": "https://api.github.com/repos/egulias/EmailValidator/zipball/e5e9c9f956ab8539002cc7c5569f119cd7b599b5",
+                "reference": "e5e9c9f956ab8539002cc7c5569f119cd7b599b5",
                 "shasum": ""
             },
             "require": {
@@ -2151,7 +2151,7 @@
             ],
             "support": {
                 "issues": "https://github.com/egulias/EmailValidator/issues",
-                "source": "https://github.com/egulias/EmailValidator/tree/4.0.5"
+                "source": "https://github.com/egulias/EmailValidator/tree/4.0.7"
             },
             "funding": [
                 {
@@ -2159,8 +2159,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-22T16:52:20+00:00",
-            "published-time": "2026-11-22T22:05:57+00:00"
+            "time": "2026-12-28T15:37:14+00:00",
+            "published-time": "2026-12-28T15:38:22+00:00"
         },
         {
             "name": "emodric/twig-package-versions",
@@ -3248,16 +3248,16 @@
         },
         {
             "name": "league/commonmark",
-            "version": "2.11.1",
+            "version": "2.12.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/thephpleague/commonmark.git",
-                "reference": "8e4f42619bc20a38add5d6b901420d5fea19b98d"
+                "reference": "10aa7e58cf977bd51c3207d9b2535681b1d3d0c6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/thephpleague/commonmark/zipball/8e4f42619bc20a38add5d6b901420d5fea19b98d",
-                "reference": "8e4f42619bc20a38add5d6b901420d5fea19b98d",
+                "url": "https://api.github.com/repos/thephpleague/commonmark/zipball/10aa7e58cf977bd51c3207d9b2535681b1d3d0c6",
+                "reference": "10aa7e58cf977bd51c3207d9b2535681b1d3d0c6",
                 "shasum": ""
             },
             "require": {
@@ -3294,7 +3294,7 @@
             "type": "library",
             "extra": {
                 "branch-alias": {
-                    "dev-main": "2.12-dev"
+                    "dev-main": "2.13-dev"
                 }
             },
             "autoload": {
@@ -3347,8 +3347,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-22T01:44:06+00:00",
-            "published-time": "2026-12-22T01:50:10+00:00"
+            "time": "2026-12-28T10:47:56+00:00",
+            "published-time": "2026-12-28T11:09:07+00:00"
         },
         {
             "name": "league/config",
@@ -6002,33 +6002,33 @@
         },
         {
             "name": "php-http/client-common",
-            "version": "2.7.4",
+            "version": "2.8.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/php-http/client-common.git",
-                "reference": "6602a951a89bd42f73697d162028d4ca326ccafe"
+                "reference": "eb249c9e6bedc8fbcb275cf78df0dc6c0f6f0cd6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/php-http/client-common/zipball/6602a951a89bd42f73697d162028d4ca326ccafe",
-                "reference": "6602a951a89bd42f73697d162028d4ca326ccafe",
+                "url": "https://api.github.com/repos/php-http/client-common/zipball/eb249c9e6bedc8fbcb275cf78df0dc6c0f6f0cd6",
+                "reference": "eb249c9e6bedc8fbcb275cf78df0dc6c0f6f0cd6",
                 "shasum": ""
             },
             "require": {
-                "php": "^7.1 || ^8.0",
-                "php-http/httplug": "^2.0",
-                "php-http/message": "^1.6",
+                "php": "^8.1",
+                "php-http/httplug": "^2.4",
+                "php-http/message": "^1.15",
                 "psr/http-client": "^1.0",
                 "psr/http-factory": "^1.0",
-                "psr/http-message": "^1.0 || ^2.0",
-                "symfony/options-resolver": "~4.0.15 || ~4.1.9 || ^4.2.1 || ^5.0 || ^6.0 || ^7.0 || ^8.0",
-                "symfony/polyfill-php80": "^1.17"
+                "psr/http-message": "^2.0",
+                "symfony/options-resolver": "^5.4 || ^6.0 || ^7.0 || ^8.0"
             },
             "require-dev": {
-                "doctrine/instantiator": "^1.1",
-                "guzzlehttp/psr7": "^1.4 || ^2.0 || ^3.0",
-                "nyholm/psr7": "^1.2",
-                "phpunit/phpunit": "^7.5.20 || ^8.5.33 || ^9.6.7"
+                "guzzlehttp/psr7": "^2.6 || ^3.0",
+                "nyholm/psr7": "^1.8",
+                "phpspec/prophecy": "^1.18",
+                "phpspec/prophecy-phpunit": "^2.1",
+                "phpunit/phpunit": "^10.5.8"
             },
             "suggest": {
                 "ext-json": "To detect JSON responses with the ContentTypePlugin",
@@ -6063,10 +6063,10 @@
             ],
             "support": {
                 "issues": "https://github.com/php-http/client-common/issues",
-                "source": "https://github.com/php-http/client-common/tree/2.7.4"
+                "source": "https://github.com/php-http/client-common/tree/2.8.1"
             },
-            "time": "2026-12-12T14:57:07+00:00",
-            "published-time": "2026-12-12T14:57:39+00:00"
+            "time": "2026-12-28T11:20:24+00:00",
+            "published-time": "2026-12-28T11:25:40+00:00"
         },
         {
             "name": "php-http/curl-client",
@@ -6273,16 +6273,16 @@
         },
         {
             "name": "php-http/message",
-            "version": "1.16.2",
+            "version": "1.17.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/php-http/message.git",
-                "reference": "06dd5e8562f84e641bf929bfe699ee0f5ce8080a"
+                "reference": "580b25e3f0f5485960264d903a2b850e7808b2b2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/php-http/message/zipball/06dd5e8562f84e641bf929bfe699ee0f5ce8080a",
-                "reference": "06dd5e8562f84e641bf929bfe699ee0f5ce8080a",
+                "url": "https://api.github.com/repos/php-http/message/zipball/580b25e3f0f5485960264d903a2b850e7808b2b2",
+                "reference": "580b25e3f0f5485960264d903a2b850e7808b2b2",
                 "shasum": ""
             },
             "require": {
@@ -6299,7 +6299,7 @@
                 "guzzlehttp/psr7": "^1.0 || ^2.0",
                 "laminas/laminas-diactoros": "^2.0 || ^3.0",
                 "php-http/message-factory": "^1.0.2",
-                "phpspec/phpspec": "^5.1 || ^6.3 || ^7.1",
+                "phpunit/phpunit": "^8.5.40 || ^9.6.22 || ^10.5.45 || ^11.5.20 || ^12.4 || ^13.0",
                 "slim/slim": "^3.0"
             },
             "suggest": {
@@ -6336,10 +6336,10 @@
             ],
             "support": {
                 "issues": "https://github.com/php-http/message/issues",
-                "source": "https://github.com/php-http/message/tree/1.16.2"
+                "source": "https://github.com/php-http/message/tree/2.17.0"
             },
-            "time": "2024-10-02T11:34:13+00:00",
-            "published-time": "2024-10-02T11:35:49+00:00"
+            "time": "2026-12-28T11:27:10+00:00",
+            "published-time": "2026-12-28T11:30:39+00:00"
         },
         {
             "name": "php-http/promise",
