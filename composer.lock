@@ -13285,17 +13285,17 @@
         },
         {
             "name": "se7enxweb/eztags",
-            "version": "v2.4.37",
+            "version": "v2.4.38",
             "source": {
-                "type": "git",
                 "url": "https://github.com/se7enxweb/eztags.git",
-                "reference": "11091b417a78c86675859a2228c4d5c07b9b1389"
+                "type": "git",
+                "reference": "97b82a5e369fb8d873925d42b9d0db864f4398e3"
             },
             "dist": {
+                "url": "https://api.github.com/repos/se7enxweb/eztags/zipball/97b82a5e369fb8d873925d42b9d0db864f4398e3",
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/eztags/zipball/11091b417a78c86675859a2228c4d5c07b9b1389",
-                "reference": "11091b417a78c86675859a2228c4d5c07b9b1389",
-                "shasum": ""
+                "shasum": "",
+                "reference": "97b82a5e369fb8d873925d42b9d0db864f4398e3"
             },
             "require": {
                 "php": ">=7.4",
@@ -13303,8 +13303,8 @@
                 "se7enxweb/expui": "^1.0.0.1"
             },
             "replace": {
-                "ezsystems/eztags-ls": "self.version",
-                "se7enxweb/eztags-ls": "self.version"
+                "se7enxweb/eztags-ls": "self.version",
+                "ezsystems/eztags-ls": "self.version"
             },
             "suggest": {
                 "se7enxweb/ezfind": "Tag suggestions, related tags and the tag cloud over Solr"
@@ -13345,13 +13345,13 @@
             "description": "eZ Tags LS: taxonomy management for Exponential. A tag tree with synonyms and translations, a tags datatype with autocomplete, select and tree editing, a tags admin tab, fetch functions, attribute filters and a tag cloud.",
             "homepage": "https://github.com/se7enxweb/eztags",
             "keywords": [
-                "exponential",
+                "taxonomy",
                 "extension",
-                "ezpublish-legacy",
+                "tags",
                 "keywords",
                 "tag-cloud",
-                "tags",
-                "taxonomy"
+                "exponential",
+                "ezpublish-legacy"
             ],
             "support": {
                 "issues": "https://github.com/se7enxweb/eztags/issues",
@@ -13383,8 +13383,8 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2026-12-05T07:42:20+00:00",
-            "published-time": "2026-12-07T02:49:15+00:00"
+            "time": "2026-12-23T21:38:30+00:00",
+            "published-time": "2026-12-23T21:38:54+00:00"
         },
         {
             "name": "se7enxweb/ezupdate",
