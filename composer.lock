@@ -8,16 +8,16 @@
     "packages": [
         {
             "name": "api-platform/core",
-            "version": "v5.0.15",
+            "version": "v5.0.16",
             "source": {
                 "type": "git",
                 "url": "https://github.com/api-platform/core.git",
-                "reference": "ebf1018bafac9ec2e39ad913aeaf54219144422d"
+                "reference": "07cd752aa43ae39ca307ba43202204ab68a248c0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/api-platform/core/zipball/ebf1018bafac9ec2e39ad913aeaf54219144422d",
-                "reference": "ebf1018bafac9ec2e39ad913aeaf54219144422d",
+                "url": "https://api.github.com/repos/api-platform/core/zipball/07cd752aa43ae39ca307ba43202204ab68a248c0",
+                "reference": "07cd752aa43ae39ca307ba43202204ab68a248c0",
                 "shasum": ""
             },
             "require": {
@@ -221,10 +221,10 @@
             ],
             "support": {
                 "issues": "https://github.com/api-platform/core/issues",
-                "source": "https://github.com/api-platform/core/tree/v5.0.15"
+                "source": "https://github.com/api-platform/core/tree/v5.0.16"
             },
-            "time": "2026-12-18T08:53:46+00:00",
-            "published-time": "2026-12-18T08:55:10+00:00"
+            "time": "2026-12-28T08:01:11+00:00",
+            "published-time": "2026-12-28T08:01:23+00:00"
         },
         {
             "name": "babdev/pagerfanta-bundle",
@@ -3248,16 +3248,16 @@
         },
         {
             "name": "league/commonmark",
-            "version": "2.11.1",
+            "version": "2.12.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/thephpleague/commonmark.git",
-                "reference": "8e4f42619bc20a38add5d6b901420d5fea19b98d"
+                "reference": "10aa7e58cf977bd51c3207d9b2535681b1d3d0c6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/thephpleague/commonmark/zipball/8e4f42619bc20a38add5d6b901420d5fea19b98d",
-                "reference": "8e4f42619bc20a38add5d6b901420d5fea19b98d",
+                "url": "https://api.github.com/repos/thephpleague/commonmark/zipball/10aa7e58cf977bd51c3207d9b2535681b1d3d0c6",
+                "reference": "10aa7e58cf977bd51c3207d9b2535681b1d3d0c6",
                 "shasum": ""
             },
             "require": {
@@ -3294,7 +3294,7 @@
             "type": "library",
             "extra": {
                 "branch-alias": {
-                    "dev-main": "2.12-dev"
+                    "dev-main": "2.13-dev"
                 }
             },
             "autoload": {
@@ -3347,8 +3347,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-22T01:44:06+00:00",
-            "published-time": "2026-12-22T01:50:10+00:00"
+            "time": "2026-12-28T10:47:56+00:00",
+            "published-time": "2026-12-28T11:09:07+00:00"
         },
         {
             "name": "league/config",
