@@ -1,0 +1,114 @@
+name: Editing on SQLite
+
+# A complete project with the released packages on SQLite: content, a content type and a translation are edited.
+
+on:
+    push:
+        branches:
+            - ci/4.6.x-sqlite-editing
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+env:
+    COMPOSER_NO_INTERACTION: 1
+    COMPOSER_MEMORY_LIMIT: -1
+
+jobs:
+    editing:
+        name: PHP ${{ matrix.php }}
+        runs-on: ubuntu-latest
+        timeout-minutes: 60
+        strategy:
+            fail-fast: false
+            matrix:
+                php: ['7.4', '8.4']
+        steps:
+            - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+              with:
+                  path: package
+
+            - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+              with:
+                  repository: se7enxweb/gh-workflows
+                  ref: main
+                  path: .gh-workflows
+                  sparse-checkout: actions/exponential-browser-tests
+
+            - name: Setup PHP
+              uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240 # 2.37.2
+              with:
+                  php-version: ${{ matrix.php }}
+                  coverage: none
+                  extensions: gd, intl, xsl, curl, mbstring, zip, sodium, pdo_sqlite, sqlite3, pdo_mysql, mysqli, pdo_pgsql, pgsql
+                  ini-values: memory_limit=-1, date.timezone=UTC
+                  tools: composer:v2
+
+            - name: PHP version
+              run: |
+                  php -r 'echo "PHP_VERSION=", PHP_VERSION, PHP_EOL;'
+                  composer --version
+
+            - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+              with:
+                  node-version: '20'
+
+            - name: Composer authentication
+              run: composer config -g github-oauth.github.com "${{ github.token }}"
+
+            - name: Create the project (composer create-project)
+              run: |
+                  name=$(jq -r .name package/composer.json)
+                  version=4.6.x-dev
+                  repo=$(jq -nc --arg url "$GITHUB_WORKSPACE/package" --arg n "$name" --arg v "$version" \
+                         '{type: "path", url: $url, options: {symlink: false, versions: {($n): $v}}}')
+                  echo "Creating ${name}:${version} from the checkout"
+                  composer create-project "$name" project "$version" --repository="$repo" --no-progress
+                  cd project
+                  composer show | grep -E '^(se7enxweb/(legacy-bridge|exponential|exponential-legacy-installer|exponential-platform-dxp|exponential-platform-dxp-core|exponential-platform-dxp-php-floor|twig|site-legacy-bundle|tagsbundle)|symfony/framework-bundle|doctrine/dbal) ' || true
+                  test -f ezpublish_legacy/index.php
+                  # user notifications work out of the box: symfony/notifier is installed with the project
+                  php -r 'require "vendor/autoload.php"; exit(interface_exists("Symfony\\Component\\Notifier\\Channel\\ChannelInterface") ? 0 : 1);'
+
+            - name: The packages under test
+              working-directory: project
+              run: |
+                  composer show se7enxweb/doctrine-schema | grep -E '^(versions|source)'
+                  composer show se7enxweb/exponential-platform-dxp-core | grep -E '^(versions|source)'
+                  mkdir -p tests && cp -r "$GITHUB_WORKSPACE/package/tests/sqlite" tests/
+
+            - name: Configure the environment
+              working-directory: project
+              env:
+                  DATABASE: sqlite
+              run: |
+                  case "$DATABASE" in
+                      mariadb) url='mysql://root:root@127.0.0.1:3306/exponential?serverVersion=mariadb-11.4.0&charset=utf8mb4' ;;
+                      postgresql) url='postgresql://exponential:exponential@127.0.0.1:5432/exponential?serverVersion=16&charset=utf8' ;;
+                      *) url='sqlite:///%kernel.project_dir%/var/data_%kernel.environment%.db' ;;
+                  esac
+                  {
+                      echo "APP_ENV=prod"
+                      echo "APP_DEBUG=0"
+                      echo "APP_SECRET=$(openssl rand -hex 32)"
+                      echo "DATABASE_URL=\"${url}\""
+                      echo "MESSENGER_TRANSPORT_DSN=sync://"
+                      echo "SEARCH_ENGINE=legacy"
+                  } > .env.local
+
+            - name: Install the database (README, step 3)
+              working-directory: project
+              run: php bin/console exponential:install --no-interaction exponential-oss
+
+            - name: Legacy extensions and autoloads (README, step 5)
+              working-directory: project
+              run: |
+                  php bin/console assets:install --symlink --relative public
+                  php bin/console ezpublish:legacy:assets_install --symlink --relative public
+                  php bin/console ezpublish:legacybundles:install_extensions --relative
+                  php bin/console ezpublish:legacy:script bin/php/ezpgenerateautoloads.php
+
+            - name: An article, a content type and a translation are edited
+              working-directory: project
+              run: php tests/sqlite/edit_content.php
