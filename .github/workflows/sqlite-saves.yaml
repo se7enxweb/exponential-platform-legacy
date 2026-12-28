@@ -66,7 +66,7 @@ jobs:
                           {"type": "vcs", "url": "https://github.com/se7enxweb/doctrine-schema"},
                           {"type": "vcs", "url": "https://github.com/se7enxweb/core"}
                       ]
-                      | .require["se7enxweb/doctrine-schema"] = "dev-sqlite-lock-file-owner as 4.6.33.2"
+                      | .require["se7enxweb/doctrine-schema"] = "dev-sqlite-lock-at-first-statement as 4.6.33.3"
                       | .require["se7enxweb/exponential-platform-dxp-core"] = "4.6.x-dev as 4.6.33.7"' package/composer.json > composer.new
                   cp composer.new package/composer.json
 
