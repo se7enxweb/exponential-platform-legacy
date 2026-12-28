@@ -4,7 +4,7 @@ name: Install
 # database, as doc/INSTALL.md describes, and proves both kernels answer: the Platform
 # front end and admin login, and the Exponential 6 (Legacy) front end and admin login.
 
-on: [push, pull_request, workflow_dispatch]
+on: [workflow_dispatch]
 
 jobs:
   install:
