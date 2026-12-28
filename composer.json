@@ -14,7 +14,7 @@
         "ext-mbstring": "*",
         "ext-xml": "*",
         "ext-xsl": "*",
-        "netgen/layouts-ibexa-site-api": "~1.4.0",
+        "netgen/layouts-ibexa": "^1.4",
         "netgen/layouts-standard": "^1.4",
         "nyholm/psr7": "^1.0",
         "se7enxweb/exponential-platform-dxp": "~1.2.0.0",
@@ -31,8 +31,7 @@
         "se7enxweb/information-collection-bundle": "^3.0.1",
         "se7enxweb/jwt": "~4.3.1",
         "se7enxweb/twig": "~3.11.7 || ~3.19.4",
-        "se7enxweb/layouts-core": "~1.4.16",
-        "se7enxweb/layouts-ibexa": "~1.4.11",
+        "se7enxweb/layouts-core": "~1.4.14",
         "se7enxweb/content-browser": "^1.4.2@stable",
         "se7enxweb/ibexa-site-api": "~6.2.6",
         "se7enxweb/site-bundle": "~3.3.9",
@@ -41,6 +40,10 @@
         "se7enxweb/exponential-platform-dxp-php-floor": "^1.0",
         "symfony/notifier": "5.4.*",
         "se7enxweb/exponential-platform-custom-tags-bundle": "^4.0@dev"
+    },
+    "suggest": {
+        "netgen/layouts-ibexa-site-api": "~1.4.0, with PHP 8.1 or newer: shows lists by topic in layouts",
+        "se7enxweb/layouts-ibexa": "~1.4.11, with PHP 8.1 or newer: shows the layouts of an Exponential installation which shares the database (replaces netgen/layouts-ibexa)"
     },
     "require-dev": {
         "symfony/debug-bundle": "^5.3",

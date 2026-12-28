@@ -213,6 +213,19 @@ Symfony side; chapter 16.5.9 of the Exponential 6 book compares them.
 - **Sign-in on the public side is Symfony's** on siteaccesses without `legacy_mode` ([8.2](08-configuration.md#82-what-the-bridge-injects));
   legacy password hashes are read by both kernels (Exponential 6 book, chapter 17).
 
+**Layouts of an Exponential installation that shares the database.** The project shows them with two packages that need
+PHP 8.1 or newer. They are not installed by default, as this line also runs on PHP 7.4 and 8.0. Add them with:
+
+```bash
+composer require -W "se7enxweb/layouts-core:~1.4.16" "se7enxweb/layouts-ibexa:~1.4.11" "netgen/layouts-ibexa-site-api:~1.4.0"
+```
+
+`se7enxweb/layouts-ibexa` takes the place of `netgen/layouts-ibexa`. Afterwards run `git diff config`: Symfony Flex may
+have taken the layouts bundles out of `config/bundles.php` or removed their routes; keep them as they were.
+`netgen/layouts-ibexa-site-api` is for lists by topic. Without it such a list is left out: the log has an error, `The
+block "list" is not shown: Value converter for "Netgen\IbexaSiteApi\Core\Site\Values\Location" type does not exist`,
+and in debug mode the page shows this message in place of the list.
+
 ## 11.8 Checklist
 
 - [ ] Target line chosen from the source generation (11.1)

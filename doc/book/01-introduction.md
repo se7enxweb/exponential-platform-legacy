@@ -160,7 +160,7 @@ from the configuration the skeleton or its Symfony Flex recipe installs.
 | Install command | `ezplatform:install clean` (or `exponential-oss`, with kernel 7.5.41 or later) | `exponential:install exponential-oss` | `exponential:install exponential-oss` | `exponential:install exponential-oss` |
 | New-stack admin (siteaccess) | `/admin/` (`admin`) | `/adminui/` (`adminui`) | `/admin/` (`admin`, per the recipe) | `/admin/` (`admin`, per the recipe) |
 | Legacy admin (siteaccess) | `/legacy_admin/` | `/legacy_admin/` | `/legacy_admin/` | `/legacy_admin/` |
-| Exponential Platform Layouts | no | no | `se7enxweb/layouts-ibexa ~1.4.11` | `netgen/layouts-ibexa ^2.0` |
+| Exponential Platform Layouts | no | no | `netgen/layouts-ibexa ^1.4` | `netgen/layouts-ibexa ^2.0` |
 | Node.js for asset builds | 14 LTS | 18 LTS (`.nvmrc`) | 20 LTS | 20 LTS for `v5.0.2`; 24 LTS from `v5.0.3.1` on (commit `27ff2ca`, on the branch since 2026-08-03) |
 | Status | maintained | maintained | maintained | maintained, newest |
 
