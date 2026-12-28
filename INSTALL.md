@@ -371,28 +371,23 @@ After a fresh install, **all of the following URLs are live with no additional c
 | `http://localhost/legacy_site/user/logout` | Log out of legacy session |
 | `http://localhost/legacy_site/user/register` | New user self-registration |
 | `http://localhost/legacy_site/user/forgotpassword` | Password recovery (sends reset email) |
-| `http://localhost/legacy_site/user/activation` | Account activation (token from email) |
+| `http://localhost/legacy_site/user/activate/{hash}/{nodeId}` | Account activation (token from email) |
 | `http://localhost/legacy_site/user/password` | Change password (authenticated) |
 | `http://localhost/legacy_site/user/preferences` | User profile preferences |
 | `http://localhost/legacy_site/content/view/full/2` | View content node 2 (root/home) |
 | `http://localhost/legacy_site/content/view/full/{nodeId}` | View any content node by Location ID |
 | `http://localhost/legacy_site/content/download/{contentId}/{attributeId}` | Download a binary file attribute |
-| `http://localhost/legacy_site/content/imagepreview/{contentId}/{attributeId}` | Preview an image attribute |
 | `http://localhost/legacy_site/content/search` | Simple keyword search |
 | `http://localhost/legacy_site/content/advancedsearch` | Advanced search with filters |
-| `http://localhost/legacy_site/search/searchResult` | Search results page |
 | `http://localhost/legacy_site/rss/feed/1` | RSS 2.0 feed (feed ID 1) |
-| `http://localhost/legacy_site/bookmark/list` | Bookmarks list (authenticated) |
-| `http://localhost/legacy_site/bookmark/add` | Add a bookmark (authenticated) |
+| `http://localhost/legacy_site/content/bookmark` | Bookmarks list (authenticated) |
 | `http://localhost/legacy_site/notification/settings` | Notification email preferences (authenticated) |
-| `http://localhost/legacy_site/collaboration/inbox` | Collaboration inbox (authenticated) |
+| `http://localhost/legacy_site/collaboration/view/summary` | Collaboration inbox (authenticated) |
 | `http://localhost/legacy_site/ezinfo/about` | Platform system information |
 | `http://localhost/legacy_site/ezinfo/copyright` | Platform copyright notice |
-| `http://localhost/legacy_site/ezinfo/credits` | Credits and contributors |
-| `http://localhost/legacy_site/ezinfo/changelog` | Platform changelog summary |
 | `http://localhost/legacy_site/layout/set/{layoutName}` | Switch the active page layout for the session |
 | `http://localhost/legacy_site/shop/basket` | Shopping basket (if shop extension active) |
-| `http://localhost/legacy_site/shop/vieworder/{orderId}` | View a placed order (shop) |
+| `http://localhost/legacy_site/shop/orderview/{orderId}` | View a placed order (shop) |
 
 #### Legacy Admin Interface (`/legacy_admin/`)
 
@@ -410,7 +405,7 @@ After a fresh install, **all of the following URLs are live with no additional c
 | `http://localhost/legacy_admin/content/pendinglist` | Content items awaiting approval |
 | `http://localhost/legacy_admin/content/collectedinfo` | Collected information (form submissions) |
 | `http://localhost/legacy_admin/class/grouplist` | Content type group management |
-| `http://localhost/legacy_admin/class/list` | Content types (classes) in a group |
+| `http://localhost/legacy_admin/class/classlist/{groupId}` | Content types (classes) in a group |
 | `http://localhost/legacy_admin/class/view/{classId}` | View a content type definition |
 | `http://localhost/legacy_admin/class/edit/{classId}` | Edit a content type |
 | `http://localhost/legacy_admin/class/copy/{classId}` | Duplicate a content type |
@@ -419,23 +414,19 @@ After a fresh install, **all of the following URLs are live with no additional c
 | `http://localhost/legacy_admin/role/edit/{roleId}` | Edit policies for a role |
 | `http://localhost/legacy_admin/section/list` | Content sections |
 | `http://localhost/legacy_admin/section/view/{sectionId}` | Content in a section |
-| `http://localhost/legacy_admin/user/list` | User and user group management |
-| `http://localhost/legacy_admin/user/view/{userId}` | View user account |
+| `http://localhost/legacy_admin/content/view/full/5` | User and user group management |
 | `http://localhost/legacy_admin/state/groups` | Content object state groups |
 | `http://localhost/legacy_admin/state/view/{groupId}` | States in a group |
 | `http://localhost/legacy_admin/workflow/grouplist` | Workflow groups |
-| `http://localhost/legacy_admin/workflow/list/{groupId}` | Workflows in a group |
+| `http://localhost/legacy_admin/workflow/workflowlist/{groupId}` | Workflows in a group |
 | `http://localhost/legacy_admin/workflow/view/{workflowId}` | View a workflow definition |
 | `http://localhost/legacy_admin/trigger/list` | Workflow trigger assignments |
-| `http://localhost/legacy_admin/trigger/edit/{triggerId}` | Edit a trigger assignment |
-| `http://localhost/legacy_admin/settings/list` | INI settings browser |
+| `http://localhost/legacy_admin/settings/view` | INI settings browser |
 | `http://localhost/legacy_admin/settings/edit` | Edit site INI settings |
-| `http://localhost/legacy_admin/settings/download` | Export settings archive |
-| `http://localhost/legacy_admin/design/index` | Design and template management |
-| `http://localhost/legacy_admin/package/repository` | Extension and package repository browser |
-| `http://localhost/legacy_admin/setup/index` | Setup wizard |
+| `http://localhost/legacy_admin/visual/menuconfig` | Menu and design management |
+| `http://localhost/legacy_admin/package/list` | Extension and package repository browser |
 | `http://localhost/legacy_admin/notification/settings` | Admin notification preferences |
-| `http://localhost/legacy_admin/collaboration/inbox` | Collaboration inbox (admin) |
+| `http://localhost/legacy_admin/collaboration/view/summary` | Collaboration inbox (admin) |
 
 #### Default Credentials
 
@@ -2933,8 +2924,6 @@ php bin/console exponential:debug:config-resolver languages --siteaccess=legacy_
 php bin/console exponential:debug:config-resolver http_cache.purge_servers --siteaccess=legacy_site
 
 # ── Setup Wizard ───────────────────────────────────────────────────────────
-# Available at: http://localhost/legacy_admin/setup/index
-# Or via script:
 php bin/console ezpublish:legacy:script bin/php/ezsiteinstaller.php
 
 # ── Full post-install / post-deploy sequence ───────────────────────────────
