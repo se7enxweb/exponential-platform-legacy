@@ -133,7 +133,13 @@ jobs:
 
       - name: An article, a content type and a translation are edited
         if: matrix.db == 'sqlite'
-        run: php tests/sqlite/edit_content.php
+        run: |
+          # two processes create content and content types at once, no id may be given twice
+          start=$(php -r 'echo microtime(true) + 10;')
+          php tests/sqlite/edit_content.php create a 25 "$start" & a=$!
+          php tests/sqlite/edit_content.php create b 25 "$start" & b=$!
+          wait $a; wait $b
+          php tests/sqlite/edit_content.php
 
       - name: Logs
         if: always()

@@ -4,7 +4,10 @@
  * Edits an article several times, a content type twice, and adds a translation, in the installed project of the
  * current directory. On SQLite, first compares the key of every table with the schema files of the packages.
  *
+ * Also checks that new rows never get the id of another object, after deleting the newest and with several processes.
+ *
  *   cd <project>; php <path>/edit_content.php
+ *   cd <project>; php <path>/edit_content.php create <process> <number> <start time>
  */
 
 declare(strict_types=1);
@@ -42,6 +45,68 @@ $step = static function (string $name, callable $do) use (&$failed) {
         return null;
     }
 };
+// ids that belong to more than one object: an id that was given twice
+$sharedIds = static function () use ($fetch): array {
+    return array_merge(
+        $fetch('SELECT id FROM ezcontentobject_attribute GROUP BY id HAVING COUNT(DISTINCT contentobject_id) > 1'),
+        $fetch('SELECT id FROM ezcontentclass_attribute GROUP BY id HAVING COUNT(DISTINCT contentclass_id) > 1'),
+        $fetch('SELECT id FROM ezcontentobject_attribute WHERE id IS NULL')
+    );
+};
+$ids = static function (string $table) use ($fetch): array {
+    return array_map('intval', array_column($fetch("SELECT DISTINCT id FROM $table"), 'id'));
+};
+
+if (($argv[1] ?? '') === 'create') {
+    // one of several processes: new articles and content types at the same time as the others
+    [, , $process, $number, $start] = $argv;
+    if ((float)$start > microtime(true)) {
+        time_sleep_until((float)$start);
+    }
+    for ($i = 1; $i <= (int)$number; ++$i) {
+        for ($try = 1; ; ++$try) {
+            try {
+                $repository->sudo(static function ($repository) use ($process, $i): void {
+                    $types = $repository->getContentTypeService();
+                    $repository->beginTransaction();
+                    try {
+                        $struct = $types->newContentTypeCreateStruct("parallel_{$process}_$i");
+                        $struct->mainLanguageCode = 'eng-GB';
+                        $struct->names = ['eng-GB' => 'Parallel'];
+                        $field = $types->newFieldDefinitionCreateStruct('title', 'ezstring');
+                        $field->names = ['eng-GB' => 'Title'];
+                        $struct->addFieldDefinition($field);
+                        $types->publishContentTypeDraft($types->createContentType($struct, [$types->loadContentTypeGroup(1)]));
+
+                        $contents = $repository->getContentService();
+                        $struct = $contents->newContentCreateStruct($types->loadContentTypeByIdentifier("parallel_{$process}_$i"), 'eng-GB');
+                        $struct->remoteId = "parallel_{$process}_$i";
+                        $struct->setField('title', "Text of {$process}_$i");
+                        $contents->publishVersion($contents->createContent($struct, [$repository->getLocationService()->newLocationCreateStruct(2)])->versionInfo);
+                        $repository->commit();
+                    } catch (Throwable $e) {
+                        $repository->rollback();
+                        throw $e;
+                    }
+                });
+                break;
+            } catch (Throwable $e) {
+                // drivers without a queue for writers give up at once; that is not what is tested here
+                $messages = '';
+                for ($reason = $e; $reason !== null; $reason = $reason->getPrevious()) {
+                    $messages .= $reason->getMessage() . "\n";
+                }
+                if ($try === 500 || stripos($messages, 'locked') === false) {
+                    throw $e;
+                }
+                usleep(random_int(1000, 50000));
+            }
+        }
+    }
+    echo "process $process created $number\n";
+    exit(0);
+}
+
 $expect = static function (bool $condition, string $message): void {
     if (!$condition) {
         throw new RuntimeException($message);
@@ -83,7 +148,7 @@ if ($connection->getDatabasePlatform()->getName() === 'sqlite') {
     });
 }
 
-$repository->sudo(static function ($repository) use ($step, $expect): void {
+$repository->sudo(static function ($repository) use ($step, $expect, $ids): void {
     $contents = $repository->getContentService();
     $types = $repository->getContentTypeService();
     $run = uniqid();
@@ -193,6 +258,49 @@ $repository->sudo(static function ($repository) use ($step, $expect): void {
         $expect((string)$content->getFieldValue($title, $translation) === "Zweiter Text $run", 'the translation is missing');
     });
 
+    $step('new content type, new fields and new content get ids of their own', static function () use ($repository, $types, $contents, $language, $run, $ids, $expect): void {
+        $tables = ['ezcontentclass' => 1, 'ezcontentclass_attribute' => 2, 'ezcontentobject_attribute' => 2];
+        $create = static function (string $name) use ($repository, $types, $contents, $language): int {
+            $struct = $types->newContentTypeCreateStruct($name);
+            $struct->mainLanguageCode = $language;
+            $struct->names = [$language => $name];
+            foreach (['title', 'note'] as $identifier) {
+                $field = $types->newFieldDefinitionCreateStruct($identifier, 'ezstring');
+                $field->names = [$language => $identifier];
+                $struct->addFieldDefinition($field);
+            }
+            $types->publishContentTypeDraft($types->createContentType($struct, [$types->loadContentTypeGroup(1)]));
+            $struct = $contents->newContentCreateStruct($types->loadContentTypeByIdentifier($name), $language);
+            $struct->setField('title', "Title of $name");
+            $struct->setField('note', "Note of $name");
+            $draft = $contents->createContent($struct, [$repository->getLocationService()->newLocationCreateStruct(2)]);
+
+            return $contents->publishVersion($draft->versionInfo)->id;
+        };
+        $check = static function (string $name) use ($create, $tables, $ids, $expect, $contents): int {
+            $before = [];
+            foreach ($tables as $table => $number) {
+                $before[$table] = $ids($table);
+            }
+            $id = $create($name);
+            foreach ($tables as $table => $number) {
+                $new = count(array_diff($ids($table), $before[$table]));
+                $expect($new === $number, "$new new ids in $table, $number expected");
+            }
+            $content = $contents->loadContent($id);
+            $expect((string)$content->getFieldValue('title') === "Title of $name", "$name has another title");
+            $expect((string)$content->getFieldValue('note') === "Note of $name", "$name has another note");
+
+            return $id;
+        };
+
+        $first = $check("own_ids_{$run}_1");
+        // the newest rows have the highest ids: delete them, then create again
+        $contents->deleteContent($contents->loadContentInfo($first));
+        $types->deleteContentType($types->loadContentTypeByIdentifier("own_ids_{$run}_1"));
+        $check("own_ids_{$run}_2");
+    });
+
     $step('every earlier version is still there', static function () use ($contents, $id, $title, $language, $expect, &$texts): void {
         $expect(count($texts) === 4, 'only ' . count($texts) . ' of 4 versions were saved');
         foreach ($texts as $version => $text) {
@@ -202,6 +310,10 @@ $repository->sudo(static function ($repository) use ($step, $expect): void {
 });
 
 if ($connection->getDatabasePlatform()->getName() === 'sqlite') {
+    $step('no id belongs to two objects', static function () use ($sharedIds, $expect): void {
+        $shared = $sharedIds();
+        $expect($shared === [], count($shared) . ' ids given twice');
+    });
     $step('integrity check', static function () use ($fetch, $expect): void {
         $result = $fetch('PRAGMA integrity_check')[0]['integrity_check'];
         $expect($result === 'ok', (string)$result);
