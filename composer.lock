@@ -12731,16 +12731,16 @@
         },
         {
             "name": "se7enxweb/exponential-platform-dxp-core",
-            "version": "v6.0.0.4",
+            "version": "v6.0.0.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/core.git",
-                "reference": "db59a83ee30de67b6e672e9743f7a9aa6b3f838b"
+                "reference": "684c7dbe2564eebba8ae074132d1b5813101f8a4"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/core/zipball/db59a83ee30de67b6e672e9743f7a9aa6b3f838b",
-                "reference": "db59a83ee30de67b6e672e9743f7a9aa6b3f838b",
+                "url": "https://api.github.com/repos/se7enxweb/core/zipball/684c7dbe2564eebba8ae074132d1b5813101f8a4",
+                "reference": "684c7dbe2564eebba8ae074132d1b5813101f8a4",
                 "shasum": ""
             },
             "require": {
@@ -12865,10 +12865,10 @@
             "description": "Ibexa DXP and Open Source core. Provides the Content Repository, its APIs, and the application's Symfony framework integration.",
             "homepage": "https://ibexa.co",
             "support": {
-                "source": "https://github.com/se7enxweb/core/tree/v6.0.0.4"
+                "source": "https://github.com/se7enxweb/core/tree/v6.0.0.5"
             },
-            "time": "2026-12-19T13:18:50+00:00",
-            "published-time": "2026-12-19T13:19:31+00:00"
+            "time": "2026-12-28T01:57:26+00:00",
+            "published-time": "2026-12-28T03:05:23+00:00"
         },
         {
             "name": "se7enxweb/exponential-velocity",
