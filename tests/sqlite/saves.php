@@ -66,11 +66,22 @@ if ($mode === 'save') {
     $say = static function (string ...$words) use ($report): void {
         fwrite($report, implode("\t", $words) . "\n");
     };
+    // the reason is often in the exception before: with SQLSTATE and SQLite's own code
+    $describe = static function (Throwable $e): string {
+        $words = [];
+        do {
+            $info = $e instanceof PDOException ? ' [' . implode(' ', array_slice((array)$e->errorInfo, 0, 2)) . ']' : '';
+            $words[] = get_class($e) . $info . ': ' . str_replace(["\n", "\t"], ' ', substr($e->getMessage(), 0, 300));
+        } while ($e = $e->getPrevious());
+
+        return implode(' <- ', $words);
+    };
     for ($i = 0; $i < (int)$items; ++$i) {
         $remoteId = (getenv('SAVES_PREFIX') ?: 'saves') . "-$argument-$i";
         $contentId = null;
         foreach (['first', 'second'] as $step) {
             $name = "$step text of $argument-$i";
+            $began = microtime(true);
             try {
                 $contentId = $repository->sudo(static function (Repository $repository) use ($step, $remoteId, $contentId, $name, $type, $field): int {
                     $service = $repository->getContentService();
@@ -94,7 +105,7 @@ if ($mode === 'save') {
                 });
                 $say('saved', $remoteId, $name, $step === 'first' ? '1' : '2');
             } catch (Throwable $e) {
-                $say('failed', $remoteId, $name, get_class($e) . ': ' . str_replace(["\n", "\t"], ' ', substr($e->getMessage(), 0, 250)));
+                $say('failed', $remoteId, $name, sprintf('%s after %.2f s: %s', $step, microtime(true) - $began, $describe($e)));
                 if ($step === 'first') {
                     $say('failed', $remoteId, "second text of $argument-$i", 'nothing to edit, the first save had failed');
                     break;
@@ -107,7 +118,7 @@ if ($mode === 'save') {
 
 // check
 $saved = $failed = 0;
-$expected = $reasons = [];
+$expected = $reasons = $times = [];
 foreach (glob("$argument/report-*.txt") as $file) {
     foreach (file($file, FILE_IGNORE_NEW_LINES) as $line) {
         [$result, $remoteId, $name, $detail] = explode("\t", $line);
@@ -116,7 +127,12 @@ foreach (glob("$argument/report-*.txt") as $file) {
             $expected[$remoteId] = [$name, (int)$detail];
         } else {
             ++$failed;
-            $reason = strpos($detail, 'database is locked') !== false ? 'database is locked' : substr($detail, 0, 160);
+            $reason = preg_replace('/ after ([0-9.]+) s/', '', $detail);
+            // the ids and names differ from save to save
+            $reason = substr(preg_replace('/\d{3,}|(?:first|second) text of [\d-]+/', '#', $reason), 0, 900);
+            if (preg_match('/ after ([0-9.]+) s/', $detail, $match)) {
+                $times[$reason][] = (float)$match[1];
+            }
             $reasons[$reason] = ($reasons[$reason] ?? 0) + 1;
         }
     }
@@ -158,7 +174,8 @@ foreach ($leftovers as $label => $number) {
 }
 arsort($reasons);
 foreach (array_slice($reasons, 0, 6, true) as $reason => $number) {
-    echo "$number x $reason\n";
+    $range = isset($times[$reason]) ? sprintf(' (after %.2f to %.2f s)', min($times[$reason]), max($times[$reason])) : '';
+    echo "$number x $reason$range\n";
 }
 
 file_put_contents("$argument/result.json", json_encode([

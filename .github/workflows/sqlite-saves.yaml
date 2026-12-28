@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php: ['8.3']
+        php: ['8.1', '8.5']
         packages: [released, new]
     env:
       APP_ENV: dev
@@ -91,7 +91,16 @@ jobs:
           PHP_CLI_SERVER_WORKERS=4 nohup php -S 127.0.0.1:8000 -t public public/index.php > var/php-server.log 2>&1 &
           for i in $(seq 1 60); do curl -s -o /dev/null http://127.0.0.1:8000/ && break; sleep 2; done
 
+      - name: One process alone saves and edits
+        run: |
+            mkdir -p var/saves && touch var/saves/go
+            SAVES_PREFIX=alone php tests/sqlite/saves.php save 90 1
+            cat var/saves/report-90.txt
+            mkdir var/alone && mv var/saves/report-90.txt var/alone/ && mv var/saves/ready-90 var/saves/go var/alone/
+            test "$(grep -c '^saved' var/alone/report-90.txt)" = 2
+
       - name: 8 processes save 160 times while the front page is read
+        if: success() || failure()
         run: |
             php tests/sqlite/saves.php type
             mkdir -p var/saves
