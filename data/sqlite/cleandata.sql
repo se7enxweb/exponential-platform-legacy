@@ -17,7 +17,7 @@ PRAGMA foreign_keys=OFF;
 -- ── ezcontentclass ──────────────────────────────────────────────────────────
 DROP TABLE IF EXISTS ezcontentclass;
 CREATE TABLE ezcontentclass (
-    id INTEGER NOT NULL,
+    id INTEGER DEFAULT NULL,
     version INTEGER DEFAULT 0 NOT NULL,
     always_available INTEGER DEFAULT 0 NOT NULL,
     contentobject_name VARCHAR(255) DEFAULT NULL,
@@ -43,7 +43,7 @@ CREATE INDEX ezcontentclass_identifier ON ezcontentclass (identifier, version);
 -- ── ezcontentclass_attribute ─────────────────────────────────────────────────
 DROP TABLE IF EXISTS ezcontentclass_attribute;
 CREATE TABLE ezcontentclass_attribute (
-    id INTEGER NOT NULL,
+    id INTEGER DEFAULT NULL,
     version INTEGER DEFAULT 0 NOT NULL,
     can_translate INTEGER DEFAULT 1,
     category VARCHAR(25) DEFAULT '' NOT NULL,
@@ -78,7 +78,7 @@ CREATE INDEX ezcontentclass_attr_ccid ON ezcontentclass_attribute (contentclass_
 -- ── ezcontentobject_attribute ────────────────────────────────────────────────
 DROP TABLE IF EXISTS ezcontentobject_attribute;
 CREATE TABLE ezcontentobject_attribute (
-    id INTEGER NOT NULL,
+    id INTEGER DEFAULT NULL,
     version INTEGER DEFAULT 0 NOT NULL,
     attribute_original_id INTEGER DEFAULT 0,
     contentclassattribute_id INTEGER DEFAULT 0 NOT NULL,
