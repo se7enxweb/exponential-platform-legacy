@@ -13,11 +13,10 @@ ibexa:
 
     system:
         admin_group:
-            # System languages. Note that by default, content, content types, and other data are in eng-GB locale,
-            # so removing eng-GB from this list may lead to errors or content not being shown, unless you change
-            # all eng-GB data to other locales first.
-            # For admin this needs to contain all languages you want to translate content to on the given repository.
-            languages: [eng-GB]
+            # The languages are not named here: the administration shows content in every language of the database.
+            # With a database that is shared with Exponential, they are the languages of Exponential. To choose them,
+            # name only languages the database has: a language it does not have ends the dashboard with an error.
+            #languages: [eng-GB]
             content_tree_module:
                 contextual_tree_root_location_ids:
                     - 2 # Home (Content structure)
