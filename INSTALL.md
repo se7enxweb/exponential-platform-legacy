@@ -123,7 +123,7 @@ The detailed sections below expand each step.
 ### PHP
 
 - **PHP 8.4+** on the 6.x line (8.4, 8.5 and 8.6 are tested; 8.3 follows once the Exponential Platform 6.x
-  line supports it). The 6.x branch ships no `composer.lock` yet: `composer create-project` resolves the
+  line supports it). The project ships its `composer.lock` with the tested versions of the
   6.x line (Ibexa 6 through the se7enxweb 6.x packages, Symfony 8 through 7x Synergy 8).
 - **Exponential Platform Layouts is always installed on the 6.x line**: `se7enxweb/layouts-ibexa` (its Ibexa 6 port),
   `netgen/layouts-standard` and the se7enxweb Layouts core are regular requirements, and `exponential:install`
@@ -776,19 +776,17 @@ Steps 2–5 are run automatically by the `post-install-cmd` / `post-update-cmd` 
 ### 4a. Composer create-project (recommended)
 
 ```bash
-composer create-project se7enxweb/exponential-platform-legacy:6.x-dev \
+composer create-project se7enxweb/exponential-platform-legacy:~6.0.0.0 \
     my-project
 cd my-project
 ```
 
-Always give the version constraint: the package holds every release line. `6.x-dev` installs the head of the
-`6.x` branch, the 6.0 line, while its first release (6.0.0.0) is in preparation; once it is released,
-`~6.0.0.0` installs it and the later 6.0 releases.
+Always give the version constraint: the package holds every release line. `~6.0.0.0` installs the newest 6.0
+release, `6.x-dev` the head of the `6.x` branch.
 
-The 6.x branch ships no `composer.lock` yet, so `create-project` resolves the newest 6.x packages (Composer
-prints "Updating dependencies"). The project ships its `symfony.lock` together with the files the Symfony Flex
+The project ships its `composer.lock`, so `create-project` installs exactly the tested versions. It also ships its `symfony.lock` together with the files the Symfony Flex
 recipes created (`bin/`, `public/`, `src/`, `config/`, `templates/`, `translations/`, `.env`), so Flex applies no
-recipe. Commit the `composer.lock` that the install writes, test the site (pages, both admin sign-ins, editing and
+recipe. Test the site (pages, both admin sign-ins, editing and
 publishing), and update it later with `composer update` (see [17](#17-updating-the-codebase)).
 
 Composer will:

@@ -16,8 +16,7 @@ Symfony application, on one database:
 Content written by either kernel is read by the other. **Exponential Platform Layouts** is installed by default, and
 **7x Synergy 8** provides Symfony 8. Supported PHP versions are **8.4 to 8.7**.
 
-The 6.x branch is the 6.0 line. Its first release, **6.0.0.0**, is in preparation and is tagged once it is
-approved; until then install the branch head (`6.x-dev`).
+The 6.x branch is the 6.0 line. Its releases are tagged `v6.0.0.x`; `~6.0.0.0` installs the newest one.
 
 ---
 
@@ -43,7 +42,7 @@ create a project, so Composer takes the line you mean.
 
 | Line | Branch | Platform | Symfony | PHP | Current version |
 |---|---|---|---|---|---|
-| 6.0 | `6.x` | DXP v3.0 (Ibexa 6) | 8 (7x Synergy 8) | 8.4 to 8.7 | 6.0.0.0 in preparation (`6.x-dev`) |
+| 6.0 | `6.x` | DXP v3.0 (Ibexa 6) | 8 (7x Synergy 8) | 8.4 to 8.7 | `~6.0.0.0` |
 | 5.0 | `5.x` | Platform v5 (Ibexa 5) | 7.4 | 8.3 to 8.6 | [v5.0.3.9](https://github.com/se7enxweb/exponential-platform-legacy/releases/tag/v5.0.3.9) |
 | 4.6 | `4.6.x` | Ibexa OSS 4.6 | 5.4 | 8.0 to 8.5 | [v4.6.23.11](https://github.com/se7enxweb/exponential-platform-legacy/releases/tag/v4.6.23.11) |
 | 3.3 | `3.x` | Platform 3.3 | 5.4 | 8.0 to 8.5 | [v3.3.44.16](https://github.com/se7enxweb/exponential-platform-legacy/releases/tag/v3.3.44.16) |
@@ -89,8 +88,8 @@ The full list, with the reason for each extension, is in [INSTALL.md](INSTALL.md
 ## Installing
 
 ```bash
-# 1. Create the project (the 6.x branch head until 6.0.0.0 is released)
-composer create-project se7enxweb/exponential-platform-legacy:6.x-dev exponential_website
+# 1. Create the project
+composer create-project se7enxweb/exponential-platform-legacy:~6.0.0.0 exponential_website
 cd exponential_website
 
 # 2. Configure the environment
@@ -125,9 +124,8 @@ php bin/console cache:clear
 symfony server:start
 ```
 
-The 6.x branch ships no `composer.lock` while the line is in preparation, so `create-project` resolves the newest
-6.x packages. Once 6.0.0.0 is released, install it with `composer create-project
-se7enxweb/exponential-platform-legacy:~6.0.0.0 exponential_website`.
+The project ships its `composer.lock`, so `create-project` installs exactly the tested versions. `6.x-dev` in place of
+`~6.0.0.0` installs the head of the branch.
 
 The CI of this branch runs exactly these steps on every push, on PHP 8.4, 8.5 and 8.6 with SQLite, MariaDB and
 PostgreSQL, and checks the Platform front end and admin sign-in, the legacy front end and admin sign-in, and content
