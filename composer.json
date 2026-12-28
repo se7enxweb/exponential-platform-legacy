@@ -39,7 +39,7 @@
         "se7enxweb/ibexa-search-extra": "~3.6.3",
         "se7enxweb/exponential-platform-dxp-php-floor": "^1.0",
         "symfony/notifier": "5.4.*",
-        "se7enxweb/exponential-platform-custom-tags-bundle": "^4.0@dev"
+        "se7enxweb/exponential-platform-custom-tags-bundle": "^4.0"
     },
     "suggest": {
         "netgen/layouts-ibexa-site-api": "~1.4.0, with PHP 8.1 or newer: shows lists by topic in layouts",
