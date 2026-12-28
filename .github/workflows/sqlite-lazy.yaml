@@ -43,6 +43,10 @@ jobs:
                   php -r 'echo "PHP_VERSION=", PHP_VERSION, PHP_EOL;'
                   composer --version
 
+            - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+              with:
+                  node-version: '20'
+
             - name: Composer authentication
               run: composer config -g github-oauth.github.com "${{ github.token }}"
 
@@ -98,6 +102,20 @@ jobs:
             - name: Install the database (README, step 3)
               working-directory: project
               run: php bin/console exponential:install --no-interaction exponential-oss
+
+            - name: Build assets (README, steps 5 to 7)
+              working-directory: project
+              run: |
+                  php bin/console assets:install --symlink --relative public
+                  php bin/console ezpublish:legacy:assets_install --symlink --relative public
+                  php bin/console ezpublish:legacybundles:install_extensions --relative
+                  php bin/console ezpublish:legacy:script bin/php/ezpgenerateautoloads.php
+                  corepack enable || true
+                  yarn install --non-interactive --network-timeout 600000
+                  if jq -e '.scripts["ibexa:build"]' package.json >/dev/null; then yarn ibexa:build; fi
+                  if jq -e '.scripts.build' package.json >/dev/null; then yarn build; fi
+                  php bin/console cache:clear
+                  php bin/console ezpublish:legacy:script bin/php/ezcache.php --clear-all
 
             - name: One save and one nested transaction
               working-directory: project
