@@ -128,8 +128,9 @@ The project ships its `composer.lock`, so `create-project` installs exactly the 
 `~6.0.0.0` installs the head of the branch.
 
 The CI of this branch runs exactly these steps on every push, on PHP 8.4, 8.5 and 8.6 with SQLite, MariaDB and
-PostgreSQL, and checks the Platform front end and admin sign-in, the legacy front end and admin sign-in, and content
-written by one kernel and read by the other ([install-tests.yaml](.github/workflows/install-tests.yaml)).
+PostgreSQL and on PHP 8.4 with MySQL 8.4, and checks the Platform front end and admin sign-in, the legacy front end and
+admin sign-in, and content written by one kernel and read by the other
+([install-tests.yaml](.github/workflows/install-tests.yaml)).
 
 The step-by-step guide, with web server setup, permissions, cron, Solr, Varnish and going live, is
 [INSTALL.md](INSTALL.md).
