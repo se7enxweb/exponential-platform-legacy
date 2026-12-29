@@ -49,7 +49,7 @@ This is an independent, 7x + community-driven continuation of the platform. The 
 
 **Maintained line: Exponential Platform Legacy 3.3 (releases v3.3.44.x, branch `3.x`).** The Exponential 6 (Legacy) kernel runs next to the platform kernel 1.3 through Legacy Bridge 3.x, on 7x Synergy 5.4 (Symfony 5.4 LTS) with PHP 8.0 to 8.5.
 
-**What every pull request proves:** the install workflow installs the project from the checkout as the README describes (`composer install`, `exponential:install exponential-oss`) on PHP 8.0, 8.1, 8.2, 8.3, 8.4 and 8.5 with SQLite, MariaDB and PostgreSQL, serves it with PHP's built-in server and checks the Platform front end, the Platform Admin UI login, the Exponential 6 (Legacy) front end and admin login, and that content written by one kernel is read by the other.
+**What every pull request proves:** the install workflow installs the project from the checkout as the README describes (`composer install`, `exponential:install exponential-oss`) on PHP 8.0, 8.1, 8.2, 8.3, 8.4 and 8.5 with SQLite, MariaDB and PostgreSQL and on PHP 8.4 with MySQL 8.4, serves it with PHP's built-in server and checks the Platform front end, the Platform Admin UI login, the Exponential 6 (Legacy) front end and admin login, and that content written by one kernel is read by the other.
 
 Active work on this line:
 
