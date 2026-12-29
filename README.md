@@ -47,7 +47,7 @@ This is an independent, 7x + community-driven continuation of the platform. The 
 
 **Maintained line: Exponential Platform Legacy 2.5 (releases v2.5.0.x, branch `master`).** The Exponential 6 (Legacy) kernel runs next to the platform kernel 7.5 (`se7enxweb/ezpublish-kernel` ~7.5.43) through Legacy Bridge 2.x, on 7x Synergy 3.4 (Symfony 3.4) with PHP 8.1 to 8.6.
 
-**What every pull request proves:** the install workflow installs the project from the checkout as `doc/INSTALL.md` describes on PHP 8.1, 8.2, 8.3, 8.4, 8.5 and 8.6 with MariaDB, PostgreSQL and SQLite, serves it with PHP's built-in server and checks that both kernels answer: the Platform front end and admin login, and the Exponential 6 (Legacy) front end and admin login.
+**What every pull request proves:** the install workflow installs the project from the checkout as `doc/INSTALL.md` describes on PHP 8.1, 8.2, 8.3, 8.4, 8.5 and 8.6 with MariaDB, PostgreSQL and SQLite and on PHP 8.2 with MySQL 8.4, serves it with PHP's built-in server and checks that both kernels answer: the Platform front end and admin login, and the Exponential 6 (Legacy) front end and admin login.
 
 Active work on this line:
 
