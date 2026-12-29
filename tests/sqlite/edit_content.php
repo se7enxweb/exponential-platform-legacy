@@ -307,6 +307,14 @@ $repository->sudo(static function ($repository) use ($step, $expect, $ids): void
         });
     }
 
+    // before the translation: the platform keeps the five newest archived versions only
+    $step('every earlier version is still there', static function () use ($contents, $id, $title, $language, $expect, &$texts): void {
+        $expect(count($texts) === 4, 'only ' . count($texts) . ' of 4 versions were saved');
+        foreach ($texts as $version => $text) {
+            $expect((string)$contents->loadContent($id, null, $version)->getFieldValue($title, $language) === $text, "version $version has another text");
+        }
+    });
+
     $translation = $language === 'ger-DE' ? 'fre-FR' : 'ger-DE';
     $step("translation $translation added and edited", static function () use ($repository, $contents, $edit, $translation, $language, $title, $id, $expect, $run, $type, $value): void {
         $languages = $repository->getContentLanguageService();
@@ -376,13 +384,6 @@ $repository->sudo(static function ($repository) use ($step, $expect, $ids): void
         $contents->deleteContent($contents->loadContentInfo($first));
         $types->deleteContentType($types->loadContentTypeByIdentifier("own_ids_{$run}_1"));
         $check("own_ids_{$run}_2");
-    });
-
-    $step('every earlier version is still there', static function () use ($contents, $id, $title, $language, $expect, &$texts): void {
-        $expect(count($texts) === 4, 'only ' . count($texts) . ' of 4 versions were saved');
-        foreach ($texts as $version => $text) {
-            $expect((string)$contents->loadContent($id, null, $version)->getFieldValue($title, $language) === $text, "version $version has another text");
-        }
     });
 });
 
