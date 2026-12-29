@@ -50,7 +50,8 @@ jobs:
                       echo "MESSENGER_TRANSPORT_DSN=sync://"
                       echo "SEARCH_ENGINE=legacy"
                   } > .env.local
-                  composer require --no-progress --update-with-dependencies 'se7enxweb/exponential:6.0.14 as dev-main'
+                  # the project needs a newer xrowmetadata than Exponential 6.0.14 asks for
+                  composer require --no-progress --update-with-dependencies 'se7enxweb/exponential:6.0.14 as dev-main' 'se7enxweb/xrowmetadata:1.4.36 as 1.3.7'
                   for p in exponential exponential-platform-dxp-core legacy-bridge sevenx_exponential_platform_v5_database_translator doctrine-schema; do composer show se7enxweb/$p | grep -E '^versions' | sed "s#^#$p #"; done
                   cat > ../exponential.sh <<'SH'
                   # exponential.sh <run>: Exponential creates and edits, then the platform edits the same content
