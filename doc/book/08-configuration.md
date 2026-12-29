@@ -256,6 +256,17 @@ The bridge's `init_ini` defaults for `legacy_admin` set `ContentObjectLocale=eng
 master's `admin_group` comment warns that the shipped content is `eng-GB` and that removing it from the list hides
 content. Languages themselves (`ezcontent_language`) live in the shared database and can be added from either admin.
 
+Each side also keeps the list of languages in a cache of its own. The bridge renews both when a language is added in
+either admin, or by a legacy script started with `php bin/console exponential:legacy:script`. It cannot do that when the
+legacy kernel runs without the bridge (`cd ezpublish_legacy && php ...`, or a separate installation on the same
+database). Until its cache is cleared, the platform then cannot read content in the new language and reports
+`Could not find 'Language' with identifier ...`. Clear the caches of both sides:
+
+```bash
+php bin/console cache:clear --env=prod                                      # with the platform's persistence cache
+php bin/console exponential:legacy:script bin/php/ezcache.php --clear-id=content_language
+```
+
 ## 8.9 Where the files are, line by line
 
 | | 2.5 (master) | 3.x | 4.6 | 5.x |
