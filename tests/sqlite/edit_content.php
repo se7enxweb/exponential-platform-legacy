@@ -269,10 +269,13 @@ $repository->sudo(static function ($repository) use ($step, $expect, $ids): void
         return;
     }
 
-    $edit = static function (string $languageCode, string $field, string $text) use ($contents, $expect, $id): int {
+    $edit = static function (string $languageCode, string $field, string $text, array $others = []) use ($contents, $expect, $id): int {
         $draft = $contents->createContentDraft($contents->loadContentInfo($id));
         $struct = $contents->newContentUpdateStruct();
         $struct->initialLanguageCode = $languageCode;
+        foreach ($others as $other => $otherText) {
+            $struct->setField($other, $otherText);
+        }
         $struct->setField($field, $text);
         $draft = $contents->updateContent($draft->versionInfo, $struct);
         $contents->publishVersion($draft->versionInfo);
@@ -305,7 +308,7 @@ $repository->sudo(static function ($repository) use ($step, $expect, $ids): void
     }
 
     $translation = $language === 'ger-DE' ? 'fre-FR' : 'ger-DE';
-    $step("translation $translation added and edited", static function () use ($repository, $contents, $edit, $translation, $language, $title, $id, $expect, $run): void {
+    $step("translation $translation added and edited", static function () use ($repository, $contents, $edit, $translation, $language, $title, $id, $expect, $run, $type, $value): void {
         $languages = $repository->getContentLanguageService();
         $codes = [];
         foreach ($languages->loadLanguages() as $known) {
@@ -317,7 +320,14 @@ $repository->sudo(static function ($repository) use ($step, $expect, $ids): void
             $struct->name = 'Translation';
             $languages->createLanguage($struct);
         }
-        $edit($translation, $title, "Erster Text $run");
+        // a new translation needs its own text in every required field
+        $required = [];
+        foreach ($type->getFieldDefinitions() as $field) {
+            if ($field->isRequired && $field->isTranslatable && $value($field->fieldTypeIdentifier, 'x') !== null) {
+                $required[$field->identifier] = $value($field->fieldTypeIdentifier, 'Pflichttext');
+            }
+        }
+        $edit($translation, $title, "Erster Text $run", $required);
         $edit($translation, $title, "Zweiter Text $run");
         $content = $contents->loadContent($id);
         $expect((string)$content->getFieldValue($title, $language) === "Fourth text $run", 'the main language has changed');
@@ -330,9 +340,10 @@ $repository->sudo(static function ($repository) use ($step, $expect, $ids): void
             $struct = $types->newContentTypeCreateStruct($name);
             $struct->mainLanguageCode = $language;
             $struct->names = [$language => $name];
-            foreach (['title', 'note'] as $identifier) {
+            foreach (['title', 'note'] as $position => $identifier) {
                 $field = $types->newFieldDefinitionCreateStruct($identifier, 'ibexa_string');
                 $field->names = [$language => $identifier];
+                $field->position = $position + 1;
                 $struct->addFieldDefinition($field);
             }
             $types->publishContentTypeDraft($types->createContentType($struct, [$types->loadContentTypeGroup(1)]));
