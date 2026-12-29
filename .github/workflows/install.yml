@@ -141,6 +141,10 @@ jobs:
           wait $a; wait $b
           php tests/sqlite/edit_content.php
 
+      - name: Languages of a separate Exponential installation, as the book says
+        if: matrix.db == 'sqlite'
+        run: bash tests/DualKernel/languages.sh
+
       - name: Logs
         if: always()
         run: |
