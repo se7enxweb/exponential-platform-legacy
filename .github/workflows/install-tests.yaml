@@ -2,7 +2,7 @@ name: Install tests
 
 # Creates a project from this checkout the way the README does (composer create-project, which
 # installs the tested versions from composer.lock and adds Exponential Platform Layouts on PHP 8.4 and later),
-# installs it with the project's own install command on SQLite, MariaDB and PostgreSQL, serves it with
+# installs it with the project's own install command on SQLite, MariaDB, PostgreSQL and MySQL, serves it with
 # PHP's built-in server and proves both kernels: the Platform front end and admin login, the
 # Exponential 6 (Legacy) front end and admin login, and content written by one kernel and read by the
 # other. Runs on every supported PHP version; no job is allowed to fail.
@@ -36,6 +36,9 @@ jobs:
             matrix:
                 php: ['8.3', '8.4', '8.5', '8.6']
                 database: [sqlite, mariadb, postgresql]
+                # MySQL refuses statements MariaDB accepts, such as an index over a text column without a length.
+                include:
+                    - { php: '8.4', database: mysql }
         steps:
             - uses: actions/checkout@v4
               with:
@@ -73,6 +76,18 @@ jobs:
                       sleep 2
                   done
                   docker exec db mariadb -h127.0.0.1 -uroot -proot -e 'SELECT VERSION()'
+
+            - name: Start MySQL
+              if: matrix.database == 'mysql'
+              run: |
+                  docker run -d --name db -p 3306:3306 -e MYSQL_ROOT_PASSWORD=root -e MYSQL_DATABASE=exponential \
+                      mysql:8.4 --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_520_ci
+                  # As with MariaDB, only the final server answers over TCP.
+                  for i in $(seq 1 90); do
+                      docker exec db mysql -h127.0.0.1 -uroot -proot -e 'SELECT 1' >/dev/null 2>&1 && break
+                      sleep 2
+                  done
+                  docker exec db mysql -h127.0.0.1 -uroot -proot -e 'SELECT VERSION()'
 
             - name: Start PostgreSQL
               if: matrix.database == 'postgresql'
@@ -170,6 +185,7 @@ jobs:
               run: |
                   case "$DATABASE" in
                       mariadb) url='mysql://root:root@127.0.0.1:3306/exponential?serverVersion=mariadb-11.4.0&charset=utf8mb4' ;;
+                      mysql) url='mysql://root:root@127.0.0.1:3306/exponential?serverVersion=8.4.0&charset=utf8mb4' ;;
                       postgresql) url='postgresql://exponential:exponential@127.0.0.1:5432/exponential?serverVersion=16&charset=utf8' ;;
                       *) url='sqlite:///%kernel.project_dir%/var/data_%kernel.environment%.db' ;;
                   esac
