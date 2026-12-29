@@ -50,7 +50,7 @@ jobs:
                       echo "MESSENGER_TRANSPORT_DSN=sync://"
                       echo "SEARCH_ENGINE=legacy"
                   } > .env.local
-                  composer require --no-progress --update-with-dependencies se7enxweb/exponential:6.0.14
+                  composer require --no-progress --update-with-dependencies 'se7enxweb/exponential:6.0.14 as dev-main'
                   for p in exponential exponential-platform-dxp-core legacy-bridge sevenx_exponential_platform_v5_database_translator doctrine-schema; do composer show se7enxweb/$p | grep -E '^versions' | sed "s#^#$p #"; done
                   cat > ../exponential.sh <<'SH'
                   # exponential.sh <run>: Exponential creates and edits, then the platform edits the same content
@@ -70,21 +70,22 @@ jobs:
                   SH
 
             - name: Install the database
+              id: install
               working-directory: project
               run: bash ../install.sh
 
             - name: Exponential 6.0.14 creates, the platform edits
-              if: ${{ !cancelled() }}
+              if: ${{ !cancelled() && steps.install.outcome == 'success' }}
               working-directory: project
               run: bash ../exponential.sh released
 
             - name: The platform edits its own content
-              if: ${{ !cancelled() }}
+              if: ${{ !cancelled() && steps.install.outcome == 'success' }}
               working-directory: project
               run: php tests/sqlite/edit_content.php
 
             - name: Trial, the same with an optional id in a new database
-              if: ${{ !cancelled() }}
+              if: ${{ !cancelled() && steps.install.outcome == 'success' }}
               working-directory: project
               run: |
                   f=$(find vendor -path '*RepositoryInstaller/Migration/sql/install-schema-sqlite.sql' | head -1)
@@ -97,7 +98,7 @@ jobs:
                   php tests/sqlite/edit_content.php
 
             - name: Exponential main creates, the platform edits
-              if: ${{ !cancelled() }}
+              if: ${{ !cancelled() && steps.install.outcome == 'success' }}
               working-directory: project
               run: |
                   mv var/data_dev.db ../optional.db
