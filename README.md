@@ -47,7 +47,7 @@ This is an independent, 7x + community-driven continuation of the platform. The 
 
 **Current released line: Exponential Platform Legacy 5.0 (releases v5.0.3.x, branch `5.x`).** The Exponential 6 (Legacy) kernel runs next to Exponential Platform DXP 5 (Platform core 5.1) through Legacy Bridge 5.0, on Symfony 7.4 LTS with PHP 8.3 to 8.6. On PHP 8.4 and later, `composer create-project` also adds Exponential Platform Layouts.
 
-**What every pull request proves:** the install tests create a project from the checkout with `composer create-project`, install it with `exponential:install` on PHP 8.3, 8.4, 8.5 and 8.6 with SQLite, MariaDB and PostgreSQL, serve it with PHP's built-in server and prove both kernels: the Platform front end and admin login, the Exponential 6 (Legacy) front end and admin login, and content written by one kernel and read by the other. On PHP 8.4 and later they also check that Exponential Platform Layouts is added. No job is allowed to fail.
+**What every pull request proves:** the install tests create a project from the checkout with `composer create-project`, install it with `exponential:install` on PHP 8.3, 8.4, 8.5 and 8.6 with SQLite, MariaDB and PostgreSQL and on PHP 8.4 with MySQL 8.4, serve it with PHP's built-in server and prove both kernels: the Platform front end and admin login, the Exponential 6 (Legacy) front end and admin login, and content written by one kernel and read by the other. On PHP 8.4 and later they also check that Exponential Platform Layouts is added. No job is allowed to fail.
 
 Active work on this line:
 
