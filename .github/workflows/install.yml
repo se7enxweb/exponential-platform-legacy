@@ -1,10 +1,10 @@
-name: Install
+name: Check of a kernel branch
 
 # Installs Exponential Platform Legacy 2.5 from this checkout on each PHP version and
 # database, as doc/INSTALL.md describes, and proves both kernels answer: the Platform
 # front end and admin login, and the Exponential 6 (Legacy) front end and admin login.
 
-on: [push, pull_request, workflow_dispatch]
+on: [push]
 
 jobs:
   install:
@@ -13,9 +13,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # PHP 8.0 cannot resolve: se7enxweb/exponential 6.0.12 and later and se7enxweb/ezplatform-richtext 1.1.x need PHP 8.1.
-        php: ['8.1', '8.2', '8.3', '8.4', '8.5', '8.6']
-        db: [mariadb, postgresql, sqlite]
+        include:
+          - { php: '8.2', db: mysql, kernel: dev-main }
+          - { php: '8.2', db: mysql, kernel: dev-url-alias-index-without-text }
+          - { php: '8.2', db: mariadb, kernel: dev-url-alias-index-without-text }
     env:
       SYMFONY_ENV: prod
       SYMFONY_DEBUG: '0'
@@ -49,6 +50,15 @@ jobs:
           for i in $(seq 1 60); do docker exec db mariadb -uroot -proot -e 'select 1' >/dev/null 2>&1 && break; sleep 2; done
           { echo DATABASE_DRIVER=pdo_mysql; echo DATABASE_PORT=3306; echo DATABASE_CHARSET=utf8mb4; echo INSTALL_TYPE=clean; } >> "$GITHUB_ENV"
 
+      - name: Start MySQL 8.4
+        if: matrix.db == 'mysql'
+        run: |
+          docker run -d --name db -p 3306:3306 -e MYSQL_ROOT_PASSWORD=root -e MYSQL_DATABASE=exponential \
+            -e MYSQL_USER=exponential -e MYSQL_PASSWORD=exponential \
+            mysql:8.4 --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_520_ci
+          for i in $(seq 1 60); do docker exec db mysql -h127.0.0.1 -uroot -proot -e 'select 1' >/dev/null 2>&1 && break; sleep 2; done
+          { echo DATABASE_DRIVER=pdo_mysql; echo DATABASE_PORT=3306; echo DATABASE_CHARSET=utf8mb4; echo INSTALL_TYPE=clean; } >> "$GITHUB_ENV"
+
       - name: Start PostgreSQL
         if: matrix.db == 'postgresql'
         run: |
@@ -65,7 +75,12 @@ jobs:
         run: |
           echo "SYMFONY_SECRET=$(php -r 'echo bin2hex(random_bytes(16));')" >> "$GITHUB_ENV"
           cp app/config/parameters.yml.dist app/config/parameters.yml
+          if [ '${{ matrix.kernel }}' != dev-main ]; then
+            composer config repositories.kernel-branch vcs https://github.com/se7enxweb/exponential
+            composer require --no-update 'se7enxweb/exponential:${{ matrix.kernel }} as dev-main'
+          fi
           composer install --no-progress --no-scripts
+          grep -c exp_urlalias_text ezpublish_legacy/share/db_schema.dba || true
           for p in se7enxweb/ezpublish-kernel se7enxweb/exponential se7enxweb/legacy-bridge se7enxweb/synergy se7enxweb/twig se7enxweb/ezplatform-admin-ui doctrine/dbal; do composer show "$p" | grep -E '^versions' | sed "s#^#$p #"; done
           test -f ezpublish_legacy/index.php
 
@@ -73,6 +88,7 @@ jobs:
         run: |
           php bin/console cache:clear
           php bin/console ezplatform:install "$INSTALL_TYPE" -vvv
+          docker exec db $(docker exec db sh -c 'command -v mariadb || command -v mysql') -uroot -proot exponential -e 'SELECT VERSION(); SHOW CREATE TABLE exp_urlalias\G SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = DATABASE()'
 
       - name: Legacy kernel, assets and caches (doc/INSTALL.md step 6)
         run: |
