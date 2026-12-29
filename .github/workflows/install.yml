@@ -16,6 +16,9 @@ jobs:
         # PHP 8.0 cannot resolve: se7enxweb/exponential 6.0.12 and later and se7enxweb/ezplatform-richtext 1.1.x need PHP 8.1.
         php: ['8.1', '8.2', '8.3', '8.4', '8.5', '8.6']
         db: [mariadb, postgresql, sqlite]
+        # MySQL refuses statements MariaDB accepts, such as an index over a text column without a length.
+        include:
+          - { php: '8.2', db: mysql }
     env:
       SYMFONY_ENV: prod
       SYMFONY_DEBUG: '0'
@@ -47,6 +50,17 @@ jobs:
             -e MARIADB_USER=exponential -e MARIADB_PASSWORD=exponential \
             mariadb:10.11 --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_520_ci
           for i in $(seq 1 60); do docker exec db mariadb -uroot -proot -e 'select 1' >/dev/null 2>&1 && break; sleep 2; done
+          { echo DATABASE_DRIVER=pdo_mysql; echo DATABASE_PORT=3306; echo DATABASE_CHARSET=utf8mb4; echo INSTALL_TYPE=clean; } >> "$GITHUB_ENV"
+
+      - name: Start MySQL
+        if: matrix.db == 'mysql'
+        run: |
+          docker run -d --name db -p 3306:3306 -e MYSQL_ROOT_PASSWORD=root -e MYSQL_DATABASE=exponential \
+            -e MYSQL_USER=exponential -e MYSQL_PASSWORD=exponential \
+            mysql:8.4 --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_520_ci
+          # The image first runs a temporary server without networking; only the final one answers over TCP.
+          for i in $(seq 1 90); do docker exec db mysql -h127.0.0.1 -uroot -proot -e 'select 1' >/dev/null 2>&1 && break; sleep 2; done
+          docker exec db mysql -h127.0.0.1 -uroot -proot -e 'select version()'
           { echo DATABASE_DRIVER=pdo_mysql; echo DATABASE_PORT=3306; echo DATABASE_CHARSET=utf8mb4; echo INSTALL_TYPE=clean; } >> "$GITHUB_ENV"
 
       - name: Start PostgreSQL
