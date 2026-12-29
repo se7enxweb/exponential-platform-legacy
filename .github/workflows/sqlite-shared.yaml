@@ -1,0 +1,87 @@
+name: SQLite shared with Exponential
+
+# A new project of line 5.x on SQLite. Exponential (main, as the project installs it) creates classes, content and
+# translations, the platform edits them and content of its own in the same database.
+
+on:
+    pull_request:
+        paths:
+            - .github/workflows/sqlite-shared.yaml
+            - tests/sqlite/**
+            - composer.json
+            - composer.lock
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+env:
+    COMPOSER_NO_INTERACTION: 1
+    COMPOSER_MEMORY_LIMIT: -1
+
+jobs:
+    shared-database:
+        name: PHP 8.4
+        runs-on: ubuntu-latest
+        timeout-minutes: 60
+        steps:
+            - uses: actions/checkout@v4
+              with:
+                  path: package
+
+            - uses: shivammathur/setup-php@v2
+              with:
+                  php-version: '8.4'
+                  coverage: none
+                  extensions: gd, curl, intl, xsl, xml, mbstring, ctype, iconv, zip, sodium, pdo_mysql, mysqli, pdo_pgsql, pgsql, pdo_sqlite, sqlite3
+                  ini-values: memory_limit=-1, date.timezone=UTC
+                  tools: composer:v2
+
+            - name: Install the project
+              run: |
+                  composer config -g github-oauth.github.com "${{ github.token }}"
+                  name=$(jq -r .name package/composer.json)
+                  repo=$(jq -nc --arg url "$GITHUB_WORKSPACE/package" --arg n "$name" '{type: "path", url: $url, options: {symlink: false, versions: {($n): "5.x-dev"}}}')
+                  composer create-project "$name" project "5.x-dev" --repository="$repo" --no-progress
+                  cd project
+                  cp -r "$GITHUB_WORKSPACE/package/tests" .
+                  {
+                      echo "APP_ENV=dev"
+                      echo "SERVER_ENVIRONMENT=dev"
+                      echo "APP_SECRET=$(openssl rand -hex 16)"
+                      echo 'DATABASE_URL="sqlite:///%kernel.project_dir%/var/data_%kernel.environment%.db"'
+                      echo "MESSENGER_TRANSPORT_DSN=sync://"
+                      echo "SEARCH_ENGINE=legacy"
+                  } > .env.local
+                  for p in exponential exponential-platform-dxp-core legacy-bridge sevenx_exponential_platform_v5_database_translator doctrine-schema; do composer show se7enxweb/$p | grep -E '^versions' | sed "s#^#$p #"; done
+                  cat > ../exponential.sh <<'SH'
+                  # exponential.sh <run>: Exponential creates and edits, then the platform edits the same content
+                  php bin/console --siteaccess=legacy_admin ezpublish:legacy:script ../tests/sqlite/legacy_editing.php --run="$1" 2>&1 | tee ../exponential.txt
+                  php bin/console cache:pool:clear --all > /dev/null
+                  sqlite3 var/data_dev.db "SELECT 'ids', (SELECT COUNT(*) FROM ibexa_content_field WHERE id IS NULL), (SELECT COUNT(*) FROM ibexa_content_type WHERE id IS NULL)"
+                  grep -q '^PASS' ../exponential.txt && php tests/sqlite/edit_content.php existing "$1"
+                  SH
+                  cat > ../install.sh <<'SH'
+                  set -e
+                  php bin/console exponential:install --no-interaction exponential-oss
+                  php bin/console ezpublish:legacybundles:install_extensions --relative
+                  php bin/console ezpublish:legacy:script bin/php/ezpgenerateautoloads.php
+                  for t in ibexa_content_type ibexa_content_type_field_definition ibexa_content_field; do
+                      sqlite3 var/data_dev.db "SELECT '$t', group_concat(name || ' mandatory=' || \"notnull\" || ' key=' || pk, ', ') FROM pragma_table_info('$t') WHERE pk > 0"
+                  done
+                  SH
+
+            - name: Install the database
+              id: install
+              working-directory: project
+              run: bash ../install.sh
+
+            - name: Exponential creates, the platform edits
+              if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+              working-directory: project
+              run: bash ../exponential.sh main
+
+            - name: The platform edits its own content
+              if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+              working-directory: project
+              run: php tests/sqlite/edit_content.php
