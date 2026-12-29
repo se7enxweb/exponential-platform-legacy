@@ -27,6 +27,9 @@ jobs:
         # handlers of Symfony 5.4 (se7enxweb/synergy) need the method first.
         php: ['8.0', '8.1', '8.2', '8.3', '8.4', '8.5']
         db: [sqlite, mariadb, postgresql]
+        # MySQL refuses statements MariaDB accepts, such as an index over a text column without a length.
+        include:
+          - { php: '8.4', db: mysql }
     env:
       APP_ENV: dev
       SERVER_ENVIRONMENT: dev
@@ -54,6 +57,16 @@ jobs:
             mariadb:10.11 --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_520_ci
           for i in $(seq 1 60); do docker exec db mariadb -uroot -proot -e 'select 1' >/dev/null 2>&1 && break; sleep 2; done
           echo 'DATABASE_URL="mysql://root:root@127.0.0.1:3306/exponential?serverVersion=mariadb-10.11.0&charset=utf8mb4"' >> .env.local
+
+      - name: Start MySQL
+        if: matrix.db == 'mysql'
+        run: |
+          docker run -d --name db -p 3306:3306 -e MYSQL_ROOT_PASSWORD=root -e MYSQL_DATABASE=exponential \
+            mysql:8.4 --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_520_ci
+          # The image first runs a temporary server without networking; only the final one answers over TCP.
+          for i in $(seq 1 90); do docker exec db mysql -h127.0.0.1 -uroot -proot -e 'select 1' >/dev/null 2>&1 && break; sleep 2; done
+          docker exec db mysql -h127.0.0.1 -uroot -proot -e 'select version()'
+          echo 'DATABASE_URL="mysql://root:root@127.0.0.1:3306/exponential?serverVersion=8.4.0&charset=utf8mb4"' >> .env.local
 
       - name: Start PostgreSQL
         if: matrix.db == 'postgresql'
