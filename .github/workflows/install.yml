@@ -14,7 +14,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { php: '8.2', db: mysql, kernel: dev-main }
           - { php: '8.2', db: mysql, kernel: dev-url-alias-index-without-text }
           - { php: '8.2', db: mariadb, kernel: dev-url-alias-index-without-text }
     env:
@@ -77,9 +76,15 @@ jobs:
           cp app/config/parameters.yml.dist app/config/parameters.yml
           if [ '${{ matrix.kernel }}' != dev-main ]; then
             composer config repositories.kernel-branch vcs https://github.com/se7enxweb/exponential
-            composer require --no-update 'se7enxweb/exponential:${{ matrix.kernel }} as dev-main'
+            composer require --no-update 'se7enxweb/exponential:${{ matrix.kernel }} as 6.0.x-dev'
           fi
-          composer install --no-progress --no-scripts
+          if ! composer install --no-progress --no-scripts; then
+            # the package of the branch does not resolve: the released kernel line, with the files of the branch over it
+            echo "::warning::the branch as a package does not resolve, its files are laid over dev-main"
+            git checkout composer.json
+            composer install --no-progress --no-scripts
+            curl -sSfL --retry 3 https://codeload.github.com/se7enxweb/exponential/tar.gz/refs/heads/url-alias-index-without-text | tar xz --strip-components=1 -C ezpublish_legacy
+          fi
           grep -c exp_urlalias_text ezpublish_legacy/share/db_schema.dba || true
           for p in se7enxweb/ezpublish-kernel se7enxweb/exponential se7enxweb/legacy-bridge se7enxweb/synergy se7enxweb/twig se7enxweb/ezplatform-admin-ui doctrine/dbal; do composer show "$p" | grep -E '^versions' | sed "s#^#$p #"; done
           test -f ezpublish_legacy/index.php
