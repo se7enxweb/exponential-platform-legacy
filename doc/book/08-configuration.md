@@ -256,15 +256,24 @@ The bridge's `init_ini` defaults for `legacy_admin` set `ContentObjectLocale=eng
 master's `admin_group` comment warns that the shipped content is `eng-GB` and that removing it from the list hides
 content. Languages themselves (`ezcontent_language`) live in the shared database and can be added from either admin.
 
-Each side also keeps the list of languages in a cache of its own. The bridge renews both when a language is added in
-either admin, or by a legacy script started with `php bin/console exponential:legacy:script`. It cannot do that when the
-legacy kernel runs without the bridge (`cd ezpublish_legacy && php ...`, or a separate installation on the same
-database). Until its cache is cleared, the platform then cannot read content in the new language and reports
-`Could not find 'Language' with identifier ...`. Clear the caches of both sides:
+Each side also keeps the list of languages in a cache of its own. The platform knows a language added in the
+Exponential admin at once, because the bridge renews the platform's list; the same goes for a script started with `php
+bin/console exponential:legacy:script`. After a language is added in the platform admin, clear Exponential's list with the
+second command below.
+
+The bridge cannot do that for an Exponential that runs without it (`cd ezpublish_legacy && php ...`, or a separate
+installation on the same database). A language added there is missing in the platform's list, and one added on the
+platform is missing there, until the cache of the other side is cleared. The command through the bridge clears only
+the project's own `ezpublish_legacy`; a separate installation has a cache of its own, so its command runs in its own
+folder:
 
 ```bash
-php bin/console cache:clear --env=prod                                      # with the platform's persistence cache
+# the platform
+php bin/console cache:clear --env=prod
+# Exponential in this project
 php bin/console exponential:legacy:script bin/php/ezcache.php --clear-id=content_language
+# a separate Exponential installation on the same database
+cd /path/to/the/installation && php bin/php/ezcache.php --clear-id=content_language
 ```
 
 ## 8.9 Where the files are, line by line
