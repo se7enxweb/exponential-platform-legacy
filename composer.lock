@@ -9007,21 +9007,22 @@
         },
         {
             "name": "se7enxweb/doctrine-schema",
-            "version": "v6.0.0.1",
+            "version": "v6.0.0.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/doctrine-schema.git",
-                "reference": "cc355b4a92c8fa6fb45684bd180a3480d7d9feac"
+                "reference": "9a93ab7d67eb736656019606a75711c54df9b3f9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/doctrine-schema/zipball/cc355b4a92c8fa6fb45684bd180a3480d7d9feac",
-                "reference": "cc355b4a92c8fa6fb45684bd180a3480d7d9feac",
+                "url": "https://api.github.com/repos/se7enxweb/doctrine-schema/zipball/9a93ab7d67eb736656019606a75711c54df9b3f9",
+                "reference": "9a93ab7d67eb736656019606a75711c54df9b3f9",
                 "shasum": ""
             },
             "require": {
                 "doctrine/dbal": "^4.5",
                 "php": ">=8.4",
+                "psr/log": "^3.0",
                 "symfony/config": "^8.1",
                 "symfony/console": "^8.1",
                 "symfony/dependency-injection": "^8.1",
@@ -9029,21 +9030,28 @@
                 "symfony/http-kernel": "^8.1",
                 "symfony/yaml": "^8.1"
             },
+            "conflict": {
+                "se7enxweb/exponential-platform-dxp-core": "<6.0.0.6"
+            },
             "replace": {
                 "ezsystems/doctrine-dbal-schema": "*",
                 "ibexa/doctrine-schema": "^6.0"
             },
             "require-dev": {
                 "doctrine/deprecations": "^1.1.5",
+                "doctrine/doctrine-bundle": "^3.1",
+                "doctrine/migrations": "^3.9",
                 "ibexa/code-style": "~2.3.1",
                 "ibexa/core": "~6.0.x-dev",
                 "ibexa/doctrine-migrations": "~6.0.x-dev",
-                "ibexa/phpstan": "~6.0.x-dev",
                 "ibexa/rector": "~6.0.x-dev",
                 "phpstan/phpstan": "^2.0",
                 "phpstan/phpstan-phpunit": "^2.0",
                 "phpstan/phpstan-symfony": "^2.0",
                 "phpunit/phpunit": "^11.5"
+            },
+            "suggest": {
+                "ext-mongodb": "To store the content in MongoDB"
             },
             "type": "ibexa-bundle",
             "extra": {
@@ -9060,14 +9068,14 @@
             },
             "notification-url": "https://packagist.org/downloads/",
             "license": [
-                "(GPL-2.0-only or proprietary)"
+                "GPL-2.0-or-later"
             ],
             "description": "Abstraction layer, on top of Doctrine, for cross-DBMS schema import",
             "support": {
-                "source": "https://github.com/se7enxweb/doctrine-schema/tree/v6.0.0.1"
+                "source": "https://github.com/se7enxweb/doctrine-schema/tree/v6.0.0.3"
             },
-            "time": "2026-12-18T18:44:54+00:00",
-            "published-time": "2026-12-19T00:49:38+00:00"
+            "time": "2026-12-30T14:49:52+00:00",
+            "published-time": "2026-12-30T16:32:50+00:00"
         },
         {
             "name": "se7enxweb/enhanced-selection-bundle",
@@ -12789,16 +12797,16 @@
         },
         {
             "name": "se7enxweb/exponential-platform-dxp-core",
-            "version": "v6.0.0.5",
+            "version": "v6.0.0.6",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/core.git",
-                "reference": "684c7dbe2564eebba8ae074132d1b5813101f8a4"
+                "reference": "7767032b13b5ef032888c1368187bc037c48a35a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/core/zipball/684c7dbe2564eebba8ae074132d1b5813101f8a4",
-                "reference": "684c7dbe2564eebba8ae074132d1b5813101f8a4",
+                "url": "https://api.github.com/repos/se7enxweb/core/zipball/7767032b13b5ef032888c1368187bc037c48a35a",
+                "reference": "7767032b13b5ef032888c1368187bc037c48a35a",
                 "shasum": ""
             },
             "require": {
@@ -12923,10 +12931,10 @@
             "description": "Ibexa DXP and Open Source core. Provides the Content Repository, its APIs, and the application's Symfony framework integration.",
             "homepage": "https://ibexa.co",
             "support": {
-                "source": "https://github.com/se7enxweb/core/tree/v6.0.0.5"
+                "source": "https://github.com/se7enxweb/core/tree/v6.0.0.6"
             },
-            "time": "2026-12-28T01:57:26+00:00",
-            "published-time": "2026-12-28T03:05:23+00:00"
+            "time": "2026-12-30T14:04:49+00:00",
+            "published-time": "2026-12-30T16:32:00+00:00"
         },
         {
             "name": "se7enxweb/exponential-velocity",
@@ -14597,16 +14605,16 @@
         },
         {
             "name": "se7enxweb/ezplatform-xmltext-fieldtype",
-            "version": "v6.0.0",
+            "version": "v6.0.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/ezplatform-xmltext-fieldtype.git",
-                "reference": "6b1aa4b84c42f71211ed1250f03b6c64ce7e2e01"
+                "reference": "96bda51980f15c7709940e48fbc3acf5e06a6bb2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/ezplatform-xmltext-fieldtype/zipball/6b1aa4b84c42f71211ed1250f03b6c64ce7e2e01",
-                "reference": "6b1aa4b84c42f71211ed1250f03b6c64ce7e2e01",
+                "url": "https://api.github.com/repos/se7enxweb/ezplatform-xmltext-fieldtype/zipball/96bda51980f15c7709940e48fbc3acf5e06a6bb2",
+                "reference": "96bda51980f15c7709940e48fbc3acf5e06a6bb2",
                 "shasum": ""
             },
             "require": {
@@ -14622,10 +14630,7 @@
                 "ezsystems/ezplatform-xmltext-fieldtype": "self.version"
             },
             "require-dev": {
-                "ezsystems/ezplatform-solr-search-engine": "^3.0",
-                "friendsofphp/php-cs-fixer": "v2.16.1",
-                "matthiasnoback/symfony-dependency-injection-test": "^4.0",
-                "phpunit/phpunit": "^9.0"
+                "phpunit/phpunit": "^11.5"
             },
             "type": "ezplatform-bundle",
             "autoload": {
@@ -14648,7 +14653,7 @@
             ],
             "description": "XmlText field type implementation for eZ Platform",
             "support": {
-                "source": "https://github.com/se7enxweb/ezplatform-xmltext-fieldtype/tree/v6.0.0"
+                "source": "https://github.com/se7enxweb/ezplatform-xmltext-fieldtype/tree/v6.0.1"
             },
             "funding": [
                 {
@@ -14676,8 +14681,8 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2026-12-19T10:12:04+00:00",
-            "published-time": "2026-12-19T15:24:52+00:00"
+            "time": "2026-12-29T08:13:34+00:00",
+            "published-time": "2026-12-29T11:45:55+00:00"
         },
         {
             "name": "se7enxweb/ezplatformsearch",
@@ -15995,16 +16000,16 @@
         },
         {
             "name": "se7enxweb/ibexa-fieldtype-enhanced-link",
-            "version": "3.0.0",
+            "version": "3.0.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/ibexa-fieldtype-enhanced-link.git",
-                "reference": "d244e26e478f8b317c7eddc01404d3dbf58870e8"
+                "reference": "8a1e4370d843fc55ae4ad483befdb62f89246db6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/ibexa-fieldtype-enhanced-link/zipball/d244e26e478f8b317c7eddc01404d3dbf58870e8",
-                "reference": "d244e26e478f8b317c7eddc01404d3dbf58870e8",
+                "url": "https://api.github.com/repos/se7enxweb/ibexa-fieldtype-enhanced-link/zipball/8a1e4370d843fc55ae4ad483befdb62f89246db6",
+                "reference": "8a1e4370d843fc55ae4ad483befdb62f89246db6",
                 "shasum": ""
             },
             "require": {
@@ -16020,7 +16025,7 @@
                 "netgen/ibexa-fieldtype-enhanced-link": "self.version"
             },
             "require-dev": {
-                "phpunit/phpunit": "^9.6"
+                "phpunit/phpunit": "^11.5"
             },
             "type": "ibexa-bundle",
             "extra": {
@@ -16046,10 +16051,10 @@
             ],
             "description": "Netgen's enhanced link field type for Ibexa",
             "support": {
-                "source": "https://github.com/se7enxweb/ibexa-fieldtype-enhanced-link/tree/3.0.0"
+                "source": "https://github.com/se7enxweb/ibexa-fieldtype-enhanced-link/tree/3.0.1"
             },
-            "time": "2026-12-19T07:11:32+00:00",
-            "published-time": "2026-12-19T15:24:45+00:00"
+            "time": "2026-12-30T16:32:31+00:00",
+            "published-time": "2026-12-30T16:35:44+00:00"
         },
         {
             "name": "se7enxweb/ibexa-forms-bundle",
@@ -16558,16 +16563,16 @@
         },
         {
             "name": "se7enxweb/legacy-bridge",
-            "version": "v6.0.1",
+            "version": "v6.0.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/LegacyBridge.git",
-                "reference": "7598f8db830382ddc9c4a993099acecdfeff5205"
+                "reference": "9bd92e2a552ca936d5f45965e8aea46dcb8c2224"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/LegacyBridge/zipball/7598f8db830382ddc9c4a993099acecdfeff5205",
-                "reference": "7598f8db830382ddc9c4a993099acecdfeff5205",
+                "url": "https://api.github.com/repos/se7enxweb/LegacyBridge/zipball/9bd92e2a552ca936d5f45965e8aea46dcb8c2224",
+                "reference": "9bd92e2a552ca936d5f45965e8aea46dcb8c2224",
                 "shasum": ""
             },
             "require": {
@@ -16616,7 +16621,7 @@
             ],
             "description": "Exponential legacy kernel bridge for the Exponential Platform 6.x line (Ibexa 6, Symfony 8 / 7x Synergy 8), PHP 8.4+",
             "support": {
-                "source": "https://github.com/se7enxweb/LegacyBridge/tree/v6.0.1"
+                "source": "https://github.com/se7enxweb/LegacyBridge/tree/v6.0.4"
             },
             "funding": [
                 {
@@ -16644,8 +16649,8 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2026-12-20T01:06:57+00:00",
-            "published-time": "2026-12-20T01:56:24+00:00"
+            "time": "2026-12-30T02:32:41+00:00",
+            "published-time": "2026-12-30T02:32:52+00:00"
         },
         {
             "name": "se7enxweb/messenger",
@@ -21838,16 +21843,16 @@
         },
         {
             "name": "toflar/psr6-symfony-http-cache-store",
-            "version": "4.3.1",
+            "version": "4.3.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Toflar/psr6-symfony-http-cache-store.git",
-                "reference": "2e4d32b874ee32a9ee40261a236962287a9db1a4"
+                "reference": "3a03f274d21e8cdff2bd0df8c36103e3b9bb44bc"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Toflar/psr6-symfony-http-cache-store/zipball/2e4d32b874ee32a9ee40261a236962287a9db1a4",
-                "reference": "2e4d32b874ee32a9ee40261a236962287a9db1a4",
+                "url": "https://api.github.com/repos/Toflar/psr6-symfony-http-cache-store/zipball/3a03f274d21e8cdff2bd0df8c36103e3b9bb44bc",
+                "reference": "3a03f274d21e8cdff2bd0df8c36103e3b9bb44bc",
                 "shasum": ""
             },
             "require": {
@@ -21880,10 +21885,10 @@
             "description": "An alternative store implementation for Symfony's HttpCache reverse proxy that supports auto-pruning of expired entries and cache invalidation by tags.",
             "support": {
                 "issues": "https://github.com/Toflar/psr6-symfony-http-cache-store/issues",
-                "source": "https://github.com/Toflar/psr6-symfony-http-cache-store/tree/4.3.1"
+                "source": "https://github.com/Toflar/psr6-symfony-http-cache-store/tree/4.3.2"
             },
-            "time": "2026-11-12T10:32:20+00:00",
-            "published-time": "2026-11-12T10:32:49+00:00"
+            "time": "2026-12-30T10:34:33+00:00",
+            "published-time": "2026-12-30T10:36:48+00:00"
         },
         {
             "name": "twig/cssinliner-extra",
