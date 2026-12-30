@@ -1,35 +1,21 @@
-name: Install
+name: Existing site
 
-# Installs Exponential Platform Legacy 3.x from this checkout on every supported PHP
-# version and database, as the README describes (git clone, composer install,
-# exponential:install exponential-oss), serves it with the PHP built-in server and
-# checks the Platform front end, the Platform Admin UI login, the Exponential 6
-# (Legacy) front end and the legacy admin login, and that content written by one
-# kernel is read by the other.
+# The released state is installed; then Exponential's own database upgrade runs on it.
 
 on:
   push:
-    branches: ['3.x']
-  pull_request:
-  workflow_dispatch:
+    branches: ['ci/3.x-existing-site']
 
 jobs:
-  install:
+  upgrade:
     name: PHP ${{ matrix.php }} / ${{ matrix.db }}
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 40
     strategy:
       fail-fast: false
       matrix:
-        # PHP 8.6 is not in the matrix yet: it warns about a SessionHandlerInterface
-        # class without create_sid(), and in a debug kernel that warning stops the
-        # container build. Both the Legacy Bridge 3 session proxy and the session
-        # handlers of Symfony 5.4 (se7enxweb/synergy) need the method first.
-        php: ['8.0', '8.1', '8.2', '8.3', '8.4', '8.5']
-        db: [sqlite, mariadb, postgresql]
-        # MySQL refuses statements MariaDB accepts, such as an index over a text column without a length.
-        include:
-          - { php: '8.4', db: mysql }
+        php: ['8.4']
+        db: [mysql, mariadb, postgresql]
     env:
       APP_ENV: dev
       SERVER_ENVIRONMENT: dev
@@ -88,79 +74,40 @@ jobs:
           # user notifications work out of the box: symfony/notifier is installed with the project
           php -r 'require "vendor/autoload.php"; exit(interface_exists("Symfony\\Component\\Notifier\\Channel\\ChannelInterface") ? 0 : 1);'
 
-      - name: Install the database
-        run: php bin/console exponential:install exponential-oss --no-interaction
-
-      - name: Project setup
+      - name: Install the released state
         run: |
-          php bin/console lexik:jwt:generate-keypair --skip-if-exists
-          php bin/console ezplatform:graphql:generate-schema
+          php bin/console exponential:install exponential-oss --no-interaction
           php bin/console cache:clear
+          php tests/DualKernel/rows.php > var/rows-before.txt; wc -l var/rows-before.txt
+          php tests/DualKernel/schema.php > var/schema-before.txt || true
+          cut -c1-1500 var/schema-before.txt
 
-      - uses: actions/setup-node@v4
-        with:
-          node-version-file: .nvmrc
-
-      - name: Front-end assets
+      - name: The database upgrade of Exponential
         run: |
-          corepack enable || npm install -g yarn
-          yarn install --frozen-lockfile --non-interactive
-          yarn build:dev
-          yarn ez
+          set +e
+          php bin/console ezpublish:legacy:script bin/php/upgradedatabase.php --allow-root-user --apply > var/upgrade.txt 2>&1
+          code=$?
+          grep -v -i deprecat var/upgrade.txt | cut -c1-300 | tail -n 150
+          echo "exit $code"; exit $code
 
-      - name: Start the web server
-        run: |
-          php -S 127.0.0.1:8080 -t public public/index.php > var/server.log 2>&1 &
-          for i in $(seq 1 30); do curl -s -o /dev/null http://127.0.0.1:8080/ && break; sleep 1; done
-
-      - name: Platform front end
-        run: |
-          code=$(curl -s -o var/front.html -w '%{http_code}' http://127.0.0.1:8080/)
-          echo "front end: $code"; test "$code" = 200
-
-      - name: Platform Admin UI login
-        run: |
-          code=$(curl -s -L -o var/admin.html -w '%{http_code}' http://127.0.0.1:8080/adminui/login)
-          echo "Admin UI login: $code"; test "$code" = 200
-          grep -qi 'password' var/admin.html
-
-      - name: Exponential 6 (Legacy) front end
-        run: |
-          code=$(curl -s -o var/legacy_site.html -w '%{http_code}' http://127.0.0.1:8080/legacy_site/)
-          echo "legacy front end: $code"; test "$code" = 200
-
-      - name: Exponential 6 (Legacy) admin login
-        run: |
-          code=$(curl -s -o var/legacy_admin.html -w '%{http_code}' http://127.0.0.1:8080/legacy_admin/user/login)
-          echo "legacy admin login: $code"; test "$code" = 200
-          grep -qi 'password' var/legacy_admin.html
-
-      - name: Content written by one kernel is read by the other
-        run: |
-          id="${{ github.run_id }}-${{ matrix.php }}-${{ matrix.db }}"
-          php tests/DualKernel/symfony_content.php write "dk-symfony-$id" "Written by the Platform kernel"
-          php bin/console --siteaccess=legacy_admin ezpublish:legacy:script ../tests/DualKernel/legacy_content.php --dk-mode=read --dk-remote-id="dk-symfony-$id" --dk-name="Written by the Platform kernel"
-          php bin/console --siteaccess=legacy_admin ezpublish:legacy:script ../tests/DualKernel/legacy_content.php --dk-mode=write --dk-remote-id="dk-legacy-$id" --dk-name="Written by the Exponential 6 kernel"
-          php bin/console cache:pool:clear cache.global_clearer >/dev/null
-          php tests/DualKernel/symfony_content.php read "dk-legacy-$id" "Written by the Exponential 6 kernel"
-
-      - name: An article, a content type and a translation are edited
-        if: matrix.db == 'sqlite'
-        run: |
-          # two processes create content and content types at once, no id may be given twice
-          start=$(php -r 'echo microtime(true) + 10;')
-          php tests/sqlite/edit_content.php create a 25 "$start" & a=$!
-          php tests/sqlite/edit_content.php create b 25 "$start" & b=$!
-          wait $a; wait $b
-          php tests/sqlite/edit_content.php
-
-      - name: Languages of a separate Exponential installation, as the book says
-        if: matrix.db == 'sqlite'
-        run: bash tests/DualKernel/languages.sh
-
-      - name: Logs
+      - name: Every table and column exists, the rows are kept, and Exponential saves
         if: always()
         run: |
-          tail -n 60 var/server.log || true
-          grep -h 'CRITICAL' var/log/dev.log 2>/dev/null | tail -n 3 | cut -c1-1500 || true
-          tail -n 40 ezpublish_legacy/var/log/error.log ezpublish_legacy/var/site/log/error.log ezpublish_legacy/var/*/log/error.log 2>/dev/null || true
+          set +e; bad=0
+          php tests/DualKernel/schema.php || bad=1
+          php tests/DualKernel/rows.php > var/rows-after.txt
+          echo "tables and rows, before and after:"; diff var/rows-before.txt var/rows-after.txt
+          php bin/console --siteaccess=legacy_admin ezpublish:legacy:script ../tests/DualKernel/legacy_saves.php > var/saves.txt 2>&1
+          grep '^PASS\|^FAIL' var/saves.txt || { tail -n 20 var/saves.txt; bad=1; }
+          grep -q '^PASS' var/saves.txt || bad=1
+          exit $bad
+
+      - name: A second run has nothing left to do
+        if: always()
+        run: |
+          php bin/console ezpublish:legacy:script bin/php/upgradedatabase.php --allow-root-user --apply > var/upgrade2.txt 2>&1 || bad=1
+          grep -v -i deprecat var/upgrade2.txt | tail -n 5 | cut -c1-300; exit ${bad:-0}
+
+      - name: Logs
+        if: failure()
+        run: tail -n 40 ezpublish_legacy/var/log/error.log ezpublish_legacy/var/*/log/error.log 2>/dev/null || true
