@@ -16260,16 +16260,16 @@
         },
         {
             "name": "se7enxweb/information-collection-bundle",
-            "version": "v5.0.0",
+            "version": "v5.0.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/NetgenInformationCollectionBundle.git",
-                "reference": "19b5438176831b29e518ef9f5dc137c03e3f6d85"
+                "reference": "2a1df070f3f0aaf6bcb13fdc41abca26a3f973c4"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/NetgenInformationCollectionBundle/zipball/19b5438176831b29e518ef9f5dc137c03e3f6d85",
-                "reference": "19b5438176831b29e518ef9f5dc137c03e3f6d85",
+                "url": "https://api.github.com/repos/se7enxweb/NetgenInformationCollectionBundle/zipball/2a1df070f3f0aaf6bcb13fdc41abca26a3f973c4",
+                "reference": "2a1df070f3f0aaf6bcb13fdc41abca26a3f973c4",
                 "shasum": ""
             },
             "require": {
@@ -16290,7 +16290,8 @@
                 "netgen/information-collection-bundle": "self.version"
             },
             "require-dev": {
-                "netgen/coding-standard": "^1.0"
+                "netgen/coding-standard": "^1.0",
+                "phpunit/phpunit": "^11.5 || ^12.0"
             },
             "suggest": {
                 "league/csv": "To enable the CSV export functionality",
@@ -16333,7 +16334,7 @@
                 "netgen"
             ],
             "support": {
-                "source": "https://github.com/se7enxweb/NetgenInformationCollectionBundle/tree/v5.0.0"
+                "source": "https://github.com/se7enxweb/NetgenInformationCollectionBundle/tree/v5.0.2"
             },
             "funding": [
                 {
@@ -16361,8 +16362,8 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2026-12-19T12:06:52+00:00",
-            "published-time": "2026-12-19T15:25:24+00:00"
+            "time": "2026-12-30T17:24:34+00:00",
+            "published-time": "2026-12-30T18:33:39+00:00"
         },
         {
             "name": "se7enxweb/layouts-core",
