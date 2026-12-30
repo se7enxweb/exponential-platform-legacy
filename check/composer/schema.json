@@ -1,0 +1,67 @@
+{
+    "name": "se7enxweb/doctrine-schema",
+    "description": "Abstraction layer, on top of Doctrine, for cross-DBMS schema import",
+    "type": "ibexa-bundle",
+    "license": "(GPL-2.0-only or proprietary)",
+    "replace": {
+        "ezsystems/doctrine-dbal-schema": "*",
+        "ibexa/doctrine-schema": "^6.0"
+    },
+    "require": {
+        "php": ">=8.4",
+        "doctrine/dbal": "^4.5",
+        "psr/log": "^3.0",
+        "symfony/config": "^8.1",
+        "symfony/deprecation-contracts": "^2.5 || ^3.0",
+        "symfony/console": "^8.1",
+        "symfony/dependency-injection": "^8.1",
+        "symfony/http-kernel": "^8.1",
+        "symfony/yaml": "^8.1"
+    },
+    "conflict": {
+        "se7enxweb/exponential-platform-dxp-core": "<6.0.0.6"
+    },
+    "require-dev": {
+        "doctrine/deprecations": "^1.1.5",
+        "doctrine/doctrine-bundle": "^3.1",
+        "doctrine/migrations": "^3.9",
+        "ibexa/code-style": "~2.3.1",
+        "ibexa/core": "~6.0.x-dev",
+        "ibexa/doctrine-migrations": "~6.0.x-dev",
+        "ibexa/phpstan": "~6.0.x-dev",
+        "ibexa/rector": "~6.0.x-dev",
+        "phpstan/phpstan": "^2.0",
+        "phpstan/phpstan-phpunit": "^2.0",
+        "phpstan/phpstan-symfony": "^2.0",
+        "phpunit/phpunit": "^11.5"
+    },
+    "suggest": {
+        "ext-mongodb": "To store the content in MongoDB"
+    },
+    "autoload": {
+        "psr-4": {
+            "Ibexa\\DoctrineSchema\\": "src/lib/",
+            "Ibexa\\Bundle\\DoctrineSchema\\": "src/bundle/",
+            "Ibexa\\Contracts\\DoctrineSchema\\": "src/contracts/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Ibexa\\Tests\\DoctrineSchema\\": "tests/lib/"
+        }
+    },
+    "scripts": {
+        "fix-cs": "php-cs-fixer fix --config=.php-cs-fixer.php -v --show-progress=dots",
+        "check-cs": "@fix-cs --diff --dry-run",
+        "test": "phpunit -c phpunit.xml",
+        "phpstan": "phpstan analyse -c phpstan.neon"
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "6.0.x-dev"
+        }
+    },
+    "config": {
+        "sort-packages": true
+    }
+}
