@@ -49,6 +49,18 @@ final class ExponentialOssInstaller extends CoreInstaller
         $this->projectDir = $projectDir;
     }
 
+    public function importSchema(): void
+    {
+        // Exponential's full-text table on SQLite has columns without a type. Doctrine cannot read
+        // the schema of an installed database with them otherwise, and a second installation stops.
+        $platform = $this->db->getDatabasePlatform();
+        if (!$platform->hasDoctrineTypeMappingFor('')) {
+            $platform->registerDoctrineTypeMapping('', 'text');
+        }
+
+        parent::importSchema();
+    }
+
     public function importData(): void
     {
         if ($this->db->getDatabasePlatform()->getName() === 'sqlite') {
@@ -63,6 +75,7 @@ final class ExponentialOssInstaller extends CoreInstaller
             $this->createLegacyPostgreSqlSchema();
         }
 
+        $this->completeLegacySchema();
         $this->allowLoginToLegacySiteaccesses();
     }
 
@@ -123,6 +136,39 @@ final class ExponentialOssInstaller extends CoreInstaller
         ));
         foreach ($queries as $query) {
             $this->db->exec($query);
+        }
+    }
+
+    /**
+     * Adds the tables and columns the installed Exponential has and the Platform's schema and the
+     * seed data lack. The index of Exponential's audit gets its full-text part with the table, as
+     * Exponential's own installers do it: they add it to a new table only. A database without
+     * full-text search refuses it, and Exponential then searches without.
+     */
+    private function completeLegacySchema(): void
+    {
+        $legacyDir = $this->projectDir . '/ezpublish_legacy';
+        $hadAuditIndex = $this->db->getSchemaManager()->tablesExist(['expaudit_event']);
+
+        $queries = (new LegacySchemaCompleter($this->db, $legacyDir . '/share/db_schema.dba'))->complete();
+        $this->output->writeln(sprintf('<info>Completed the schema for the installed Exponential (%d queries)</info>', \count($queries)));
+
+        $file = $legacyDir . '/kernel/classes/audit/index/expauditindexschema.php';
+        if ($hadAuditIndex || !is_readable($file) || !$this->db->getSchemaManager()->tablesExist(['expaudit_event'])) {
+            return;
+        }
+        $class = 'expAuditIndexSchema';
+        if (!class_exists($class, false)) {
+            require_once $file;
+        }
+        foreach ($class::fullTextSQL($this->db->getDatabasePlatform()->getName()) as $statement) {
+            try {
+                $this->db->executeStatement($statement);
+            } catch (\Doctrine\DBAL\Exception $e) {
+                $this->output->writeln('<comment>No full-text index for the audit: ' . $e->getMessage() . '</comment>');
+
+                return;
+            }
         }
     }
 
