@@ -24,6 +24,11 @@
  *       -> ../../../../ezpublish_legacy/var/autoload
  *       (fixes ezpAutoloader __DIR__ when vendor copy is loaded first)
  *
+ *   ezpublish_legacy/var/site/storage
+ *       -> ../../../src/LegacyRoot/var/site/storage
+ *       (images and other files, kept when Composer installs the legacy kernel again; the
+ *        directory is created when it is missing. A link that leads to another directory stays)
+ *
  *   src/ezpublish_legacy/app/settings/siteaccess/legacy_admin/{content,contentstructuremenu,dashboard,design,image,override,toolbar}.ini.append.php
  *       -> ../ngadminui/{same filename}
  *       (legacy_admin delegates most INI config to ngadminui; zip-deployed recipes
@@ -125,6 +130,14 @@ foreach ($links as [$linkRel, $target]) {
         mkdir($linkDir, 0755, true);
     }
 
+    // The project may keep its files elsewhere: a storage link that works is not changed.
+    $isStorage = $linkRel === 'ezpublish_legacy/var/site/storage';
+    if ($isStorage && is_link($link) && is_dir($link)) {
+        echo "Kept: {$linkRel} -> " . readlink($link) . "\n";
+        ++$ok;
+        continue;
+    }
+
     if (is_link($link)) {
         // Replace existing symlink unconditionally so target is always correct.
         unlink($link);
@@ -133,6 +146,11 @@ foreach ($links as [$linkRel, $target]) {
         echo "SKIP (real path exists, not a symlink): {$linkRel}\n";
         ++$skipped;
         continue;
+    }
+
+    // Without its target the link leads nowhere, and no image can be stored.
+    if ($isStorage && !is_dir($root . '/src/LegacyRoot/var/site/storage')) {
+        mkdir($root . '/src/LegacyRoot/var/site/storage', 0775, true);
     }
 
     symlink($target, $link);
