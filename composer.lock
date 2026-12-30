@@ -16563,16 +16563,16 @@
         },
         {
             "name": "se7enxweb/legacy-bridge",
-            "version": "v6.0.1",
+            "version": "v6.0.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/LegacyBridge.git",
-                "reference": "7598f8db830382ddc9c4a993099acecdfeff5205"
+                "reference": "9bd92e2a552ca936d5f45965e8aea46dcb8c2224"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/LegacyBridge/zipball/7598f8db830382ddc9c4a993099acecdfeff5205",
-                "reference": "7598f8db830382ddc9c4a993099acecdfeff5205",
+                "url": "https://api.github.com/repos/se7enxweb/LegacyBridge/zipball/9bd92e2a552ca936d5f45965e8aea46dcb8c2224",
+                "reference": "9bd92e2a552ca936d5f45965e8aea46dcb8c2224",
                 "shasum": ""
             },
             "require": {
@@ -16621,7 +16621,7 @@
             ],
             "description": "Exponential legacy kernel bridge for the Exponential Platform 6.x line (Ibexa 6, Symfony 8 / 7x Synergy 8), PHP 8.4+",
             "support": {
-                "source": "https://github.com/se7enxweb/LegacyBridge/tree/v6.0.1"
+                "source": "https://github.com/se7enxweb/LegacyBridge/tree/v6.0.4"
             },
             "funding": [
                 {
@@ -16649,8 +16649,8 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2026-12-20T01:06:57+00:00",
-            "published-time": "2026-12-20T01:56:24+00:00"
+            "time": "2026-12-30T02:32:41+00:00",
+            "published-time": "2026-12-30T02:32:52+00:00"
         },
         {
             "name": "se7enxweb/messenger",
@@ -21843,16 +21843,16 @@
         },
         {
             "name": "toflar/psr6-symfony-http-cache-store",
-            "version": "4.3.1",
+            "version": "4.3.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Toflar/psr6-symfony-http-cache-store.git",
-                "reference": "2e4d32b874ee32a9ee40261a236962287a9db1a4"
+                "reference": "3a03f274d21e8cdff2bd0df8c36103e3b9bb44bc"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Toflar/psr6-symfony-http-cache-store/zipball/2e4d32b874ee32a9ee40261a236962287a9db1a4",
-                "reference": "2e4d32b874ee32a9ee40261a236962287a9db1a4",
+                "url": "https://api.github.com/repos/Toflar/psr6-symfony-http-cache-store/zipball/3a03f274d21e8cdff2bd0df8c36103e3b9bb44bc",
+                "reference": "3a03f274d21e8cdff2bd0df8c36103e3b9bb44bc",
                 "shasum": ""
             },
             "require": {
@@ -21885,10 +21885,10 @@
             "description": "An alternative store implementation for Symfony's HttpCache reverse proxy that supports auto-pruning of expired entries and cache invalidation by tags.",
             "support": {
                 "issues": "https://github.com/Toflar/psr6-symfony-http-cache-store/issues",
-                "source": "https://github.com/Toflar/psr6-symfony-http-cache-store/tree/4.3.1"
+                "source": "https://github.com/Toflar/psr6-symfony-http-cache-store/tree/4.3.2"
             },
-            "time": "2026-11-12T10:32:20+00:00",
-            "published-time": "2026-11-12T10:32:49+00:00"
+            "time": "2026-12-30T10:34:33+00:00",
+            "published-time": "2026-12-30T10:36:48+00:00"
         },
         {
             "name": "twig/cssinliner-extra",
