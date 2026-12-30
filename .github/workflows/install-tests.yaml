@@ -223,7 +223,7 @@ jobs:
             - name: Start the web server
               working-directory: project
               run: |
-                  nohup php -S 127.0.0.1:8080 -t public public/index.php > var/server.log 2>&1 &
+                  nohup php -S 127.0.0.1:8080 -t public > var/server.log 2>&1 &
                   for i in $(seq 1 60); do curl -s -o /dev/null http://127.0.0.1:8080/ && break; sleep 2; done
 
             - name: Platform front end
@@ -277,7 +277,7 @@ jobs:
                   if [ -f var/data_dev.db ]; then cp var/data_dev.db var/data_prod.db; fi
                   php bin/console cache:clear
                   php bin/console about | grep -E 'Environment +prod'
-                  nohup php -S 127.0.0.1:8081 -t public public/index.php > var/server-prod.log 2>&1 &
+                  nohup php -S 127.0.0.1:8081 -t public > var/server-prod.log 2>&1 &
                   for i in $(seq 1 60); do curl -s -o /dev/null http://127.0.0.1:8081/ && break; sleep 2; done
                   fail=0
                   for path in / /admin/login /legacy_site/ /legacy_admin/user/login; do
