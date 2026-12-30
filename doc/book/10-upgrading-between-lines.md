@@ -124,6 +124,19 @@ The line's Composer scripts then link the legacy kernel's assets and extensions 
 4.6 and 5). Afterwards apply the legacy kernel's database update if the kernel version moved ([10.7](#107-the-legacy-kernel-inside-every-line))
 and clear both sides' caches ([9.1](09-operations.md#91-caches-on-both-sides)).
 
+**Line 3.3, existing sites. After updating Exponential:**
+
+```bash
+php bin/console ezpublish:legacy:script bin/php/upgradedatabase.php --allow-root-user --apply
+```
+
+The command adds the tables, columns, indexes and rows that the installed Exponential needs and your database does not have
+yet. It looks at the database first, so what an SQL update file already did is not done twice. Without `--apply` it only
+shows what it would do and changes nothing; run it that way first. `--allow-root-user` is only needed when you run it as root.
+
+It is tested on this line with SQLite, MySQL 8.4, MariaDB 10.11 and PostgreSQL 16. The command is part of the `main` branch
+of Exponential, which this line installs; the release 6.0.14 does not have it.
+
 On the 2.5 line older documents of this repository recommend `--ignore-platform-reqs` for every install. Use it only
 when Composer reports a platform requirement you have checked is irrelevant; it also hides real problems such as a
 missing PHP extension.
