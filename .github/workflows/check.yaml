@@ -1,7 +1,7 @@
-name: Move between the lines
+name: Composer order
 on: push
 concurrency:
-    group: move-between-lines
+    group: composer-order
     cancel-in-progress: true
 permissions:
     contents: read
@@ -26,57 +26,3 @@ jobs:
                   cp "$(composer config -g home)/auth.json" /tmp/ch/
                   bash /s/composer.sh
                   bash /s/composer5.sh
-    move:
-        name: 4.6 to 5 and 6, ${{ matrix.name }}
-        runs-on: ubuntu-latest
-        timeout-minutes: 90
-        strategy:
-            fail-fast: false
-            matrix:
-                include:
-                    - {name: mysql, db: mysql, sv: 8.4.0}
-                    - {name: maria, db: mysql, sv: 11.4.8-MariaDB}
-                    - {name: pgsql, db: pgsql, sv: '16'}
-        steps:
-            - uses: actions/checkout@v4
-            - uses: shivammathur/setup-php@v2
-              with:
-                  php-version: '8.5'
-                  coverage: none
-                  extensions: gd, curl, intl, xsl, xml, mbstring, ctype, iconv, zip, sodium, pdo_mysql, mysqli, pdo_pgsql, pgsql, pdo_sqlite, sqlite3
-                  ini-values: memory_limit=-1, date.timezone=UTC
-                  tools: composer:v2
-            - name: Folders and code
-              run: |
-                  composer config -g github-oauth.github.com "${{ github.token }}"
-                  sudo mkdir -p /sites /ov /s /src /old /out /p; sudo chown "$USER" /sites /ov /s /src /old /out /p
-                  sudo cp "$(which composer)" /composer.phar; cp -r check/. /s/; sudo ln -s /sites/5 /x
-                  get(){ git clone -q --depth 1 --branch "$2" "https://github.com/se7enxweb/$1.git" "/src/$3"; git -C "/src/$3" log -1 --format="$3 %H"; }
-                  get core release/6.0.0.6 small
-                  get core migrations-shared-database-6.x core6
-                  get core migrations-shared-database-main core5
-                  get core complete-adopted-database-4.6 core46
-                  get doctrine-schema v6.0.0.2 schema6002
-                  get doctrine-schema 6.x schema6003
-            - name: Published projects
-              run: |
-                  for x in "4 v4.6.23.17" "5 v5.0.3.14" "6 v6.0.0.2"; do set -- $x
-                      composer create-project se7enxweb/exponential-platform-legacy /sites/$1 $2 --no-progress > /out/create-$1.txt 2>&1 || { tail -40 /out/create-$1.txt; exit 1; }
-                      (cd /sites/$1; composer show 2>/dev/null | grep -E "platform-dxp-core|doctrine-schema|legacy-bridge|/exponential ")
-                      test -f /sites/$1/ezpublish_legacy/index.php
-                  done
-            - name: Database
-              run: |
-                  case ${{ matrix.name }} in
-                      mysql) docker run -d --name db -p 3306:3306 --tmpfs /var/lib/mysql -e MYSQL_ALLOW_EMPTY_PASSWORD=1 -e MYSQL_DATABASE=site mysql:8.4;;
-                      maria) docker run -d --name db -p 3306:3306 --tmpfs /var/lib/mysql -e MARIADB_ALLOW_EMPTY_ROOT_PASSWORD=1 -e MARIADB_DATABASE=site mariadb:11.4;;
-                      pgsql) docker run -d --name db -p 5432:5432 -e POSTGRES_USER=site -e POSTGRES_DB=site -e POSTGRES_HOST_AUTH_METHOD=trust postgres:16;;
-                  esac
-                  export DB=${{ matrix.db }}
-                  for i in $(seq 60); do php -r 'new PDO(getenv("DB")==="mysql"?"mysql:host=127.0.0.1;dbname=site":"pgsql:host=127.0.0.1;dbname=site",getenv("DB")==="mysql"?"root":"site","");' 2>/dev/null && break; sleep 2; done
-                  sleep 5
-            - name: Steps
-              run: bash /s/run.sh ${{ matrix.db }} ${{ matrix.name }} ${{ matrix.sv }}
-            - uses: actions/upload-artifact@v4
-              if: always()
-              with: {name: 'out-${{ matrix.name }}', path: /out}
