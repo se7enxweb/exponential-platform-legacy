@@ -1,0 +1,56 @@
+{
+    "name": "se7enxweb/doctrine-schema",
+    "description": "Abstraction layer, on top of Doctrine, for cross-DBMS schema import",
+    "type": "ibexa-bundle",
+    "license": "(GPL-2.0-only or proprietary)",
+    "replace": {
+        "ezsystems/doctrine-dbal-schema": "*",
+        "ibexa/doctrine-schema": "self.version"
+    },
+    "require": {
+        "php": ">=8.3 <8.8",
+        "doctrine/dbal": "^3.7.0",
+        "se7enxweb/synergy": "~7.4.29"
+    },
+    "conflict": {
+        "se7enxweb/exponential-platform-dxp-core": "<5.1.6"
+    },
+    "require-dev": {
+        "doctrine/doctrine-bundle": "^2.11",
+        "doctrine/migrations": "^3.8",
+        "phpstan/phpstan": "^2.0",
+        "phpstan/phpstan-phpunit": "^2.0",
+        "phpstan/phpstan-symfony": "^2.0",
+        "phpunit/phpunit": "^9.6",
+        "se7enxweb/code-style": "^2.3.1.1",
+        "se7enxweb/rector": "^5.0.11.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "Ibexa\\DoctrineSchema\\": "src/lib/",
+            "Ibexa\\Bundle\\DoctrineSchema\\": "src/bundle/",
+            "Ibexa\\Contracts\\DoctrineSchema\\": "src/contracts/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Ibexa\\Tests\\DoctrineSchema\\": "tests/lib/"
+        }
+    },
+    "scripts": {
+        "fix-cs": "php-cs-fixer fix --config=.php-cs-fixer.php -v --show-progress=dots",
+        "check-cs": "@fix-cs --diff --dry-run",
+        "test": "phpunit -vc phpunit.xml",
+        "phpstan": "phpstan analyse -c phpstan.neon"
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "5.0.x-dev"
+        }
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}

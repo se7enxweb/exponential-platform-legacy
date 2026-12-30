@@ -1,5 +1,8 @@
 name: Move between the lines
 on: push
+concurrency:
+    group: move-between-lines
+    cancel-in-progress: true
 permissions:
     contents: read
 env:
@@ -22,6 +25,7 @@ jobs:
                   sudo ln -s "$GITHUB_WORKSPACE/p" /p; sudo cp "$(which composer)" /composer.phar; cp -r check/. /s/
                   cp "$(composer config -g home)/auth.json" /tmp/ch/
                   bash /s/composer.sh
+                  bash /s/composer5.sh
     move:
         name: 4.6 to 5 and 6, ${{ matrix.name }}
         runs-on: ubuntu-latest
