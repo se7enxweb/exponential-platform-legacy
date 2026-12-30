@@ -25,4 +25,3 @@ jobs:
                   sudo ln -s "$GITHUB_WORKSPACE/p" /p; sudo cp "$(which composer)" /composer.phar; cp -r check/. /s/
                   cp "$(composer config -g home)/auth.json" /tmp/ch/
                   bash /s/composer.sh
-                  bash /s/composer5.sh
