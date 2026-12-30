@@ -16,19 +16,21 @@ printf 'APP_SECRET=0123456789abcdef0123456789abcdef\nMESSENGER_TRANSPORT_DSN=syn
 php /composer.phar dump-autoload > /out/autoload-$W.txt 2>&1; $C cache:clear > /out/cc-$W.txt 2>&1 || tail -5 /out/cc-$W.txt
 $C exponential:install --no-interaction exponential-oss > /out/install-$W.txt 2>&1; c=$?; [ $c = 0 ] && note ok install "exit 0" || { note DIFF install "exit $c"; tail -20 /out/install-$W.txt; }
 bash /s/activate.sh
-o=$(pl setup); echo "$o"; for n in expexp expplat expadmin platremoved platfull platremovedexp; do v=$(echo "$o" | sed -n "s/^$n=//p"); eval "$n=\$v"; done
+o=$(pl setup); echo "$o"; for n in expexp expplat expadmin platremoved platfull platremovedexp platsaved; do v=$(echo "$o" | sed -n "s/^$n=//p"); eval "$n=\$v"; done
 export DO OBJECT VERSION FIELD
 if [ -n "$platremovedexp" ]; then
 for n in expexp expplat expadmin; do OBJECT=${!n} DO=draft; want "Exponential makes a draft ($n)" "LEGACY draft 2" "$(ex)"; done
-for n in platremoved platremovedexp; do want "Platform makes a draft, ger-DE removed ($n)" "^2$" "$(pl draft-removed ${!n})"; done; want "Platform makes a draft (platfull)" "^2$" "$(pl draft $platfull)"
-echo "--- marks before publishing"; DO=marks; for n in expexp expplat expadmin platremoved platfull platremovedexp; do OBJECT=${!n}; echo "[$n]"; ex; done | tee /out/marks-$W.txt
+for n in platremoved platremovedexp platsaved; do want "Platform makes a draft, ger-DE removed ($n)" "^2$" "$(pl draft-removed ${!n})"; done; want "Platform makes a draft (platfull)" "^2$" "$(pl draft $platfull)"
+OBJECT=$platsaved VERSION=2 DO=save; want "Exponential saves the Platform draft without ger-DE" "saved through the form" "$(ex)"; DO=marks; want "  it gets no mark of a draft of Exponential" '"version":2.* assignments \[\]' "$(ex)"
+echo "--- marks before publishing"; DO=marks; for n in expexp expplat expadmin platremoved platfull platremovedexp platsaved; do OBJECT=${!n}; echo "[$n]"; ex; done | tee /out/marks-$W.txt
 DO=publish VERSION=2 OBJECT=$expexp; ex; want "1 reference: Exponential publishes its draft" "eng-GB,ger-DE" "$(pl show $expexp)"
 want "2 A: Platform publishes the draft of Exponential, no list" "eng-GB,ger-DE" "$(pl publish $expplat 2)"
 want "3 the same as the administration does it" "eng-GB,ger-DE" "$(pl publish-admin $expadmin 2)"
 want "4 Platform draft without ger-DE stays without" "languages eng-GB," "$(pl publish $platremoved 2)"
+want "4b the same after Exponential saved it" "languages eng-GB," "$(pl publish $platsaved 2)"
 want "5 Platform draft with all languages" "eng-GB,ger-DE" "$(pl publish $platfull 2)"
 DO=publish OBJECT=$platremovedexp; ex; echo "--- 6 for information: Exponential publishes the Platform draft without ger-DE"; pl show $platremovedexp | tee -a $T
-echo "--- marks after publishing"; DO=marks; for n in expexp expplat expadmin platremoved platfull platremovedexp; do OBJECT=${!n}; echo "[$n]"; ex; done | tee /out/marks-after-$W.txt
+echo "--- marks after publishing"; DO=marks; for n in expexp expplat expadmin platremoved platfull platremovedexp platsaved; do OBJECT=${!n}; echo "[$n]"; ex; done | tee /out/marks-after-$W.txt
 fi
 # B: /q is a second installation of Exponential on the same database, with files of its own
 sudo mkdir -p /q; sudo chown "$USER" /q; mkdir -p /old/$W/q; for f in /q/* /q/.[a-z]*; do [ -e "$f" ] && mv "$f" /old/$W/q/; done; sudo cp -a /p/. /q/; sudo chown -R "$USER" /q; cd /q; mkdir -p /old/$W/qc; mv var/cache /old/$W/qc/; mkdir var/cache; $C cache:clear > /out/ccq-$W.txt 2>&1

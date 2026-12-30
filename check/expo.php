@@ -8,6 +8,23 @@ if ( $do === 'draft' )
 {
     $v = eZContentObject::fetch( $id )->createNewVersionIn( 'eng-GB' ); echo 'LEGACY draft ', $v->attribute( 'version' ), PHP_EOL;
 }
+elseif ( $do === 'save' )
+{
+    // the edit form of Exponential: the draft is stored through content/edit, with the placement fields of the form as well
+    $post = array( 'StoreButton' => 'Store draft', 'MainNodeID' => 2, 'UseNodeAssigments' => 1, 'SetPlacementNodeIDArray' => array( 'proof' => 2 ), 'ContentObjectAttribute_id' => array() );
+    foreach ( eZContentObjectVersion::fetchVersion( $no, $id )->contentObjectAttributes( 'eng-GB' ) as $a )
+    {
+        $post['ContentObjectAttribute_id'][] = $a->attribute( 'id' );
+        if ( $a->attribute( 'contentclass_attribute_identifier' ) === 'name' )
+            $post['ContentObjectAttribute_ezstring_data_text_' . $a->attribute( 'id' )] = 'saved by Exponential';
+    }
+    $_SERVER['REQUEST_METHOD'] = 'POST'; $http = eZHTTPTool::instance();
+    foreach ( $post as $name => $value ) { $_POST[$name] = $value; $http->setPostVariable( $name, $value ); }
+    $module = eZModule::findModule( 'content' ); $module->run( 'edit', array( $id, $no, 'eng-GB' ) );
+    eZContentObject::clearCache();
+    $row = $db->arrayQuery( "SELECT data_text FROM ezcontentobject_attribute WHERE contentobject_id=$id AND version=$no AND data_text='saved by Exponential'" );
+    echo 'LEGACY draft ', $no, count( $row ) ? ' saved through the form' : ' NOT SAVED', PHP_EOL;
+}
 elseif ( $do === 'publish' )
 {
     $r = eZOperationHandler::execute( 'content', 'publish', array( 'object_id' => $id, 'version' => $no ) ); echo 'LEGACY published, status ', $r['status'] ?? 'none', PHP_EOL;

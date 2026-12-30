@@ -15,7 +15,7 @@ switch ($do) {
 case 'setup':
     $l = $r->getContentLanguageService(); $c = $l->newLanguageCreateStruct(); $c->languageCode = 'ger-DE'; $c->name = 'German'; $c->enabled = true;
     try { $l->loadLanguage('ger-DE'); } catch (Throwable) { $l->createLanguage($c); }
-    foreach (['expexp', 'expplat', 'expadmin', 'platremoved', 'platfull', 'platremovedexp'] as $n) {
+    foreach (['expexp', 'expplat', 'expadmin', 'platremoved', 'platfull', 'platremovedexp', 'platsaved'] as $n) {
         $c = $s->newContentCreateStruct($types->loadContentTypeByIdentifier('folder'), 'eng-GB');
         $c->setField('name', "$n en", 'eng-GB'); $c->setField('name', "$n de", 'ger-DE');
         $x = $s->publishVersion($s->createContent($c, [$r->getLocationService()->newLocationCreateStruct(2)])->versionInfo);
