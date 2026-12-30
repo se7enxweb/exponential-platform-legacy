@@ -35,7 +35,7 @@
         "react": "^19.1.0",
         "react-dom": "^19.1.0"
     },
-    "license": "UNLICENSED",
+    "license": "GPL-2.0-or-later",
     "private": true,
     "scripts": {
         "dev-server": "encore dev-server",
