@@ -14,6 +14,6 @@ migrate) $C ibexa:doctrine:migrations:migrate --no-interaction --allow-no-migrat
 flag) printf 'ibexa:\n    shared_database:\n        used_by_exponential: true\n' > config/packages/zz_flag.yaml; $C cache:clear > $o 2>&1;; unflag) mkdir -p /old; mv config/packages/zz_flag.yaml /old/$ID.yaml; $C cache:clear > $o 2>&1;;
 dropdb) $C doctrine:database:drop --force > $o 2>&1;;
 update) $C doctrine:schema:update --dump-sql > $o 2>&1;; force) $C doctrine:schema:update --force > $o 2>&1;; diff) $C ibexa:doctrine:migrations:diff --no-interaction > $o 2>&1;;
-legacy) \cp /s/legacy.php ezpublish_legacy/var/; $C --siteaccess=legacy_admin ezpublish:legacy:script var/legacy.php > $o 2>&1;; esac
+legacy) [ -e /p/.activated ] || { bash /s/activate.sh; touch /p/.activated; }; \cp /s/legacy.php ezpublish_legacy/var/; $C --siteaccess=legacy_admin ezpublish:legacy:script var/legacy.php > $o 2>&1;; esac
 echo "$s: exit $?, DROP TABLE: $(grep -c "DROP TABLE" $o)"; grep -E "^\[error|migrations executed|belongs to|^LEGACY|Recorded|ERROR|WARNING|SQLSTATE|was not run|uses this|The settings say" $o | grep -v '"message"' | cut -c1-420 | tail -3; done; php /s/ren.php state $n; done
 
