@@ -9,7 +9,7 @@ book's [chapter 4.13](book/04-installing.md#413-the-whole-install-per-line) inst
 
 | | 2.5 line |
 |---|---|
-| PHP | 8.1 to 8.6 (tested; the skeleton says `^7.1.3 \|\| ^8.0` and the legacy kernel `se7enxweb/exponential dev-main` declares `^7.4 \|\| ^8.0 ...`, see below), with `curl`, `intl`, `mbstring`, `pdo` plus the PDO driver of your database, `xml`, `xsl`, `zip`, `fileinfo`, `gd` or `imagick`; for SQLite both `pdo_sqlite` and `sqlite3` |
+| PHP | 8.1 to 8.6 (tested; the skeleton says `^7.1.3 \|\| ^8.0` and the legacy kernel `se7enxweb/exponential dev-main` declares `^7.4 \|\| ^8.0 ...`, see below), with `curl`, `intl`, `mbstring`, `pdo` plus the PDO driver of your database, `xml`, `xsl`, `zip`, `fileinfo`, `sockets`, `gd` or `imagick`; for SQLite both `pdo_sqlite` and `sqlite3` |
 | `memory_limit` | 256M at least; both kernels run in one process |
 | `date.timezone` | set in `php.ini` |
 | Database | MySQL 5.7+ / MariaDB 10.0+ (`utf8mb4`), PostgreSQL 9.5+, or SQLite 3.35+ for development and tests |
