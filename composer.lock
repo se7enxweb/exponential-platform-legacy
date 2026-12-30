@@ -14597,16 +14597,16 @@
         },
         {
             "name": "se7enxweb/ezplatform-xmltext-fieldtype",
-            "version": "v6.0.0",
+            "version": "v6.0.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/ezplatform-xmltext-fieldtype.git",
-                "reference": "6b1aa4b84c42f71211ed1250f03b6c64ce7e2e01"
+                "reference": "96bda51980f15c7709940e48fbc3acf5e06a6bb2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/ezplatform-xmltext-fieldtype/zipball/6b1aa4b84c42f71211ed1250f03b6c64ce7e2e01",
-                "reference": "6b1aa4b84c42f71211ed1250f03b6c64ce7e2e01",
+                "url": "https://api.github.com/repos/se7enxweb/ezplatform-xmltext-fieldtype/zipball/96bda51980f15c7709940e48fbc3acf5e06a6bb2",
+                "reference": "96bda51980f15c7709940e48fbc3acf5e06a6bb2",
                 "shasum": ""
             },
             "require": {
@@ -14622,10 +14622,7 @@
                 "ezsystems/ezplatform-xmltext-fieldtype": "self.version"
             },
             "require-dev": {
-                "ezsystems/ezplatform-solr-search-engine": "^3.0",
-                "friendsofphp/php-cs-fixer": "v2.16.1",
-                "matthiasnoback/symfony-dependency-injection-test": "^4.0",
-                "phpunit/phpunit": "^9.0"
+                "phpunit/phpunit": "^11.5"
             },
             "type": "ezplatform-bundle",
             "autoload": {
@@ -14648,7 +14645,7 @@
             ],
             "description": "XmlText field type implementation for eZ Platform",
             "support": {
-                "source": "https://github.com/se7enxweb/ezplatform-xmltext-fieldtype/tree/v6.0.0"
+                "source": "https://github.com/se7enxweb/ezplatform-xmltext-fieldtype/tree/v6.0.1"
             },
             "funding": [
                 {
@@ -14676,8 +14673,8 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2026-12-19T10:12:04+00:00",
-            "published-time": "2026-12-19T15:24:52+00:00"
+            "time": "2026-12-29T08:13:34+00:00",
+            "published-time": "2026-12-29T11:45:55+00:00"
         },
         {
             "name": "se7enxweb/ezplatformsearch",
