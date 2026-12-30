@@ -134,7 +134,6 @@
             "allow-contrib": true,
             "require": "^8.1",
             "endpoint": [
-                "https://api.github.com/repos/ibexa/recipes/contents/index.json?ref=flex/main",
                 "https://raw.githubusercontent.com/se7enxweb/sevenx-recipes/master/index.json",
                 "flex://defaults"
             ],
