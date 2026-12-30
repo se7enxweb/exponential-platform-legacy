@@ -9007,21 +9007,22 @@
         },
         {
             "name": "se7enxweb/doctrine-schema",
-            "version": "v6.0.0.1",
+            "version": "v6.0.0.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/doctrine-schema.git",
-                "reference": "cc355b4a92c8fa6fb45684bd180a3480d7d9feac"
+                "reference": "9a93ab7d67eb736656019606a75711c54df9b3f9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/doctrine-schema/zipball/cc355b4a92c8fa6fb45684bd180a3480d7d9feac",
-                "reference": "cc355b4a92c8fa6fb45684bd180a3480d7d9feac",
+                "url": "https://api.github.com/repos/se7enxweb/doctrine-schema/zipball/9a93ab7d67eb736656019606a75711c54df9b3f9",
+                "reference": "9a93ab7d67eb736656019606a75711c54df9b3f9",
                 "shasum": ""
             },
             "require": {
                 "doctrine/dbal": "^4.5",
                 "php": ">=8.4",
+                "psr/log": "^3.0",
                 "symfony/config": "^8.1",
                 "symfony/console": "^8.1",
                 "symfony/dependency-injection": "^8.1",
@@ -9029,21 +9030,28 @@
                 "symfony/http-kernel": "^8.1",
                 "symfony/yaml": "^8.1"
             },
+            "conflict": {
+                "se7enxweb/exponential-platform-dxp-core": "<6.0.0.6"
+            },
             "replace": {
                 "ezsystems/doctrine-dbal-schema": "*",
                 "ibexa/doctrine-schema": "^6.0"
             },
             "require-dev": {
                 "doctrine/deprecations": "^1.1.5",
+                "doctrine/doctrine-bundle": "^3.1",
+                "doctrine/migrations": "^3.9",
                 "ibexa/code-style": "~2.3.1",
                 "ibexa/core": "~6.0.x-dev",
                 "ibexa/doctrine-migrations": "~6.0.x-dev",
-                "ibexa/phpstan": "~6.0.x-dev",
                 "ibexa/rector": "~6.0.x-dev",
                 "phpstan/phpstan": "^2.0",
                 "phpstan/phpstan-phpunit": "^2.0",
                 "phpstan/phpstan-symfony": "^2.0",
                 "phpunit/phpunit": "^11.5"
+            },
+            "suggest": {
+                "ext-mongodb": "To store the content in MongoDB"
             },
             "type": "ibexa-bundle",
             "extra": {
@@ -9060,14 +9068,14 @@
             },
             "notification-url": "https://packagist.org/downloads/",
             "license": [
-                "(GPL-2.0-only or proprietary)"
+                "GPL-2.0-or-later"
             ],
             "description": "Abstraction layer, on top of Doctrine, for cross-DBMS schema import",
             "support": {
-                "source": "https://github.com/se7enxweb/doctrine-schema/tree/v6.0.0.1"
+                "source": "https://github.com/se7enxweb/doctrine-schema/tree/v6.0.0.3"
             },
-            "time": "2026-12-18T18:44:54+00:00",
-            "published-time": "2026-12-19T00:49:38+00:00"
+            "time": "2026-12-30T14:49:52+00:00",
+            "published-time": "2026-12-30T16:32:50+00:00"
         },
         {
             "name": "se7enxweb/enhanced-selection-bundle",
@@ -12789,16 +12797,16 @@
         },
         {
             "name": "se7enxweb/exponential-platform-dxp-core",
-            "version": "v6.0.0.5",
+            "version": "v6.0.0.6",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/core.git",
-                "reference": "684c7dbe2564eebba8ae074132d1b5813101f8a4"
+                "reference": "7767032b13b5ef032888c1368187bc037c48a35a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/core/zipball/684c7dbe2564eebba8ae074132d1b5813101f8a4",
-                "reference": "684c7dbe2564eebba8ae074132d1b5813101f8a4",
+                "url": "https://api.github.com/repos/se7enxweb/core/zipball/7767032b13b5ef032888c1368187bc037c48a35a",
+                "reference": "7767032b13b5ef032888c1368187bc037c48a35a",
                 "shasum": ""
             },
             "require": {
@@ -12923,10 +12931,10 @@
             "description": "Ibexa DXP and Open Source core. Provides the Content Repository, its APIs, and the application's Symfony framework integration.",
             "homepage": "https://ibexa.co",
             "support": {
-                "source": "https://github.com/se7enxweb/core/tree/v6.0.0.5"
+                "source": "https://github.com/se7enxweb/core/tree/v6.0.0.6"
             },
-            "time": "2026-12-28T01:57:26+00:00",
-            "published-time": "2026-12-28T03:05:23+00:00"
+            "time": "2026-12-30T14:04:49+00:00",
+            "published-time": "2026-12-30T16:32:00+00:00"
         },
         {
             "name": "se7enxweb/exponential-velocity",
