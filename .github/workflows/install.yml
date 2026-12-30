@@ -144,6 +144,13 @@ jobs:
           php bin/console cache:pool:clear cache.global_clearer >/dev/null
           php tests/DualKernel/symfony_content.php read "dk-legacy-$id" "Written by the Exponential 6 kernel"
 
+      - name: Every table and column of Exponential exists, and Exponential saves into them
+        run: |
+          php vendor/bin/phpunit tests/Installer
+          php tests/DualKernel/schema.php
+          php bin/console --siteaccess=legacy_admin ezpublish:legacy:script ../tests/DualKernel/legacy_saves.php | tee var/saves.txt
+          grep -q '^PASS' var/saves.txt
+
       - name: An article, a content type and a translation are edited
         if: matrix.db == 'sqlite'
         run: |
