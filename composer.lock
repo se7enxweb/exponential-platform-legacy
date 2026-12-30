@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "7bceaaac7ff8da7a945d9a49213846b9",
+    "content-hash": "0a9e6417c578d46e11594acb181500b8",
     "packages": [
         {
             "name": "api-platform/core",
@@ -9758,16 +9758,16 @@
         },
         {
             "name": "se7enxweb/explayouts",
-            "version": "v1.5.1",
+            "version": "v1.6.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/explayouts.git",
-                "reference": "73ecdbb3619f61aadfdf2984857c766cd419f12d"
+                "reference": "e6955ad3483b00596fda5db49782878d65b574a0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/explayouts/zipball/73ecdbb3619f61aadfdf2984857c766cd419f12d",
-                "reference": "73ecdbb3619f61aadfdf2984857c766cd419f12d",
+                "url": "https://api.github.com/repos/se7enxweb/explayouts/zipball/e6955ad3483b00596fda5db49782878d65b574a0",
+                "reference": "e6955ad3483b00596fda5db49782878d65b574a0",
                 "shasum": ""
             },
             "require": {
@@ -9799,7 +9799,7 @@
             "homepage": "https://se7enx.com",
             "support": {
                 "issues": "https://github.com/se7enxweb/explayouts/issues",
-                "source": "https://github.com/se7enxweb/explayouts/tree/v1.5.1"
+                "source": "https://github.com/se7enxweb/explayouts/tree/v1.6.0"
             },
             "funding": [
                 {
@@ -9827,8 +9827,8 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2026-12-16T00:38:17+00:00",
-            "published-time": "2026-12-16T00:40:50+00:00"
+            "time": "2026-12-28T10:08:12+00:00",
+            "published-time": "2026-12-28T10:30:30+00:00"
         },
         {
             "name": "se7enxweb/explayouts-api",
@@ -10116,16 +10116,16 @@
         },
         {
             "name": "se7enxweb/explayouts-core",
-            "version": "v1.0.22",
+            "version": "v1.0.23",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/explayouts_core.git",
-                "reference": "fe52c4530cb98009ce1023532b064ebb31a55ba2"
+                "reference": "847e7cc46ea0ce90b28511adc196abd469bd555a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/explayouts_core/zipball/fe52c4530cb98009ce1023532b064ebb31a55ba2",
-                "reference": "fe52c4530cb98009ce1023532b064ebb31a55ba2",
+                "url": "https://api.github.com/repos/se7enxweb/explayouts_core/zipball/847e7cc46ea0ce90b28511adc196abd469bd555a",
+                "reference": "847e7cc46ea0ce90b28511adc196abd469bd555a",
                 "shasum": ""
             },
             "require": {
@@ -10157,7 +10157,7 @@
             "homepage": "https://se7enx.com",
             "support": {
                 "issues": "https://github.com/se7enxweb/explayouts_core/issues",
-                "source": "https://github.com/se7enxweb/explayouts_core/tree/v1.0.22"
+                "source": "https://github.com/se7enxweb/explayouts_core/tree/v1.0.23"
             },
             "funding": [
                 {
@@ -10185,8 +10185,8 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2026-12-16T10:23:46+00:00",
-            "published-time": "2026-12-16T10:25:02+00:00"
+            "time": "2026-12-28T10:06:25+00:00",
+            "published-time": "2026-12-28T10:28:28+00:00"
         },
         {
             "name": "se7enxweb/explayouts-relation-list-query",
@@ -10474,16 +10474,16 @@
         },
         {
             "name": "se7enxweb/explayouts-ui",
-            "version": "v1.3.39",
+            "version": "v1.3.41",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/explayouts_ui.git",
-                "reference": "05a3893c793c24f1ebec02ee7ea40bc603026d10"
+                "reference": "dba6195e8e82baeae7f87a67019c76e05f0cdb75"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/explayouts_ui/zipball/05a3893c793c24f1ebec02ee7ea40bc603026d10",
-                "reference": "05a3893c793c24f1ebec02ee7ea40bc603026d10",
+                "url": "https://api.github.com/repos/se7enxweb/explayouts_ui/zipball/dba6195e8e82baeae7f87a67019c76e05f0cdb75",
+                "reference": "dba6195e8e82baeae7f87a67019c76e05f0cdb75",
                 "shasum": ""
             },
             "require": {
@@ -10515,7 +10515,7 @@
             "homepage": "https://se7enx.com",
             "support": {
                 "issues": "https://github.com/se7enxweb/explayouts_ui/issues",
-                "source": "https://github.com/se7enxweb/explayouts_ui/tree/v1.3.39"
+                "source": "https://github.com/se7enxweb/explayouts_ui/tree/v1.3.41"
             },
             "funding": [
                 {
@@ -10543,21 +10543,21 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2026-12-16T00:28:52+00:00",
-            "published-time": "2026-12-16T00:39:18+00:00"
+            "time": "2026-12-28T10:08:16+00:00",
+            "published-time": "2026-12-28T10:30:52+00:00"
         },
         {
             "name": "se7enxweb/explayouts-ui-api",
-            "version": "v1.3.47",
+            "version": "v1.3.49",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/explayouts_ui_api.git",
-                "reference": "d7b8ce733f84f7d4faa78d6a9936e3455e7660d8"
+                "reference": "9d61adb0909ba1e1a016e4e220420f80004aeeb7"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/explayouts_ui_api/zipball/d7b8ce733f84f7d4faa78d6a9936e3455e7660d8",
-                "reference": "d7b8ce733f84f7d4faa78d6a9936e3455e7660d8",
+                "url": "https://api.github.com/repos/se7enxweb/explayouts_ui_api/zipball/9d61adb0909ba1e1a016e4e220420f80004aeeb7",
+                "reference": "9d61adb0909ba1e1a016e4e220420f80004aeeb7",
                 "shasum": ""
             },
             "require": {
@@ -10589,7 +10589,7 @@
             "homepage": "https://se7enx.com",
             "support": {
                 "issues": "https://github.com/se7enxweb/explayouts_ui_api/issues",
-                "source": "https://github.com/se7enxweb/explayouts_ui_api/tree/v1.3.47"
+                "source": "https://github.com/se7enxweb/explayouts_ui_api/tree/v1.3.49"
             },
             "funding": [
                 {
@@ -10617,8 +10617,8 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2026-12-16T00:41:56+00:00",
-            "published-time": "2026-12-16T00:49:12+00:00"
+            "time": "2026-12-28T10:08:20+00:00",
+            "published-time": "2026-12-28T10:31:12+00:00"
         },
         {
             "name": "se7enxweb/exponential",
@@ -11012,16 +11012,16 @@
         },
         {
             "name": "se7enxweb/exponential-php-floor",
-            "version": "1.2.18",
+            "version": "1.2.20",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/exponential-php-floor.git",
-                "reference": "d22c69b9f1cf78f9b29b7c25e0c25754450969c5"
+                "reference": "de3d64f3e090666f49a68ce83e21425016f37530"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/exponential-php-floor/zipball/d22c69b9f1cf78f9b29b7c25e0c25754450969c5",
-                "reference": "d22c69b9f1cf78f9b29b7c25e0c25754450969c5",
+                "url": "https://api.github.com/repos/se7enxweb/exponential-php-floor/zipball/de3d64f3e090666f49a68ce83e21425016f37530",
+                "reference": "de3d64f3e090666f49a68ce83e21425016f37530",
                 "shasum": ""
             },
             "require": {
@@ -11037,21 +11037,21 @@
                 "se7enxweb/exp_oe_tiptap": "~0.1.19",
                 "se7enxweb/expai": "~0.0.1.21",
                 "se7enxweb/expchangeclass": "~1.1.0",
-                "se7enxweb/explayouts": "~1.5.1",
+                "se7enxweb/explayouts": "~1.6.0",
                 "se7enxweb/explayouts-api": "~1.0.3",
                 "se7enxweb/explayouts-content-browser": "~1.0.4",
                 "se7enxweb/explayouts-content-browser-core": "~1.0.4",
                 "se7enxweb/explayouts-content-browser-ui": "~1.0.17",
-                "se7enxweb/explayouts-core": "~1.0.20",
+                "se7enxweb/explayouts-core": "~1.0.23",
                 "se7enxweb/explayouts-relation-list-query": "~1.0.6",
                 "se7enxweb/explayouts-site-api": "~1.0.7",
                 "se7enxweb/explayouts-standard": "~1.0.3",
                 "se7enxweb/explayouts-tags-query": "~1.0.6",
-                "se7enxweb/explayouts-ui": "~1.3.39",
-                "se7enxweb/explayouts-ui-api": "~1.3.47",
+                "se7enxweb/explayouts-ui": "~1.3.41",
+                "se7enxweb/explayouts-ui-api": "~1.3.49",
                 "se7enxweb/exponential-editor-assets": "~0.0.0.1",
                 "se7enxweb/exponential-graphql": "^1.0",
-                "se7enxweb/exponential-velocity": "~0.0.4.57",
+                "se7enxweb/exponential-velocity": "~0.0.5.0",
                 "se7enxweb/expquery-translator": "~1.0.4",
                 "se7enxweb/expqueue": "~0.1.9",
                 "se7enxweb/expsite-api": "~1.0.8",
@@ -11064,7 +11064,7 @@
                 "se7enxweb/ezownerchange": "~1.4.4",
                 "se7enxweb/eztags": "~2.4.29",
                 "se7enxweb/git_manager": "~2.0.25",
-                "se7enxweb/sevenx-themes-media": "~1.5.105",
+                "se7enxweb/sevenx-themes-media": "~1.5.107",
                 "se7enxweb/sevenx_authentication_2fa": "~1.0.19",
                 "se7enxweb/sevenx_dse": "~1.1.24",
                 "se7enxweb/sqliimport": "~2.0.4",
@@ -11088,10 +11088,10 @@
             ],
             "support": {
                 "issues": "https://github.com/se7enxweb/exponential-php-floor/issues",
-                "source": "https://github.com/se7enxweb/exponential-php-floor/tree/1.2.18"
+                "source": "https://github.com/se7enxweb/exponential-php-floor/tree/1.2.20"
             },
-            "time": "2026-12-16T03:53:05+00:00",
-            "published-time": "2026-12-16T03:53:34+00:00"
+            "time": "2026-12-29T00:39:02+00:00",
+            "published-time": "2026-12-29T15:58:55+00:00"
         },
         {
             "name": "se7enxweb/exponential-platform-custom-tags-bundle",
@@ -11371,16 +11371,16 @@
         },
         {
             "name": "se7enxweb/exponential-velocity",
-            "version": "v0.0.4.97",
+            "version": "v0.0.5.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/exponential-velocity.git",
-                "reference": "d2f5f2e7af6a8d4f6ccc1f6074fc6af7430c52a8"
+                "reference": "30350909ca150ca184651e5445053eed499af5d0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/exponential-velocity/zipball/d2f5f2e7af6a8d4f6ccc1f6074fc6af7430c52a8",
-                "reference": "d2f5f2e7af6a8d4f6ccc1f6074fc6af7430c52a8",
+                "url": "https://api.github.com/repos/se7enxweb/exponential-velocity/zipball/30350909ca150ca184651e5445053eed499af5d0",
+                "reference": "30350909ca150ca184651e5445053eed499af5d0",
                 "shasum": ""
             },
             "require": {
@@ -11427,7 +11427,7 @@
             ],
             "support": {
                 "issues": "https://github.com/se7enxweb/exponential-velocity/issues",
-                "source": "https://github.com/se7enxweb/exponential-velocity/tree/v0.0.4.97"
+                "source": "https://github.com/se7enxweb/exponential-velocity/tree/v0.0.5.2"
             },
             "funding": [
                 {
@@ -11455,8 +11455,8 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2026-12-16T08:56:34+00:00",
-            "published-time": "2026-12-16T08:57:39+00:00"
+            "time": "2026-12-30T02:14:26+00:00",
+            "published-time": "2026-12-30T02:59:17+00:00"
         },
         {
             "name": "se7enxweb/expquery-translator",
@@ -14200,16 +14200,16 @@
         },
         {
             "name": "se7enxweb/http-cache",
-            "version": "v5.0.11.1",
+            "version": "v5.0.11.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/http-cache.git",
-                "reference": "2fa6174a699c4f9d0c54fc1a6147030f195430e6"
+                "reference": "c204e411a94102d48b3fde2cadd9764bdb2e188d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/http-cache/zipball/2fa6174a699c4f9d0c54fc1a6147030f195430e6",
-                "reference": "2fa6174a699c4f9d0c54fc1a6147030f195430e6",
+                "url": "https://api.github.com/repos/se7enxweb/http-cache/zipball/c204e411a94102d48b3fde2cadd9764bdb2e188d",
+                "reference": "c204e411a94102d48b3fde2cadd9764bdb2e188d",
                 "shasum": ""
             },
             "require": {
@@ -14221,7 +14221,7 @@
                 "se7enxweb/exponential-platform-dxp-core": "^5.1.4",
                 "se7enxweb/rest": "^5.0.11.1",
                 "se7enxweb/synergy": "~7.4.29",
-                "toflar/psr6-symfony-http-cache-store": "^4.2"
+                "toflar/psr6-symfony-http-cache-store": "^4.3.2"
             },
             "replace": {
                 "ezsystems/ezplatform-http-cache": "*",
@@ -14267,10 +14267,10 @@
             ],
             "description": "HTTP cache handling for Ibexa DXP.",
             "support": {
-                "source": "https://github.com/se7enxweb/http-cache/tree/v5.0.11.1"
+                "source": "https://github.com/se7enxweb/http-cache/tree/v5.0.11.3"
             },
-            "time": "2026-12-19T12:27:57+00:00",
-            "published-time": "2026-12-19T15:43:28+00:00"
+            "time": "2026-12-30T16:57:29+00:00",
+            "published-time": "2026-12-30T16:58:40+00:00"
         },
         {
             "name": "se7enxweb/i18n",
@@ -14782,16 +14782,16 @@
         },
         {
             "name": "se7enxweb/legacy-bridge",
-            "version": "v5.0.15",
+            "version": "v5.0.18",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/LegacyBridge.git",
-                "reference": "0d8b37a93f23d10856eebe670705b05dfbfa60de"
+                "reference": "11d22240fd44af20954cef14682609ebbf7f26fe"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/LegacyBridge/zipball/0d8b37a93f23d10856eebe670705b05dfbfa60de",
-                "reference": "0d8b37a93f23d10856eebe670705b05dfbfa60de",
+                "url": "https://api.github.com/repos/se7enxweb/LegacyBridge/zipball/11d22240fd44af20954cef14682609ebbf7f26fe",
+                "reference": "11d22240fd44af20954cef14682609ebbf7f26fe",
                 "shasum": ""
             },
             "require": {
@@ -14840,7 +14840,7 @@
             ],
             "description": "eZ Publish Legacy bridge for Ibexa 5.x / Symfony 7 — PHP 8.3+",
             "support": {
-                "source": "https://github.com/se7enxweb/LegacyBridge/tree/v5.0.15"
+                "source": "https://github.com/se7enxweb/LegacyBridge/tree/v5.0.18"
             },
             "funding": [
                 {
@@ -14868,8 +14868,8 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2026-12-18T09:06:29+00:00",
-            "published-time": "2026-12-18T10:13:07+00:00"
+            "time": "2026-12-30T02:32:57+00:00",
+            "published-time": "2026-12-30T02:33:09+00:00"
         },
         {
             "name": "se7enxweb/messenger",
@@ -15966,16 +15966,16 @@
         },
         {
             "name": "se7enxweb/sevenx-themes-media",
-            "version": "v1.5.105",
+            "version": "v1.5.108",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/sevenx_themes_media.git",
-                "reference": "078cca8ede193cf8a0394e6e839485ac2fa85d1f"
+                "reference": "49132c4e70bed5397fe056f6d2a8cb21b21c1ba4"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/sevenx_themes_media/zipball/078cca8ede193cf8a0394e6e839485ac2fa85d1f",
-                "reference": "078cca8ede193cf8a0394e6e839485ac2fa85d1f",
+                "url": "https://api.github.com/repos/se7enxweb/sevenx_themes_media/zipball/49132c4e70bed5397fe056f6d2a8cb21b21c1ba4",
+                "reference": "49132c4e70bed5397fe056f6d2a8cb21b21c1ba4",
                 "shasum": ""
             },
             "require": {
@@ -16018,7 +16018,7 @@
             ],
             "support": {
                 "issues": "https://github.com/se7enxweb/sevenx_themes_media/issues",
-                "source": "https://github.com/se7enxweb/sevenx_themes_media/tree/v1.5.105"
+                "source": "https://github.com/se7enxweb/sevenx_themes_media/tree/v1.5.108"
             },
             "funding": [
                 {
@@ -16046,8 +16046,8 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2026-12-16T00:35:18+00:00",
-            "published-time": "2026-12-16T00:39:23+00:00"
+            "time": "2026-12-28T12:51:30+00:00",
+            "published-time": "2026-12-28T12:53:32+00:00"
         },
         {
             "name": "se7enxweb/sevenx-themes-react",
@@ -20333,16 +20333,16 @@
         },
         {
             "name": "toflar/psr6-symfony-http-cache-store",
-            "version": "4.3.1",
+            "version": "4.3.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Toflar/psr6-symfony-http-cache-store.git",
-                "reference": "2e4d32b874ee32a9ee40261a236962287a9db1a4"
+                "reference": "3a03f274d21e8cdff2bd0df8c36103e3b9bb44bc"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Toflar/psr6-symfony-http-cache-store/zipball/2e4d32b874ee32a9ee40261a236962287a9db1a4",
-                "reference": "2e4d32b874ee32a9ee40261a236962287a9db1a4",
+                "url": "https://api.github.com/repos/Toflar/psr6-symfony-http-cache-store/zipball/3a03f274d21e8cdff2bd0df8c36103e3b9bb44bc",
+                "reference": "3a03f274d21e8cdff2bd0df8c36103e3b9bb44bc",
                 "shasum": ""
             },
             "require": {
@@ -20375,10 +20375,10 @@
             "description": "An alternative store implementation for Symfony's HttpCache reverse proxy that supports auto-pruning of expired entries and cache invalidation by tags.",
             "support": {
                 "issues": "https://github.com/Toflar/psr6-symfony-http-cache-store/issues",
-                "source": "https://github.com/Toflar/psr6-symfony-http-cache-store/tree/4.3.1"
+                "source": "https://github.com/Toflar/psr6-symfony-http-cache-store/tree/4.3.2"
             },
-            "time": "2026-11-12T10:32:20+00:00",
-            "published-time": "2026-11-12T10:32:49+00:00"
+            "time": "2026-12-30T10:34:33+00:00",
+            "published-time": "2026-12-30T10:36:48+00:00"
         },
         {
             "name": "twig/cssinliner-extra",
