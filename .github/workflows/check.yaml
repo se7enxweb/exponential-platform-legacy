@@ -12,12 +12,14 @@ jobs:
     move:
         name: 4.6 to 5 and 6, ${{ matrix.name }}
         runs-on: ubuntu-latest
-        timeout-minutes: 90
+        timeout-minutes: 150
         strategy:
             fail-fast: false
             matrix:
                 include:
                     - {name: mysql, db: mysql, sv: 8.4.0}
+                    - {name: maria, db: mysql, sv: 11.4.8-MariaDB}
+                    - {name: pgsql, db: pgsql, sv: '16'}
         steps:
             - uses: actions/checkout@v4
             - uses: shivammathur/setup-php@v2
