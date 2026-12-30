@@ -130,7 +130,7 @@ The detailed sections below expand each step.
   creates the `nglayouts_*` tables. The legacy layouts extensions (`explayouts`) are installed as well.
   Its bundles are listed in `config/bundles.php` and its routes in `config/routes/netgen_*.php`; they take
   effect as soon as the packages are installed.
-- Required extensions: `gd` or `imagick`, `curl`, `json`, `pdo_mysql` or `pdo_pgsql` or `pdo_sqlite`, `xsl`, `xml`, `intl`, `mbstring`, `opcache`, `ctype`, `iconv`
+- Required extensions: `gd` or `imagick`, `curl`, `json`, `pdo_mysql` or `pdo_pgsql` or `pdo_sqlite`, `xsl`, `xml`, `intl`, `mbstring`, `opcache`, `ctype`, `iconv`, `sockets`
 - For SQLite: `pdo_sqlite` + `sqlite3` PHP extensions (usually bundled with PHP; verify with `php -m | grep -i sqlite`)
 - `memory_limit` ≥ 256M (512M recommended) — set in `php.ini` or `.htaccess`; restart the web server after changes
 - `date.timezone` must be set in `php.ini` — see https://php.net/manual/en/timezones.php
