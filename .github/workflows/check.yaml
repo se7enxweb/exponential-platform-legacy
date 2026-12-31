@@ -52,7 +52,7 @@ jobs:
             - name: Pages
               run: |
                   cd p; echo '<?php $f=__DIR__."/public".parse_url($_SERVER["REQUEST_URI"],PHP_URL_PATH); if(is_file($f)) return false; $_SERVER["SCRIPT_FILENAME"]=__DIR__."/public/index.php"; $_SERVER["SCRIPT_NAME"]="/index.php"; require $_SERVER["SCRIPT_FILENAME"];' > router.php
-                  php -S 127.0.0.1:8000 -t public router.php > server.txt 2>&1 & sleep 3; cd p; bad=0
+                  php -S 127.0.0.1:8000 -t public router.php > server.txt 2>&1 & sleep 3; bad=0
                   for page in / /admin/login; do
                       code=$(curl -sL -o page.html -w '%{http_code}' http://127.0.0.1:8000$page); echo "$page $code"
                       [ "$code" = 200 ] || { bad=1; grep -oE "<title>.*</title>" page.html; tail -5 server.txt; }
@@ -77,7 +77,7 @@ jobs:
                   composer require --no-update se7enxweb/exponential-platform-dxp-core:6.0.0.1 se7enxweb/content-forms:6.0.0.1 se7enxweb/design-engine:6.0.0.1 se7enxweb/rest:6.0.0.1 se7enxweb/search:6.0.0.1 se7enxweb/twig-components:6.0.0.1 se7enxweb/user:6.0.0.1 se7enxweb/design-system-twig:6.0.0.2
                   composer update --no-progress
                   composer show | grep -E "^se7enxweb/"
-                  npm install --no-save --no-audit --no-fund @typescript-eslint/typescript-estree typescript@5 2>&1 | tail -3
+                  cd vendor; echo '{}' > package.json; npm install --no-save --no-audit --no-fund @typescript-eslint/typescript-estree typescript@5 2>&1 | tail -3
             - if: '!cancelled()'
               run: composer test-unit
             - if: '!cancelled()'
