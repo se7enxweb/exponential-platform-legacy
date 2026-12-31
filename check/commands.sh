@@ -8,11 +8,13 @@ composer install --no-scripts --no-progress > /out/install 2>&1 || { tail -30 /o
 get() { git clone -q --depth 1 -b "$2" "https://github.com/se7enxweb/$1.git" "/s/$1-$2" || exit 1; git -C "/s/$1-$2" log -1 --format="$1 $2 %H"; mv "vendor/se7enxweb/$3" "/s/$3-before-$2"; cp -r "/s/$1-$2" "vendor/se7enxweb/$3"; }
 names='netgen-search-extra:index-pages exponential:legacy:script ezpublish:legacy:script exponential:legacy:install-extensions ezpublish:legacybundles:install_extensions exponential:legacy:configure ezpublish:configure exponential:legacy:init ezpublish:legacy:init exponential:legacy:symlink ezpublish:legacy:symlink exponential:legacy:assets-install ezpublish:legacy:assets_install'
 look() { o=/out/$1; mkdir -p $o; rm -rf var/cache/prod; php bin/console cache:clear > $o/clear.log 2>&1 || { tail -20 $o/clear.log; exit 1; }
-    php -d auto_prepend_file=$H/created.php bin/console list --format=json > $o/list.json 2> $o/loaded; grep LOADED $o/loaded
-    php bin/console list --raw > $o/list.txt; php bin/console list > $o/list-human.txt; wc -l < $o/list.txt
-    for c in $names; do php bin/console help $c > "$o/help-${c//:/_}" 2>&1; echo "exit $?" >> "$o/help-${c//:/_}"; done
-    php bin/console exponential:legacy:script bin/php/ezcache.php --list-ids --unknown-option > $o/run-script 2>&1; echo "exit $?" >> $o/run-script
-    php bin/console exponential:legacy:script > $o/run-noarg 2>&1; echo "exit $?" >> $o/run-noarg; rm $o/clear.log $o/loaded; }
+    php -d auto_prepend_file=$H/created.php bin/console list --raw > /dev/null 2> $o/loaded; echo "list: $(grep LOADED $o/loaded)"
+    php -d auto_prepend_file=$H/created.php bin/console about > /dev/null 2> $o/loaded; echo "about: $(grep LOADED $o/loaded)"
+    php bin/console list --format=json > $o/list.json 2> /dev/null
+    php bin/console list --raw > $o/list.txt 2> /dev/null; php bin/console list > $o/list-human.txt 2> /dev/null; wc -l < $o/list.txt
+    for c in $names; do php bin/console help $c > "$o/help-${c//:/_}" 2> /dev/null; echo "exit $?" >> "$o/help-${c//:/_}"; done
+    php bin/console exponential:legacy:script bin/php/ezcache.php --list-ids --unknown-option 2>&1 > $o/run-script | sed -E "s/^[0-9:]{8} //" | grep -v "User Deprecated" > $o/run-script.err; echo "exit ${PIPESTATUS[0]}" >> $o/run-script
+    php bin/console exponential:legacy:script 2>&1 > $o/run-noarg | sed -E "s/^[0-9:]{8} //" | grep -v "User Deprecated" > $o/run-noarg.err; echo "exit ${PIPESTATUS[0]}" >> $o/run-noarg; rm $o/clear.log $o/loaded; }
 get LegacyBridge 6.x legacy-bridge; get ibexa-search-extra ibexa6 ibexa-search-extra
 echo "== before"; look before
 get LegacyBridge commands-created-on-demand legacy-bridge; get ibexa-search-extra command-created-on-demand ibexa-search-extra
