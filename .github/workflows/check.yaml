@@ -13,13 +13,13 @@ jobs:
     entry:
         name: ${{ matrix.project }} ${{ matrix.tag }} ${{ matrix.mode }}
         runs-on: ubuntu-latest
-        timeout-minutes: 45
+        timeout-minutes: 90
         strategy:
             fail-fast: false
             matrix:
                 include:
-                    - {project: exponential-platform-legacy, tag: v5.0.3.11, next: v5.0.3.16, php: 8.4, mode: put-back, last: v5.0.3.16}
-                    - {project: exponential-platform-nexus, tag: v1.2.0.8, next: v1.2.0.17, php: 8.3, mode: put-back, last: v1.2.0.17}
+                    - {project: exponential-platform-legacy, tag: v5.0.3.11, next: v5.0.3.16, php: 8.4, node: 24, mode: put-back, last: v5.0.3.16}
+                    - {project: exponential-platform-nexus, tag: v1.2.0.8, next: v1.2.0.17, php: 8.3, node: 18, mode: put-back, last: v1.2.0.17}
         steps:
             - uses: actions/checkout@v4
             - uses: shivammathur/setup-php@v2
@@ -29,6 +29,8 @@ jobs:
                   extensions: gd, curl, intl, xsl, xml, mbstring, ctype, iconv, zip, sodium, pdo_mysql, mysqli, pdo_sqlite, sqlite3
                   ini-values: memory_limit=-1, date.timezone=UTC
                   tools: composer:v2
+            - uses: actions/setup-node@v4
+              with: {node-version: '${{ matrix.node }}'}
             - name: Update with the composer.json of the next version
               run: |
                   composer config -g github-oauth.github.com "${{ github.token }}"
