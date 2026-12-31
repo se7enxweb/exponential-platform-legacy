@@ -13,21 +13,23 @@ jobs:
               with: {path: chk}
             - uses: actions/checkout@v4
               with: {repository: se7enxweb/ibexa-search-extra, ref: ibexa6, path: p}
+            - uses: actions/checkout@v4
+              with: {repository: se7enxweb/core, ref: v6.0.0.8, path: c}
             - uses: actions/setup-java@v4
               with: {distribution: temurin, java-version: 21}
             - uses: shivammathur/setup-php@v2
               with: {php-version: '8.5', extensions: pdo_sqlite}
-            - name: Install with test-core
+            - name: Install the package that starts Solr
               working-directory: p
               run: |
                   composer config -g github-oauth.github.com "${{ github.token }}"
-                  composer config allow-plugins.symfony/runtime false
-                  env -u COMPOSER_NO_AUDIT composer require --dev --prefer-dist --no-progress 'se7enxweb/test-core:^6.0.0.1'
-                  composer show | grep -E 'dxp-core|test-core|se7enxweb/solr'
+                  env -u COMPOSER_NO_AUDIT composer update --prefer-dist --no-progress
+                  composer show | grep -E 'dxp-core|se7enxweb/solr'
                   mkdir -p __solr/10.0.0; set -o pipefail
                   docker run --rm --user root --entrypoint tar "solr:10.0.0@sha256:84e1b33218ec22baf4c756740d1853644f93c5625501bbee68262aa07373f2c0" -C /opt/solr -c . | tar -x -C __solr/10.0.0 --no-same-owner
             - working-directory: p
               run: ./bin/init_solr.sh
               env: {SOLR_VERSION: '10.0.0'}
-            - working-directory: p
-              run: cp ../chk/check/three.xml . && CORES_SETUP=shared vendor/bin/phpunit --bootstrap tests/bootstrap.php -c three.xml --testdox
+            - working-directory: c
+              env: {COMPOSER_ROOT_VERSION: 6.0.0.8}
+              run: bash ../chk/check/core.sh
