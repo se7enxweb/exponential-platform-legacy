@@ -13,6 +13,9 @@ composer show --no-ansi 2>/dev/null > /out/show2.txt
 diff <(grep se7enxweb/ /out/show1.txt | awk '{print $1,$2}') <(grep se7enxweb/ /out/show2.txt | awk '{print $1,$2}')
 grep -E 'Unconfiguring' /out/update.txt
 echo "--- bundles.php"; diff /out/bundles1.php config/bundles.php
+git clone -q https://github.com/se7enxweb/user.git /tmp/user && git -C /tmp/user checkout -q 424de238739dea93a82c13843b65c7cabff3af9c || exit 1
+echo "--- published files of the user package that differ from the corrected ones"; diff -rq vendor/se7enxweb/user/src /tmp/user/src
+rm -rf vendor/se7enxweb/user/src; cp -r /tmp/user/src vendor/se7enxweb/user/src
 cp -r var/cache/prod /out/prod-old
 echo "1. As it is after the update"; say 1-as-is
 if ! grep -q 'JMSTranslationBundle::class' config/bundles.php; then sed -i "s#^];#    JMS\\\\TranslationBundle\\\\JMSTranslationBundle::class => ['all' => true],\n];#" config/bundles.php; fi
