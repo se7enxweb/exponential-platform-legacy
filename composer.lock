@@ -8937,16 +8937,16 @@
         },
         {
             "name": "se7enxweb/doctrine-schema",
-            "version": "v6.0.0.5",
+            "version": "v6.0.0.6",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/doctrine-schema.git",
-                "reference": "da07d89ce97b87dcb252a7df31cb63abffe70f88"
+                "reference": "156e36bb9cd97c3b1d2c8923405522fdcc13e6f5"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/doctrine-schema/zipball/da07d89ce97b87dcb252a7df31cb63abffe70f88",
-                "reference": "da07d89ce97b87dcb252a7df31cb63abffe70f88",
+                "url": "https://api.github.com/repos/se7enxweb/doctrine-schema/zipball/156e36bb9cd97c3b1d2c8923405522fdcc13e6f5",
+                "reference": "156e36bb9cd97c3b1d2c8923405522fdcc13e6f5",
                 "shasum": ""
             },
             "require": {
@@ -9003,10 +9003,10 @@
             "description": "Abstraction layer, on top of Doctrine, for cross-DBMS schema import",
             "homepage": "",
             "support": {
-                "source": "https://github.com/se7enxweb/doctrine-schema/tree/v6.0.0.5"
+                "source": "https://github.com/se7enxweb/doctrine-schema/tree/v6.0.0.6"
             },
-            "time": "2026-12-31T05:20:40+00:00",
-            "published-time": "2026-12-31T11:34:34+00:00"
+            "time": "2026-12-31T15:16:00+00:00",
+            "published-time": "2026-12-31T15:35:22+00:00"
         },
         {
             "name": "se7enxweb/enhanced-selection-bundle",
