@@ -1,0 +1,36 @@
+name: Way out for user v6.0.0.2
+on: push
+concurrency:
+    group: user-way-out
+    cancel-in-progress: true
+permissions:
+    contents: read
+env:
+    COMPOSER_NO_INTERACTION: 1
+    COMPOSER_MEMORY_LIMIT: -1
+jobs:
+    order:
+        name: Nexus ${{ matrix.tag }}, ${{ matrix.case }}
+        runs-on: ubuntu-latest
+        timeout-minutes: 60
+        strategy:
+            fail-fast: false
+            matrix:
+                tag: [v6.0.0.3, v6.0.0.4]
+                case: [partial, complete]
+        steps:
+            - uses: actions/checkout@v4
+            - uses: shivammathur/setup-php@v2
+              with:
+                  php-version: '8.4'
+                  coverage: none
+                  extensions: gd, curl, intl, xsl, xml, mbstring, ctype, iconv, zip, sodium, pdo_mysql, mysqli, pdo_sqlite, sqlite3
+                  ini-values: memory_limit=-1, date.timezone=UTC
+                  tools: composer:v2
+            - run: |
+                  composer config -g github-oauth.github.com "${{ github.token }}"
+                  sudo mkdir -p /sites /out; sudo chown "$USER" /sites /out
+                  env -u COMPOSER_NO_AUDIT bash check/order.sh ${{ matrix.tag }} ${{ matrix.case }}
+            - uses: actions/upload-artifact@v4
+              if: always()
+              with: {name: 'out-${{ matrix.tag }}-${{ matrix.case }}', path: /out}
