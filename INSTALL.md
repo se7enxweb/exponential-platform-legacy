@@ -643,7 +643,12 @@ FLUSH PRIVILEGES;
 ```bash
 # PostgreSQL
 psql -U postgres -c "CREATE DATABASE exponential ENCODING 'UTF8';"
+psql -U postgres -d exponential -c "CREATE EXTENSION IF NOT EXISTS pgcrypto;"
 ```
+
+On PostgreSQL, Exponential needs the extension `pgcrypto`. Without it, publishing and creating content in Exponential
+fails. The second command creates it, once per database. The owner of the database may run it, or a user with the right
+`CREATE` on it. If the server does not know the extension, install its contrib package first.
 
 ### Import schema and demo data
 
@@ -1438,6 +1443,10 @@ php bin/console ezpublish:legacy:script bin/php/ezpgenerateautoloads.php --exten
 ---
 
 ## 18. Updating the Codebase
+
+> **PostgreSQL:** if your site was installed without the extension `pgcrypto`, run
+> `CREATE EXTENSION IF NOT EXISTS pgcrypto;` once in its database, as the owner of the database. Publishing and creating
+> content in Exponential needs it. Running the command again does no harm.
 
 ### Pull latest code and rebuild
 
