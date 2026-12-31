@@ -1704,6 +1704,42 @@ php bin/console exponential:reindex   # if content model schema may have changed
 > git add composer.lock && git commit -m "chore(deps): composer update $(date +%Y-%m-%d)"
 > ```
 
+### If the console stops after an update
+
+Two things can stop every command, `cache:clear` included.
+
+**1. The container from before the update.** In production, the console starts with the container that was built before
+the update. It can call a new class with the old arguments. The message then names a class and an argument:
+
+```
+AuditUserDatabaseCommand::__construct(): Argument #3 ($gateway) must be of type …
+```
+
+Move the old container away. The next command builds a new one:
+
+```bash
+mv var/cache/prod var/cache/prod.old
+php bin/console cache:clear --env=prod
+```
+
+Then reload PHP (PHP-FPM, Apache or Exponential Velocity), because a running PHP keeps the old code.
+
+**2. A missing line in `config/bundles.php`.** Since core v6.0.0.7, the package `se7enxweb/jms-translation-bundle` takes
+the place of `ibexa/jms-translation-bundle`. While Composer exchanges the two, Symfony Flex can remove the bundle's line.
+The message is:
+
+```
+There is no extension able to load the configuration for "jms_translation"
+```
+
+Put the line back, then move the container away as above:
+
+```php
+JMS\TranslationBundle\JMSTranslationBundle::class => ['all' => true],
+```
+
+Deutsch: [doc/ger-de/console-after-update.md](doc/ger-de/console-after-update.md).
+
 ### Update Node packages
 
 ```bash
