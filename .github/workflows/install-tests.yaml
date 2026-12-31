@@ -58,6 +58,9 @@ jobs:
                   php -r 'echo "PHP_VERSION=", PHP_VERSION, PHP_EOL;'
                   composer --version
 
+            - name: The script that links the settings of the project
+              run: php package/tests/LegacyLinks/install_legacy_links.php
+
             - uses: actions/setup-node@v4
               with:
                   node-version: '24'
