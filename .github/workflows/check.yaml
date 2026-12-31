@@ -1,0 +1,41 @@
+name: Deleting a content with a large subtree
+on: push
+permissions:
+    contents: read
+jobs:
+    solr:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 30
+        env:
+            COMPOSER_NO_INTERACTION: 1
+        steps:
+            - uses: actions/checkout@v4
+              with: {path: chk}
+            - uses: actions/checkout@v4
+              with: {repository: se7enxweb/ibexa-search-extra, ref: ibexa6, path: p}
+            - uses: actions/setup-java@v4
+              with: {distribution: temurin, java-version: 21}
+            - uses: shivammathur/setup-php@v2
+              with: {php-version: '8.5', extensions: pdo_sqlite}
+            - name: Install
+              working-directory: p
+              run: |
+                  composer config -g github-oauth.github.com "${{ github.token }}"
+                  composer config allow-plugins.symfony/runtime false
+                  env -u COMPOSER_NO_AUDIT composer require --dev --prefer-dist --no-progress 'league/flysystem-memory:^3.0'
+                  composer show | grep -E 'dxp-core|test-core|se7enxweb/solr'
+                  mkdir -p __solr/10.0.0; set -o pipefail
+                  docker run --rm --user root --entrypoint tar "solr:10.0.0@sha256:84e1b33218ec22baf4c756740d1853644f93c5625501bbee68262aa07373f2c0" -C /opt/solr -c . | tar -x -C __solr/10.0.0 --no-same-owner
+            - working-directory: p
+              run: ./bin/init_solr.sh
+              env: {SOLR_VERSION: '10.0.0'}
+            - working-directory: p
+              run: |
+                  cp ../chk/check/one.xml .; export CORES_SETUP=shared; C=vendor/se7enxweb/exponential-platform-dxp-core
+                  run() { echo "== $1"; setupFactory="$2" vendor/bin/phpunit --bootstrap tests/bootstrap.php -c one.xml --testdox --filter 'testDeletingAContentDeletesItsLargeSubtree|testALarge|LargeSubtree|LargeTrash' 2>&1 | grep -vE '^\s*$' | tail -30; }
+                  cp $C/src/lib/Persistence/Cache/ContentHandler.php /tmp/released.php
+                  all() { run "$1: built-in search" 'Ibexa\Contracts\Core\Test\Repository\SetupFactory\Legacy'; run "$1: Solr package alone" 'Ibexa\Tests\Solr\SetupFactory\LegacySetupFactory'; run "$1: Solr and this package" 'Netgen\IbexaSearchExtra\Tests\Integration\SetupFactory\RegressionSolr'; }
+                  all 'core as released'
+                  curl -sfL https://raw.githubusercontent.com/se7enxweb/core/21d3f483e/src/lib/Persistence/Cache/ContentHandler.php -o $C/src/lib/Persistence/Cache/ContentHandler.php || exit 1
+                  diff /tmp/released.php $C/src/lib/Persistence/Cache/ContentHandler.php
+                  all 'with the corrected cache of core 6.x'

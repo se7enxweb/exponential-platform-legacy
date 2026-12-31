@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Overridden from ibexa/core, needs to be synchronized with it -->
+<!-- See: vendor/se7enxweb/exponential-platform-dxp-core/phpunit-integration-legacy-solr.xml -->
+<phpunit
+        xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/11.5/phpunit.xsd"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        backupGlobals="false"
+        bootstrap="tests/bootstrap.php"
+        processIsolation="false"
+        beStrictAboutTestsThatDoNotTestAnything="false"
+        colors="true"
+        failOnWarning="true"
+>
+    <source>
+        <include>
+            <directory suffix=".php">tests/integration</directory>
+        </include>
+    </source>
+    <php>
+        <env name="setupFactory" value="Netgen\IbexaSearchExtra\Tests\Integration\SetupFactory\RegressionSolr"/>
+        <env name="backendVersion" value="5"/>
+        <env name="fixtureDir" value="Solr"/>
+        <env name="solrServer" value="http://localhost:8983/"/>
+        <env name="CORES_SETUP" value="dedicated"/>
+        <env name="SYMFONY_DEPRECATIONS_HELPER" value="disabled"/>
+        <ini name="error_reporting" value="-1"/>
+        <env name="DATABASE_URL" value="sqlite://:memory:"/>
+        <env name="KERNEL_CLASS" value="Ibexa\Contracts\Solr\Test\IbexaSolrTestKernel"/>
+        <env name="SEARCH_ENGINE" value="solr"/>
+    </php>
+    <testsuites>
+        <!-- Search service is used all over the place, so we must run the entire integration test suite -->
+        <testsuite name="integration_repository">
+            <file>vendor/se7enxweb/exponential-platform-dxp-core/tests/integration/Core/Repository/TrashServiceTest.php</file>
+        </testsuite>
+    </testsuites>
+</phpunit>
