@@ -14,6 +14,7 @@
 declare(strict_types=1);
 
 use App\Kernel;
+use Ibexa\Contracts\Core\Repository\Exceptions\ContentFieldValidationException;
 use Ibexa\Contracts\Core\Repository\Repository;
 use Symfony\Component\Dotenv\Dotenv;
 
@@ -40,13 +41,29 @@ $kernel = new Kernel((string) $_SERVER['APP_ENV'], false);
 $kernel->boot();
 /** @var Repository $repository */
 $repository = $kernel->getContainer()->get('ezpublish.api.repository');
-$repository->sudo(static function (Repository $repository) use ($login, $password): void {
-    $userService = $repository->getUserService();
-    $struct = $userService->newUserCreateStruct($login, $login . '@example.com', $password, 'eng-GB');
-    $struct->setField('first_name', 'Sign-in');
-    $struct->setField('last_name', 'Check');
-    $groups = $userService->loadUserGroupsOfUser($userService->loadUserByLogin('admin'));
-    $userService->createUser($struct, is_array($groups) ? $groups : iterator_to_array($groups));
+try {
+    $repository->sudo(static function (Repository $repository) use ($login, $password): void {
+        $userService = $repository->getUserService();
+        $struct = $userService->newUserCreateStruct($login, $login . '@example.com', $password, 'eng-GB');
+        $struct->setField('first_name', 'Sign-in');
+        $struct->setField('last_name', 'Check');
+        $groups = $userService->loadUserGroupsOfUser($userService->loadUserByLogin('admin'));
+        $userService->createUser($struct, is_array($groups) ? $groups : iterator_to_array($groups));
+    });
+} catch (Throwable $e) {
+    // Without this the error handler of Exponential prints one general sentence only.
+    $reason = $e::class . ': ' . $e->getMessage();
+    if ($e instanceof ContentFieldValidationException) {
+        $reason .= ' ' . json_encode($e->getFieldErrors(), JSON_PARTIAL_OUTPUT_ON_ERROR);
+    }
+    $check(false, 'the Platform creates the user', $reason);
+    exit(1);
+}
+
+// Errors from here on are shown as well.
+set_exception_handler(static function (Throwable $e): void {
+    echo 'FAIL sign-in: ', $e::class, ': ', $e->getMessage(), "\n";
+    exit(1);
 });
 
 /** A browser of its own for every sign-in, so that no session is shared. */
