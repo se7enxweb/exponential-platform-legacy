@@ -17,8 +17,9 @@ install(){ q $2 create; use $1 $2; $C exponential:install --no-interaction expon
 migrate(){ $C ibexa:doctrine:migrations:migrate --no-interaction > /out/migrate-$W-$N.txt 2>&1; c=$?; want "$1" "^0$" "$c"; [ $c = 0 ] || grep -vi deprec /out/migrate-$W-$N.txt | tail -25; }
 page(){ for f in view-table page; do \cp /s/$f.php ezpublish_legacy/var/; $C --siteaccess=legacy_admin ezpublish:legacy:script var/$f.php > /out/$f-$W-$N.txt 2>&1; done; grep -E "^LEGACY bookmark" /out/page-$W-$N.txt || grep -vi deprec /out/page-$W-$N.txt | tail -3; }
 list(){ php -r 'require "vendor/autoload.php"; (new Symfony\Component\Dotenv\Dotenv())->bootEnv(".env"); require "/s/list.php";' 2>&1 | grep -E "PLATFORM|rror|xception" | head -3; }
-swap(){ cd /sites/$1; mkdir -p /out; composer config repositories.changed "{\"type\":\"path\",\"url\":\"/src/core$1\",\"options\":{\"symlink\":false,\"versions\":{\"se7enxweb/exponential-platform-dxp-core\":\"$2\"}}}"
+swap(){ cd /sites/$1; mkdir -p /out; \cp config/bundles.php /out/bundles-$1-before.php; composer config repositories.changed "{\"type\":\"path\",\"url\":\"/src/core$1\",\"options\":{\"symlink\":false,\"versions\":{\"se7enxweb/exponential-platform-dxp-core\":\"$2\"}}}"
     composer update se7enxweb/exponential-platform-dxp-core -W --no-scripts --no-progress > /out/swap-$1.txt 2>&1 || tail -30 /out/swap-$1.txt
+    \cp config/bundles.php /out/bundles-$1-after.php; diff /out/bundles-$1-before.php /out/bundles-$1-after.php; \cp /out/bundles-$1-before.php config/bundles.php
     want "line $1: the change is installed" yes "$([ -e vendor/se7enxweb/exponential-platform-dxp-core/src/bundle/RepositoryInstaller/Migration/BookmarkLocationForeignKeyTrait.php ] && echo yes)"
     printf 'ibexa:\n    orm:\n        hide_platform_tables: true\n' > config/packages/zz_hide.yaml
     # A filter of the project that hides the bookmarks, not together with MariaDB, to see the setting alone
