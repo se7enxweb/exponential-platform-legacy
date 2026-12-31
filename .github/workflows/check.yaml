@@ -37,5 +37,5 @@ jobs:
                   all() { run "$1: built-in search" 'Ibexa\Contracts\Core\Test\Repository\SetupFactory\Legacy'; run "$1: Solr package alone" 'Ibexa\Tests\Solr\SetupFactory\LegacySetupFactory'; run "$1: Solr and this package" 'Netgen\IbexaSearchExtra\Tests\Integration\SetupFactory\RegressionSolr'; }
                   all 'core as released'
                   curl -sfL https://raw.githubusercontent.com/se7enxweb/core/21d3f483e/src/lib/Persistence/Cache/ContentHandler.php -o $C/src/lib/Persistence/Cache/ContentHandler.php || exit 1
-                  diff /tmp/released.php $C/src/lib/Persistence/Cache/ContentHandler.php
+                  diff /tmp/released.php $C/src/lib/Persistence/Cache/ContentHandler.php || true
                   all 'with the corrected cache of core 6.x'
