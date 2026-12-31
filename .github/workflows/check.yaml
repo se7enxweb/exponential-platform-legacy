@@ -9,7 +9,6 @@ env:
     COMPOSER_NO_INTERACTION: 1
     COMPOSER_MEMORY_LIMIT: -1
     EXP_WITHOUT_NETGEN_LAYOUTS: 1
-    COMPOSER_NO_SECURITY_BLOCKING: 1
 jobs:
     hidden:
         name: ${{ matrix.db }}
