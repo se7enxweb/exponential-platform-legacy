@@ -1,0 +1,22 @@
+name: Update commands on the locks of the lines
+on: push
+permissions:
+    contents: read
+env:
+    COMPOSER_NO_INTERACTION: 1
+jobs:
+    resolve:
+        name: Composer ${{ matrix.composer }}
+        runs-on: ubuntu-latest
+        timeout-minutes: 90
+        strategy:
+            fail-fast: false
+            matrix:
+                composer: ['2.11.4', '2.8.12']
+        steps:
+            - uses: actions/checkout@v4
+            - uses: shivammathur/setup-php@v2
+              with: {php-version: '8.4', coverage: none, ini-values: memory_limit=-1, tools: 'composer:${{ matrix.composer }}'}
+            - run: |
+                  composer config -g github-oauth.github.com "${{ github.token }}"
+                  env -u COMPOSER_NO_AUDIT python3 check/resolve.py
