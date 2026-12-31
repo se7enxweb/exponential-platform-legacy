@@ -1,0 +1,237 @@
+name: Install tests
+
+# Creates a project from this skeleton the way the README does
+# (composer create-project), installs it with the project's own install
+# command on SQLite, MariaDB and PostgreSQL, serves it with PHP's built-in server and
+# checks that the front page and the admin login page answer HTTP 200 and
+# that the administrator can sign in (Chromium). Runs on every supported PHP version;
+# no job is allowed to fail except the one on the PHP 8.7 nightly build.
+
+on:
+    pull_request:
+    push:
+        branches:
+            - "5.x"
+            - main
+            - '4.6'
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+concurrency:
+    group: install-tests-${{ github.ref }}
+    cancel-in-progress: true
+
+env:
+    COMPOSER_NO_INTERACTION: 1
+    COMPOSER_MEMORY_LIMIT: -1
+
+jobs:
+    install:
+        name: PHP ${{ matrix.php }}, ${{ matrix.database }}
+        runs-on: ubuntu-latest
+        timeout-minutes: 60
+        continue-on-error: ${{ matrix.nightly == true }}
+        strategy:
+            fail-fast: false
+            matrix:
+                php: ['8.3', '8.4', '8.5', '8.6']
+                database: [sqlite, mariadb, postgresql]
+                # PHP 8.7 is not released: one job on its nightly build, allowed to fail.
+                include:
+                    - php: '8.7'
+                      database: sqlite
+                      nightly: true
+        steps:
+            - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+              with:
+                  path: package
+
+            - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+              with:
+                  repository: se7enxweb/gh-workflows
+                  ref: main
+                  path: .gh-workflows
+                  sparse-checkout: actions/exponential-browser-tests
+
+            - name: Setup PHP
+              uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
+              with:
+                  php-version: ${{ matrix.php }}
+                  coverage: none
+                  extensions: gd, intl, xsl, pdo_sqlite, sqlite3, pdo_mysql, pdo_pgsql, pgsql, curl, mbstring, zip, sodium
+                  ini-values: memory_limit=-1
+                  tools: composer:v2
+
+            - name: PHP version
+              run: |
+                  php -v
+                  php -r 'echo "PHP_VERSION=", PHP_VERSION, PHP_EOL;'
+                  composer --version
+
+            - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+              with:
+                  node-version: '24'
+
+            # Third-party packages do not list PHP 8.7 yet: the nightly job ignores the upper bound of
+            # their PHP requirement (only that; security blocking and the lower bounds stay).
+            - name: PHP 8.7 nightly ignores the upper PHP bound of dependencies
+              if: matrix.nightly == true
+              run: echo 'COMPOSER_IGNORE_PLATFORM_REQ=php+' >> "$GITHUB_ENV"
+
+            - name: Composer authentication
+              run: composer config -g github-oauth.github.com "${{ github.token }}"
+
+            - name: Start MariaDB
+              if: matrix.database == 'mariadb'
+              run: |
+                  docker run -d --name exponential-db -p 3306:3306 \
+                      -e MARIADB_ROOT_PASSWORD=root -e MARIADB_DATABASE=exponential mariadb:11.4 \
+                      --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_520_ci
+                  # The image first runs a temporary server without networking to set the
+                  # root password; only the final server answers over TCP with it.
+                  for i in $(seq 1 90); do
+                      docker exec exponential-db mariadb -h127.0.0.1 -uroot -proot -e 'SELECT 1' >/dev/null 2>&1 && break
+                      sleep 2
+                  done
+                  docker exec exponential-db mariadb -h127.0.0.1 -uroot -proot -e 'SELECT VERSION()'
+
+            - name: Start PostgreSQL
+              if: matrix.database == 'postgresql'
+              run: |
+                  docker run -d --name exponential-db -p 5432:5432 -e POSTGRES_USER=exponential \
+                      -e POSTGRES_PASSWORD=exponential -e POSTGRES_DB=exponential postgres:17
+                  for i in $(seq 1 60); do
+                      docker exec exponential-db psql -h127.0.0.1 -Uexponential -c 'SELECT 1' exponential >/dev/null 2>&1 && break
+                      sleep 2
+                  done
+                  docker exec exponential-db psql -h127.0.0.1 -Uexponential -tc 'SELECT version()' exponential
+
+            - name: Fill the Flex recipe cache
+              # Flex falls back to this copy when raw.githubusercontent.com does not answer.
+              run: |
+                  bash .gh-workflows/actions/exponential-browser-tests/fill-flex-cache.bash \
+                      package/composer.json "$(composer config --global --absolute cache-repo-dir)/flex"
+
+            - name: Create the project (composer create-project)
+              run: |
+                  set -o pipefail
+                  name=$(jq -r .name package/composer.json)
+                  version=$(jq -r '(.extra["branch-alias"] // {}) | keys[0] // empty' package/composer.json)
+                  if [ -z "$version" ]; then
+                      # A line branch named N.x (5.x, 6.x) installs as N.x-dev without a branch alias.
+                      line="${GITHUB_BASE_REF:-$GITHUB_REF_NAME}"
+                      case "$line" in [0-9]*.x) version="${line}-dev" ;; *) version="dev-${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}" ;; esac
+                  fi
+                  repo=$(jq -nc --arg url "$GITHUB_WORKSPACE/package" --arg n "$name" --arg v "$version" \
+                         '{type: "path", url: $url, options: {symlink: false, versions: {($n): $v}}}')
+                  echo "Creating ${name}:${version} from the checkout"
+                  composer create-project "$name" project "$version" --repository="$repo" --no-progress 2>&1 | tee -a "$RUNNER_TEMP/composer-install.log"
+                  cd project
+                  composer show --self | head -n 12
+                  composer show | grep -E '^(se7enxweb|ibexa|symfony/framework-bundle|doctrine/dbal|twig/twig)\b' || true
+
+            - name: Every recipe was downloaded
+              if: ${{ !cancelled() }}
+              # Flex only warns about a recipe it could not get and applies a generated one without files.
+              run: |
+                  if grep -sF 'Failed to download recipe' "$RUNNER_TEMP/composer-install.log"; then
+                      echo "::error::Recipes are missing, so the project is incomplete and cannot be tested."
+                      exit 1
+                  fi
+
+            - name: Configure the environment
+              working-directory: project
+              env:
+                  DATABASE: ${{ matrix.database }}
+              run: |
+                  if [ "$DATABASE" = mariadb ]; then
+                      url='mysql://root:root@127.0.0.1:3306/exponential?serverVersion=mariadb-11.4.0&charset=utf8mb4'
+                  elif [ "$DATABASE" = postgresql ]; then
+                      url='postgresql://exponential:exponential@127.0.0.1:5432/exponential?serverVersion=17&charset=utf8'
+                  else
+                      url='sqlite:///%kernel.project_dir%/var/data_%kernel.environment%.db'
+                  fi
+                  {
+                      echo "APP_ENV=prod"
+                      echo "APP_DEBUG=0"
+                      echo "APP_SECRET=$(openssl rand -hex 32)"
+                      echo "DATABASE_URL=\"${url}\""
+                      echo "MESSENGER_TRANSPORT_DSN=sync://"
+                      echo "SEARCH_ENGINE=legacy"
+                  } > .env.local
+
+            - name: Install the database
+              working-directory: project
+              run: |
+                  if php bin/console list exponential 2>/dev/null | grep -q 'exponential:install'; then
+                      php bin/console exponential:install --no-interaction exponential-oss
+                  else
+                      echo "::error::exponential:install is not available"
+                      php bin/console list | head -n 60
+                      exit 1
+                  fi
+
+            - name: Build assets
+              working-directory: project
+              run: |
+                  php bin/console assets:install --symlink --relative public
+                  if [ -f package.json ]; then
+                      corepack enable || true
+                      yarn install --non-interactive --network-timeout 600000
+                      if jq -e '.scripts["ibexa:build"]' package.json >/dev/null; then yarn ibexa:build; fi
+                      if jq -e '.scripts.build' package.json >/dev/null; then yarn build; fi
+                  fi
+
+            - name: Start the web server
+              working-directory: project
+              run: |
+                  php bin/console cache:clear
+                  nohup php -S 127.0.0.1:8000 -t public "$GITHUB_WORKSPACE/.gh-workflows/actions/exponential-browser-tests/router.php" > var/php-server.log 2>&1 &
+                  for i in $(seq 1 60); do
+                      curl -s -o /dev/null http://127.0.0.1:8000/ && break
+                      sleep 2
+                  done
+
+            - name: HTTP checks (front page, admin login)
+              working-directory: project
+              run: |
+                  set -u
+                  base=http://127.0.0.1:8000
+                  jar=$(mktemp)
+                  fail=0
+                  code=$(curl -s -o var/front.html -w '%{http_code}' "$base/")
+                  echo "Front page: HTTP $code"
+                  [ "$code" = 200 ] || { echo "::error::front page answered HTTP $code"; fail=1; }
+                  code=$(curl -s -c "$jar" -b "$jar" -o var/login.html -w '%{http_code}' "$base/admin/login")
+                  echo "Admin login page: HTTP $code"
+                  [ "$code" = 200 ] || { echo "::error::admin login page answered HTTP $code"; fail=1; }
+                  grep -q 'name="_username"' var/login.html || { echo "::error::no login form on /admin/login"; fail=1; }
+                  exit $fail
+
+            - name: Install Chromium
+              working-directory: .gh-workflows/actions/exponential-browser-tests
+              run: |
+                  npm init -y >/dev/null
+                  npm install --no-audit --no-fund playwright@1.48.2
+                  npx playwright install --with-deps chromium
+
+            - name: Administrator sign-in (Chromium)
+              working-directory: .gh-workflows/actions/exponential-browser-tests
+              run: node smoke.mjs http://127.0.0.1:8000 /admin/login admin publish "$GITHUB_WORKSPACE/screenshots"
+
+            - name: Stored files survive a cache clear
+              working-directory: project
+              run: |
+                  mkdir -p .github/scripts
+                  cp "$GITHUB_WORKSPACE/package/.github/scripts/default_filesystem.php" .github/scripts/
+                  php .github/scripts/default_filesystem.php
+
+            - name: Logs on failure
+              if: failure()
+              run: |
+                  head -c 3000 project/var/login.html 2>/dev/null || true
+                  tail -n 100 project/var/php-server.log 2>/dev/null || true
+                  tail -n 200 project/var/log/*.log 2>/dev/null || true
+                  head -c 3000 project/var/front.html 2>/dev/null || true

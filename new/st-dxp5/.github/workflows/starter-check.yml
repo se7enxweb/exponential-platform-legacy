@@ -1,0 +1,101 @@
+name: Starter check
+
+# Boots the committed tree as a user gets it, without Composer, Yarn or a
+# database server: the tree is copied to another path, served with PHP's
+# built-in server on the committed SQLite demo, and the front page and the
+# admin login must answer HTTP 200 on every supported PHP version.
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: starter-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  vendor:
+    # vendor/ is part of the tree, so it has to change together with composer.lock
+    name: vendor/ is what composer.lock says
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Compare vendor/ with composer.lock
+        run: php .github/scripts/check-vendor.php
+
+  boot:
+    name: PHP ${{ matrix.php }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.3', '8.4', '8.5', '8.6']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: gd, intl, xsl, xml, pdo_sqlite, sqlite3, curl, mbstring, ctype, iconv, zip, sodium
+          ini-values: memory_limit=-1, date.timezone=UTC
+          coverage: none
+          tools: none
+
+      - name: Copy the tree to another path
+        run: |
+          cp -a "$GITHUB_WORKSPACE" "$RUNNER_TEMP/starter"
+          php -v | head -n 1
+
+      - name: Committed tree
+        working-directory: ${{ runner.temp }}/starter
+        run: |
+          test -f vendor/autoload.php
+          test -f var/data_dev.db
+          grep -E '^(APP_ENV|DATABASE_URL)=' .env
+
+      - name: Start the web server
+        working-directory: ${{ runner.temp }}/starter
+        run: |
+          curl -sfo "$RUNNER_TEMP/router.php" --retry 5 --retry-delay 3 --retry-all-errors https://raw.githubusercontent.com/se7enxweb/gh-workflows/main/actions/exponential-browser-tests/router.php
+          php bin/console cache:clear
+          php -S 127.0.0.1:8000 -t public "$RUNNER_TEMP/router.php" > "$RUNNER_TEMP/server.log" 2>&1 &
+          for i in $(seq 1 60); do curl -s -o /dev/null http://127.0.0.1:8000/ && break; sleep 2; done
+
+      - name: HTTP checks
+        working-directory: ${{ runner.temp }}/starter
+        run: |
+          base=http://127.0.0.1:8000
+          fail=0
+          check() {
+            code=$(curl -s -L -o "$RUNNER_TEMP/$2.html" -w '%{http_code}' "$base$1")
+            echo "$1: HTTP $code"
+            [ "$code" = 200 ] || { echo "::error::$1 answered HTTP $code"; fail=1; }
+          }
+          check / front
+          check /admin/login admin
+          grep -q 'name="_username"' "$RUNNER_TEMP/admin.html" || { echo "::error::no login form on /admin/login"; fail=1; }
+          exit $fail
+
+      - name: Stored files survive a cache clear
+        working-directory: ${{ runner.temp }}/starter
+        run: php .github/scripts/default_filesystem.php
+
+      - name: Logs
+        if: failure()
+        run: |
+          tail -n 60 "$RUNNER_TEMP/server.log" || true
+          tail -n 60 "$RUNNER_TEMP/starter/var/log/dev.log" 2>/dev/null | cut -c1-400 || true
+          head -c 3000 "$RUNNER_TEMP/admin.html" 2>/dev/null || true

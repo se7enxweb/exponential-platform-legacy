@@ -1,0 +1,58 @@
+name: Stored files, skeleton and starters of line 5
+on:
+  push:
+    branches: [update-commands-check]
+jobs:
+  storage:
+    name: ${{ matrix.repo }}, PHP ${{ matrix.php }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { repo: dxp-skeleton, ref: 5.x, dir: st-skel5, php: '8.3' }
+          - { repo: dxp-starter, ref: main, dir: st-dxp5, php: '8.3' }
+          - { repo: nexus-starter, ref: main, dir: st-nexus5, php: '8.4' }
+    env: { COMPOSER_NO_INTERACTION: 1, COMPOSER_MEMORY_LIMIT: -1 }
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: check }
+      - uses: actions/checkout@v4
+        with: { repository: 'se7enxweb/exponential-platform-${{ matrix.repo }}', ref: '${{ matrix.ref }}', path: old }
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: '${{ matrix.php }}', coverage: none, extensions: 'gd, intl, xsl, pdo_sqlite, sqlite3, curl, mbstring, zip, sodium', ini-values: memory_limit=-1, tools: 'composer:v2' }
+      - name: The present tree and the changed tree
+        run: |
+          cp -a old new && cp -a check/new/${{ matrix.dir }}/. new/
+          git -C new status --short
+          [ "${{ matrix.repo }}" = dxp-skeleton ] || exit 0
+          unset COMPOSER_NO_AUDIT
+          composer config -g github-oauth.github.com "${{ github.token }}"
+          set -o pipefail
+          for t in old new; do
+            repo=$(jq -nc --arg u "$PWD/$t" '{type:"path",url:$u,options:{symlink:false,versions:{"se7enxweb/exponential-platform-dxp-skeleton":"5.x-dev"}}}')
+            composer create-project se7enxweb/exponential-platform-dxp-skeleton project-$t 5.x-dev --repository="$repo" --no-progress 2>&1 | tail -n 40
+            mv $t $t-package; mv project-$t $t
+          done
+      - name: The setting that arrives in a project
+        run: grep -H location old/config/packages/oneup_flysystem.yaml new/config/packages/oneup_flysystem.yaml
+      - name: The present tree must fail
+        run: |
+          mkdir -p old/.github/scripts
+          cp check/new/${{ matrix.dir }}/.github/scripts/default_filesystem.php old/.github/scripts/
+          # a second time without the comparison of the path, so that the loss of the file itself shows
+          grep -v 'the files lie in' old/.github/scripts/default_filesystem.php > old/.github/scripts/loss.php
+          cd old
+          if php .github/scripts/default_filesystem.php; then echo '::error::passes with the old folder'; exit 1; fi
+          php .github/scripts/loss.php > ../loss.txt && { echo '::error::no file lost in the old folder'; exit 1; }
+          cat ../loss.txt
+          grep 'FAIL the stored file is there after cache:clear' ../loss.txt
+      - name: The changed tree must pass
+        run: |
+          mkdir -p new/.github/scripts
+          cp check/new/${{ matrix.dir }}/.github/scripts/default_filesystem.php new/.github/scripts/
+          cd new && php .github/scripts/default_filesystem.php
+          mkdir -p var/storage/flysystem && echo x > var/storage/flysystem/own.txt
+          [ -d .git ] || git init -q .
+          git check-ignore -v var/storage/flysystem/own.txt
