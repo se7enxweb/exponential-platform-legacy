@@ -1201,7 +1201,6 @@ Example virtual host:
 
     SetEnvIf Request_URI ".*" APP_ENV=prod
     SetEnv APP_DEBUG "0"
-    SetEnv APP_HTTP_CACHE "1"
 
     <Directory /var/www/exponential/public>
         AllowOverride None
@@ -1248,7 +1247,6 @@ server {
         fastcgi_param DOCUMENT_ROOT $realpath_root;
         fastcgi_param APP_ENV prod;
         fastcgi_param APP_DEBUG 0;
-        fastcgi_param APP_HTTP_CACHE 1;
         internal;
     }
 
@@ -1757,6 +1755,8 @@ php bin/console cache:clear
 
 ## 20. Varnish HTTP Cache (optional)
 
+`public/index.php` hands every request directly to the kernel. A cache for whole pages therefore runs in front of the web server.
+
 1. Set env vars in `.env.local`:
    ```bash
    HTTPCACHE_PURGE_TYPE=varnish
@@ -1765,9 +1765,8 @@ php bin/console cache:clear
    # the address of Varnish; read by config/packages/trusted_proxies.yaml
    TRUSTED_PROXIES=127.0.0.1
    ```
-2. Set `APP_HTTP_CACHE=0` in your web server vhost (let Varnish handle caching).
-3. Load the Platform v6 Varnish VCL from `doc/varnish/` (if present) or refer to the upstream Ibexa DXP Varnish documentation.
-4. Clear cache after any VCL change:
+2. Load the Platform v6 Varnish VCL from `doc/varnish/` (if present) or refer to the upstream Ibexa DXP Varnish documentation.
+3. Clear cache after any VCL change:
    ```bash
    php bin/console cache:clear
    php bin/console fos:httpcache:invalidate:path / --all
