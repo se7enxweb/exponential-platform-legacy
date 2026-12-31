@@ -8,7 +8,6 @@ permissions:
 env:
     COMPOSER_NO_INTERACTION: 1
     COMPOSER_MEMORY_LIMIT: -1
-    COMPOSER_NO_SECURITY_BLOCKING: 1
     COMPOSER_PROCESS_TIMEOUT: 0
     ADMIN_UI: '6.0.0.3'
     LOGO: '200'
@@ -33,11 +32,13 @@ jobs:
               working-directory: p
               run: |
                   set -o pipefail
+                  unset COMPOSER_NO_AUDIT; composer --version; env | grep ^COMPOSER_ | grep -v AUTH; composer config audit.block-insecure || true
                   composer config -g github-oauth.github.com "${{ github.token }}"
                   mkdir -p /tmp/out
                   composer update "se7enxweb/admin-ui:$ADMIN_UI" se7enxweb/design-system-twig --no-scripts --no-progress 2>&1 | tee /tmp/out/update.txt
                   composer show se7enxweb/admin-ui | grep -E "^versions.*$ADMIN_UI"
                   find vendor -name .git -prune -exec rm -rf {} +
+                  composer audit --locked --format=plain > /tmp/out/audit.txt 2>&1 || true; tail -60 /tmp/out/audit.txt
                   php .github/scripts/check-vendor.php
                   git status --short -- . ':!vendor'
             - name: Built files
