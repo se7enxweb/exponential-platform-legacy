@@ -5,7 +5,7 @@ require 'vendor/autoload.php'; (new Symfony\Component\Dotenv\Dotenv())->bootEnv(
 $k = new App\Kernel('prod', false); $k->boot();
 // as a console command: the Legacy Bridge brings the caches of Exponential up to date when a command ends
 $app = new Symfony\Bundle\FrameworkBundle\Console\Application($k); $app->setAutoExit(false); $app->setCatchExceptions(false);
-$app->add((new Symfony\Component\Console\Command\Command('proof'))->setCode(static function () use ($k, $argv): int {
+$command = (new Symfony\Component\Console\Command\Command('proof'))->setCode(static function () use ($k, $argv): int {
 $r = $k->getContainer()->get('ibexa.api.repository');
 $r->getPermissionResolver()->setCurrentUserReference($r->getUserService()->loadUser(14));
 $s = $r->getContentService(); $types = $r->getContentTypeService(); $do = $argv[1]; $id = (int) ($argv[2] ?? 0); $no = (int) ($argv[3] ?? 0);
@@ -22,6 +22,13 @@ case 'setup':
         echo "$n=", $x->id, PHP_EOL;
     }
     break;
+case 'rich':
+    $c = $s->newContentCreateStruct($types->loadContentTypeByIdentifier('folder'), 'eng-GB'); $c->setField('name', 'rich ' . $argv[2]);
+    $c->setField('short_description', '<?xml version="1.0" encoding="UTF-8"?><section xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" version="5.0-variant ezpublish-1.0"><para>Text <link xlink:href="https://example.com/one" xlink:show="none">one</link></para></section>');
+    echo $s->publishVersion($s->createContent($c, [$r->getLocationService()->newLocationCreateStruct(2)])->versionInfo)->id, PHP_EOL; break;
+case 'text':
+    $x = $s->loadContent($id); preg_match_all('~xlink:href="([^"]+)"~', $x->getFieldValue('short_description')->xml->saveXML(), $m);
+    echo "PLATFORM content $id: version {$x->versionInfo->versionNo}, name ", $x->getName(), ', links ', implode(' ', $m[1]), PHP_EOL; break;
 case 'draft': case 'draft-removed':
     $d = $s->createContentDraft($s->loadContentInfo($id));
     if ($do === 'draft-removed') { $d = $s->deleteTranslationFromDraft($d->versionInfo, 'ger-DE'); }
@@ -41,5 +48,6 @@ case 'rename':
     $types->publishContentTypeDraft($types->loadContentTypeDraft($d->id)); echo "PLATFORM field headline is now title\n"; break;
 }
 return 0;
-}));
+});
+method_exists($app, 'addCommand') ? $app->addCommand($command) : $app->add($command);
 exit($app->run(new Symfony\Component\Console\Input\ArrayInput(['command' => 'proof'])));

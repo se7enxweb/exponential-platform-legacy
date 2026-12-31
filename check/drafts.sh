@@ -1,5 +1,5 @@
 # drafts.sh <sqlite|mysql|pgsql> <server version>: drafts of Exponential published by the Platform, and content types of the Platform used by Exponential
-export DB=$1 SV=$2 COMPOSER_ALLOW_SUPERUSER=1 APP_ENV=prod APP_DEBUG=0 SERVER_ENVIRONMENT=dev EXP_SETUP_TELEMETRY=0 ADMIN_PW="Aa1-$(openssl rand -hex 12)"; T=/out/table.txt; : > $T; BAD=0
+export DB=$1 SV=$2 COMPOSER_ALLOW_SUPERUSER=1 APP_ENV=prod APP_DEBUG=0 SERVER_ENVIRONMENT=dev EXP_SETUP_TELEMETRY=0 ADMIN_PW="Aa1-$(openssl rand -hex 12)"; T=/out/table.txt; ST=src/lib/FieldType/RichText/RichTextStorage.php DT=ezpublish_legacy/ezrichtext/datatypes/ezrichtext/ezrichtextstorage.php; : > $T; BAD=0
 C="php -d error_reporting=8191 bin/console"
 note(){ printf '%-5s %-5s %-62s %s\n' "$1" "$W" "$2" "$3" >> $T; [ "$1" = ok ] || BAD=1; }
 pl(){ php /s/platform.php "$@" 2>&1 | grep -vi deprec; }
@@ -9,13 +9,29 @@ want(){ echo "--- $1"; echo "$3"; echo "$3" | grep -qE "$2" && note ok "$1" "$(e
 for W in 4 5 6; do echo "######## line $W"
 sudo mkdir -p /ov/$W/u /ov/$W/w; sudo mount -t overlay overlay -o lowerdir=/sites/$W,upperdir=/ov/$W/u,workdir=/ov/$W/w /p || exit 1; sudo chown "$USER" /p; cd /p; mkdir -p /old/$W /db; mv var/cache /old/$W/cache; mkdir var/cache
 mv vendor/se7enxweb/legacy-bridge /old/$W/bridge; \cp -r /src/bridge$W vendor/se7enxweb/legacy-bridge
-printf 'webpack_encore:\n    strict_mode: false\n' > config/packages/zz_proof.yaml; touch .env.local; sed -i '/^DATABASE_/d' .env.local; N=draft$W
+mv vendor/se7enxweb/fieldtype-richtext /old/$W/rt; \cp -r /src/rtold$W vendor/se7enxweb/fieldtype-richtext; \cp /src/dtold$W/$DT vendor/se7enxweb/richtext-datatype-bundle/$DT
+printf 'webpack_encore:\n    strict_mode: false\n' > config/packages/zz_proof.yaml; mkdir -p public/build; [ -e public/build/manifest.json ] || echo '{}' > public/build/manifest.json; touch .env.local; sed -i '/^DATABASE_/d' .env.local; N=draft$W
 case $DB in sqlite) U="sqlite:////db/$N.db";; pgsql) U="postgresql://site@127.0.0.1:5432/$N?serverVersion=$SV&charset=utf8";; *) U="mysql://root@127.0.0.1:3306/$N?serverVersion=$SV&charset=utf8mb4";; esac
 [ $DB = sqlite ] || php /s/ren.php create $N
 printf 'APP_SECRET=0123456789abcdef0123456789abcdef\nMESSENGER_TRANSPORT_DSN=sync://\nDATABASE_URL="%s"\n' "$U" >> .env.local
 php /composer.phar dump-autoload > /out/autoload-$W.txt 2>&1; $C cache:clear > /out/cc-$W.txt 2>&1 || tail -5 /out/cc-$W.txt
 $C exponential:install --no-interaction exponential-oss > /out/install-$W.txt 2>&1; c=$?; [ $c = 0 ] && note ok install "exit 0" || { note DIFF install "exit $c"; tail -20 /out/install-$W.txt; }
 bash /s/activate.sh
+export DO OBJECT VERSION FIELD
+for x in old rt dt; do V=vendor/se7enxweb
+\cp /src/rtold$W/$ST $V/fieldtype-richtext/$ST; \cp /src/dtold$W/$DT $V/richtext-datatype-bundle/$DT
+case $x in rt) \cp /src/rtnew$W/$ST $V/fieldtype-richtext/$ST;; dt) \cp /src/dtnew$W/$DT $V/richtext-datatype-bundle/$DT;; esac
+cmp -s ezpublish_legacy/extension/ezrichtext/datatypes/ezrichtext/ezrichtextstorage.php $V/richtext-datatype-bundle/$DT || { note DIFF "R $x the extension is not the package" ""; mkdir -p /old/$W/$x; }
+OBJECT=$(pl rich $x | grep -E '^[0-9]+$'); r=$OBJECT
+DO=draft; o=$(ex); want "R $x: Exponential makes a draft of a rich text" "LEGACY draft 2" "$o"
+VERSION=2 DO=saverich; want "R $x: its form stores a changed text" "saved through the form" "$(ex)"
+DO=publish; want "R $x: Exponential publishes it" "status 1" "$(ex)"
+want "R $x: the Platform reads it" "version 2, name saved by Exponential, links https://example.com/two" "$(pl text $r)"
+DO=rows; ex | grep -v "database error: none" > /out/rows-$DB-$W-$x.txt; echo "[rows $x]"; cat /out/rows-$DB-$W-$x.txt
+DO=newrich; o=$(ex); want "R $x: Exponential makes new content" "LEGACY new [0-9]+" "$o"; n=$(echo "$o" | sed -n 's/^LEGACY new \([0-9]*\)$/\1/p')
+[ -n "$n" ] && { want "R $x: the Platform reads the new content" "version 1, name new rich, links https://example.com/three" "$(pl text $n)"; OBJECT=$n DO=rows; ex | grep -v "database error: none" > /out/rows-new-$DB-$W-$x.txt; cat /out/rows-new-$DB-$W-$x.txt; }
+done; \cp /src/rtnew$W/$ST $V/fieldtype-richtext/$ST
+[ $DB = pgsql ] && { echo "[errors of the server, line $W]"; docker logs db 2>&1 | grep -A3 -E "ERROR|FATAL" | tail -60; }
 o=$(pl setup); echo "$o"; for n in expexp expplat expadmin platremoved platfull platremovedexp platsaved; do v=$(echo "$o" | sed -n "s/^$n=//p"); eval "$n=\$v"; done
 export DO OBJECT VERSION FIELD
 if [ -n "$platremovedexp" ]; then
@@ -39,5 +55,7 @@ want "B with the bridge: item of the new type" 'name "By Exponential"' "$(ex)"; 
 clear(){ $C --siteaccess=legacy_admin ezpublish:legacy:script bin/php/ezcache.php --clear-id=classid 2>&1 | tail -2; }; clear
 want "B separate, after ezcache.php --clear-id=classid" 'name "By Exponential"' "$(ex)"
 cd /p; pl rename; FIELD=title; want "B with the bridge: renamed field" 'name "By Exponential"' "$(ex)"; cd /q; want "B separate installation: renamed field" 'name "By Exponential"' "$(ex)"; clear; want "B separate, renamed field, after the command" 'name "By Exponential"' "$(ex)"
+[ $DB = pgsql ] && { echo "[errors of the server at the end of line $W]"; docker logs db 2>&1 | grep -A3 -E "ERROR|FATAL" | tail -60; }
+echo "[error logs of Exponential, line $W]"; for f in $(find ezpublish_legacy/var -name error.log 2>/dev/null); do tail -40 $f | cut -c1-600; done
 cd /; sudo umount -l /p; done
 echo; echo "SUMMARY $DB $SV"; cat $T; exit $BAD

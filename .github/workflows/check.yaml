@@ -1,7 +1,7 @@
-name: Drafts and content types
+name: Rich text drafts
 on: push
 concurrency:
-    group: drafts-and-classes
+    group: rich-text-drafts
     cancel-in-progress: true
 permissions:
     contents: read
@@ -36,11 +36,15 @@ jobs:
                   sudo cp "$(which composer)" /composer.phar; cp -r check/. /s/; sudo ln -s /sites/5 /x
                   get(){ git clone -q --depth 1 --branch "$2" "https://github.com/se7enxweb/$1.git" "/src/$3"; git -C "/src/$3" log -1 --format="$3 %H"; }
                   get LegacyBridge v4.0.0.12 bridge4; get LegacyBridge v5.0.18 bridge5; get LegacyBridge v6.0.4 bridge6
+                  for x in "4 4.6 2.x" "5 main 5.x" "6 6.x 6.x"; do set -- $x
+                      get fieldtype-richtext version-number-test-only-$2 rtold$1; get fieldtype-richtext stored-version-number-$2 rtnew$1
+                      get NetgenRichTextDataTypeBundle $3 dtold$1; get NetgenRichTextDataTypeBundle integer-version-number-$3 dtnew$1
+                  done
             - name: Published projects
               run: |
-                  for x in "4 v4.6.23.17" "5 v5.0.3.14" "6 v6.0.0.2"; do set -- $x
+                  for x in "4 v4.6.23.17" "5 v5.0.3.16" "6 v6.0.0.3"; do set -- $x
                       composer create-project se7enxweb/exponential-platform-legacy /sites/$1 $2 --no-progress > /out/create-$1.txt 2>&1 || { tail -40 /out/create-$1.txt; exit 1; }
-                      (cd /sites/$1; composer show 2>/dev/null | grep -E "platform-dxp-core|doctrine-schema|legacy-bridge|translator|/exponential ")
+                      (cd /sites/$1; composer show 2>/dev/null | grep -E "platform-dxp-core|doctrine-schema|legacy-bridge|richtext|translator|/exponential ")
                       test -f /sites/$1/ezpublish_legacy/index.php
                   done
             - name: Database
