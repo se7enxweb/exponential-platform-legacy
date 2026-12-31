@@ -1724,6 +1724,82 @@ php bin/console exponential:reindex   # if content model schema may have changed
 > git add composer.lock && git commit -m "chore(deps): composer update $(date +%Y-%m-%d)"
 > ```
 
+### Updating an older project
+
+Deutsch: [doc/ger-de/update-of-older-projects.md](doc/ger-de/update-of-older-projects.md)
+
+Do this in a copy of the project (development or test), not on the live server, and bring the result live with Git.
+
+The packages of older projects have been replaced by their `se7enxweb` successors. During `composer update` Symfony
+Flex then takes the files of the old packages out of the project and writes those of the new ones. It changes
+`.env`, `.gitignore`, `config/bundles.php` and others, and entries of your own can get lost.
+This concerns projects created with v5.0.3.11 or older.
+If `git status` in step 2 shows only `composer.lock` and `symfony.lock`, nothing was replaced: skip steps 3 and 4.
+
+1. Commit your own files, but no databases and no uploaded files. Then take the requirements of the new version into
+   your `composer.json` and commit that as well. Leave out names that your project does not have: if Git reports
+   "pathspec ... did not match", it has done nothing, so repeat the command without that name.
+   ```bash
+   git status
+   git add .env .env.dev .gitignore composer.json composer.lock symfony.lock config src templates assets translations
+   git commit -m "Before the update"
+   # edit composer.json
+   git commit -m "composer.json of the new version" composer.json
+   ```
+2. Update, without the scripts for now, and look at what changed:
+   ```bash
+   composer update --no-scripts
+   git status
+   git diff
+   ```
+3. Put your files back. This also restores your own `APP_SECRET`: Flex adds another one at the end of `.env`, and the
+   last one counts. Here too, leave out names that your project does not have: if Git reports "pathspec ... did not
+   match", it has put nothing back, so repeat the command without that name.
+   ```bash
+   git checkout HEAD -- .env .env.dev .gitignore config src
+   ```
+4. Of the new files the project needs only `config/packages/synergy.yaml`. List the others (in Bash):
+   ```bash
+   new='assets config public/favicon.ico public/favicon.png src templates translations :!config/packages/synergy.yaml'
+   git ls-files --others --exclude-standard -- $new
+   ```
+   Then move them to a folder beside the project:
+   ```bash
+   to=../added-by-the-update/$(date +%Y%m%d-%H%M%S)
+   git ls-files -z --others --exclude-standard -- $new | while IFS= read -r -d '' f; do
+       mkdir -p "$to/$(dirname "$f")" && mv "$f" "$to/$f"
+   done
+   ```
+5. Move the old cache away, check the console, let the scripts run, build the front end, and open a page of the
+   site:
+   ```bash
+   mv var/cache/prod var/cache/prod.before-update
+   php bin/console list
+   composer install
+   yarn install
+   yarn build
+   yarn ibexa:build
+   php bin/console cache:clear
+   ```
+   If all is well, commit:
+   ```bash
+   git add .env .env.dev .gitignore composer.json composer.lock symfony.lock config src templates assets translations
+   git commit -m "Updated packages"
+   ```
+6. On the live server fetch the result with Git. `symfony.lock` comes with it, so Flex leaves your files alone there. While
+   the packages are being replaced the site cannot work, so switch to maintenance mode first:
+   ```bash
+   git pull
+   composer install --no-scripts
+   mv var/cache/prod var/cache/prod.before-update
+   composer install
+   yarn install
+   yarn build
+   yarn ibexa:build
+   php bin/console cache:clear
+   git status
+   ```
+
 ### Update Node packages
 
 ```bash
