@@ -2226,16 +2226,16 @@
         },
         {
             "name": "friendsofsymfony/http-cache",
-            "version": "3.2.0",
+            "version": "3.2.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/FriendsOfSymfony/FOSHttpCache.git",
-                "reference": "50f4c73f80628d9707342446263656b905b7efb8"
+                "reference": "3c9c483032931ef1ee58cbc34c8345fdb5b60655"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/FriendsOfSymfony/FOSHttpCache/zipball/50f4c73f80628d9707342446263656b905b7efb8",
-                "reference": "50f4c73f80628d9707342446263656b905b7efb8",
+                "url": "https://api.github.com/repos/FriendsOfSymfony/FOSHttpCache/zipball/3c9c483032931ef1ee58cbc34c8345fdb5b60655",
+                "reference": "3c9c483032931ef1ee58cbc34c8345fdb5b60655",
                 "shasum": ""
             },
             "require": {
@@ -2246,7 +2246,8 @@
                 "psr/http-client-implementation": "^1.0 || ^2.0",
                 "psr/http-factory": "^1.0",
                 "symfony/event-dispatcher": "^6.4 || ^7.0 || ^8.0",
-                "symfony/options-resolver": "^6.4 || ^7.0 || ^8.0"
+                "symfony/options-resolver": "^6.4 || ^7.0 || ^8.0",
+                "symfony/service-contracts": "^1.1 || ^2.0 || ^3.0"
             },
             "conflict": {
                 "toflar/psr6-symfony-http-cache-store": "<2.2.1"
@@ -2302,10 +2303,10 @@
             ],
             "support": {
                 "issues": "https://github.com/FriendsOfSymfony/FOSHttpCache/issues",
-                "source": "https://github.com/FriendsOfSymfony/FOSHttpCache/tree/3.2.0"
+                "source": "https://github.com/FriendsOfSymfony/FOSHttpCache/tree/3.2.2"
             },
-            "time": "2026-03-04T16:25:47+00:00",
-            "published-time": "2026-03-04T16:26:53+00:00"
+            "time": "2026-12-31T09:36:59+00:00",
+            "published-time": "2026-12-31T09:37:41+00:00"
         },
         {
             "name": "friendsofsymfony/http-cache-bundle",
@@ -7378,28 +7379,34 @@
         },
         {
             "name": "se7enxweb/doctrine-schema",
-            "version": "v5.0.11.1",
+            "version": "v5.0.11.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/doctrine-schema.git",
-                "reference": "5c9016802982bb15e88f0b90bff56da488c3808c"
+                "reference": "f94f128867d2b30a3f736760a7e7028d2d6ea454"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/doctrine-schema/zipball/5c9016802982bb15e88f0b90bff56da488c3808c",
-                "reference": "5c9016802982bb15e88f0b90bff56da488c3808c",
+                "url": "https://api.github.com/repos/se7enxweb/doctrine-schema/zipball/f94f128867d2b30a3f736760a7e7028d2d6ea454",
+                "reference": "f94f128867d2b30a3f736760a7e7028d2d6ea454",
                 "shasum": ""
             },
             "require": {
                 "doctrine/dbal": "^3.7.0",
                 "php": ">=8.3 <8.8",
+                "psr/log": "^1 || ^2 || ^3",
                 "se7enxweb/synergy": "~7.4.29"
+            },
+            "conflict": {
+                "se7enxweb/exponential-platform-dxp-core": "<5.1.6"
             },
             "replace": {
                 "ezsystems/doctrine-dbal-schema": "*",
                 "ibexa/doctrine-schema": "self.version"
             },
             "require-dev": {
+                "doctrine/doctrine-bundle": "^2.11",
+                "doctrine/migrations": "^3.8",
                 "phpstan/phpstan": "^2.0",
                 "phpstan/phpstan-phpunit": "^2.0",
                 "phpstan/phpstan-symfony": "^2.0",
@@ -7422,14 +7429,15 @@
             },
             "notification-url": "https://packagist.org/downloads/",
             "license": [
-                "(GPL-2.0-only or proprietary)"
+                "GPL-2.0-or-later"
             ],
             "description": "Abstraction layer, on top of Doctrine, for cross-DBMS schema import",
+            "homepage": "",
             "support": {
-                "source": "https://github.com/se7enxweb/doctrine-schema/tree/v5.0.11.1"
+                "source": "https://github.com/se7enxweb/doctrine-schema/tree/v5.0.11.5"
             },
-            "time": "2026-12-19T12:27:45+00:00",
-            "published-time": "2026-12-19T15:42:05+00:00"
+            "time": "2026-12-31T13:18:36+00:00",
+            "published-time": "2026-12-31T13:24:17+00:00"
         },
         {
             "name": "se7enxweb/enhanced-selection-bundle",
@@ -8154,16 +8162,16 @@
         },
         {
             "name": "se7enxweb/exp_request_shield",
-            "version": "v0.0.1.23",
+            "version": "v0.0.1.25",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/exp_request_shield.git",
-                "reference": "3c16e876720227140fe79c2d8de00c70ac8ca730"
+                "reference": "0bd4a342fccca9a0196629b8b804e9f95faba366"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/exp_request_shield/zipball/3c16e876720227140fe79c2d8de00c70ac8ca730",
-                "reference": "3c16e876720227140fe79c2d8de00c70ac8ca730",
+                "url": "https://api.github.com/repos/se7enxweb/exp_request_shield/zipball/0bd4a342fccca9a0196629b8b804e9f95faba366",
+                "reference": "0bd4a342fccca9a0196629b8b804e9f95faba366",
                 "shasum": ""
             },
             "require": {
@@ -8213,8 +8221,8 @@
                 "issues": "https://github.com/se7enxweb/exp_request_shield/issues",
                 "source": "https://github.com/se7enxweb/exp_request_shield"
             },
-            "time": "2026-12-17T22:11:04+00:00",
-            "published-time": "2026-12-17T22:11:13+00:00"
+            "time": "2026-12-22T22:49:24+00:00",
+            "published-time": "2026-12-22T22:52:24+00:00"
         },
         {
             "name": "se7enxweb/expai",
@@ -11246,16 +11254,16 @@
         },
         {
             "name": "se7enxweb/exponential-platform-dxp-core",
-            "version": "v5.1.5",
+            "version": "v5.1.6",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/core.git",
-                "reference": "23a7e8063c7ea7a045e2a9ace5481ca1026c0f00"
+                "reference": "1b46377a913b8771942c5c7c96acde098369a9fe"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/core/zipball/23a7e8063c7ea7a045e2a9ace5481ca1026c0f00",
-                "reference": "23a7e8063c7ea7a045e2a9ace5481ca1026c0f00",
+                "url": "https://api.github.com/repos/se7enxweb/core/zipball/1b46377a913b8771942c5c7c96acde098369a9fe",
+                "reference": "1b46377a913b8771942c5c7c96acde098369a9fe",
                 "shasum": ""
             },
             "require": {
@@ -11359,15 +11367,15 @@
             },
             "notification-url": "https://packagist.org/downloads/",
             "license": [
-                "(GPL-2.0-or-later or proprietary)"
+                "GPL-2.0-or-later"
             ],
             "description": "7x Exponential Platform DXP (Stable; Open Source) core. Provides the Content Repository, its APIs, and the application's Symfony framework integration.",
             "homepage": "https://se7enx.com",
             "support": {
-                "source": "https://github.com/se7enxweb/core/tree/v5.1.5"
+                "source": "https://github.com/se7enxweb/core/tree/v5.1.6"
             },
-            "time": "2026-12-28T01:57:20+00:00",
-            "published-time": "2026-12-28T03:28:27+00:00"
+            "time": "2026-12-31T05:09:26+00:00",
+            "published-time": "2026-12-31T08:35:53+00:00"
         },
         {
             "name": "se7enxweb/exponential-velocity",
