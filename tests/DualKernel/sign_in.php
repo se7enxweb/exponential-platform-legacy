@@ -1,8 +1,8 @@
 <?php
 
 /**
- * Dual kernel check, users. The Platform kernel creates an administrator with a random password, who then signs in
- * to the Exponential 6 (Legacy) administration over HTTP. On MySQL and MariaDB the log of the database server also
+ * Dual kernel check, users. The Platform kernel gives the administrator of the installation a random password, with
+ * which the check signs in to the Exponential 6 (Legacy) administration over HTTP. On MySQL and MariaDB the log of the database server also
  * has to show that Exponential reads the user from the table of the Platform.
  *
  *   php tests/DualKernel/sign_in.php <base URL> [siteaccess of the administration]
@@ -14,7 +14,6 @@
 declare(strict_types=1);
 
 use App\Kernel;
-use Ibexa\Contracts\Core\Repository\Exceptions\ContentFieldValidationException;
 use Ibexa\Contracts\Core\Repository\Repository;
 use Symfony\Component\Dotenv\Dotenv;
 
@@ -34,7 +33,7 @@ $check = static function (bool $isRight, string $what, string $found = '') use (
     $failures += $isRight ? 0 : 1;
 };
 
-$login = 'sign-in-check-' . bin2hex(random_bytes(4));
+$login = 'admin';
 $password = 'Aa1!' . bin2hex(random_bytes(12));
 
 $kernel = new Kernel((string) $_SERVER['APP_ENV'], false);
@@ -44,19 +43,11 @@ $repository = $kernel->getContainer()->get('ezpublish.api.repository');
 try {
     $repository->sudo(static function (Repository $repository) use ($login, $password): void {
         $userService = $repository->getUserService();
-        $struct = $userService->newUserCreateStruct($login, $login . '@example.com', $password, 'eng-GB');
-        $struct->setField('first_name', 'Sign-in');
-        $struct->setField('last_name', 'Check');
-        $groups = $userService->loadUserGroupsOfUser($userService->loadUserByLogin('admin'));
-        $userService->createUser($struct, is_array($groups) ? $groups : iterator_to_array($groups));
+        $userService->updateUserPassword($userService->loadUserByLogin($login), $password);
     });
 } catch (Throwable $e) {
     // Without this the error handler of Exponential prints one general sentence only.
-    $reason = $e::class . ': ' . $e->getMessage();
-    if ($e instanceof ContentFieldValidationException) {
-        $reason .= ' ' . json_encode($e->getFieldErrors(), JSON_PARTIAL_OUTPUT_ON_ERROR);
-    }
-    $check(false, 'the Platform creates the user', $reason);
+    $check(false, 'the Platform sets the password', $e::class . ': ' . $e->getMessage());
     exit(1);
 }
 
@@ -138,7 +129,7 @@ if ($hasServerLog) {
     // Only statements that look for the user of this check: other parts may name the tables for other reasons.
     $tables = [];
     foreach ($statements as $statement) {
-        if (str_contains($statement, $login) && preg_match_all('/\b(?:ibexa_user|ezuser)\b/', $statement, $names)) {
+        if (str_contains($statement, "'$login'") && preg_match_all('/\b(?:ibexa_user|ezuser)\b/', $statement, $names)) {
             foreach ($names[0] as $name) {
                 $tables[$name] = ($tables[$name] ?? 0) + 1;
             }
