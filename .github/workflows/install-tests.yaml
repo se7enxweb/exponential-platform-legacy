@@ -288,6 +288,12 @@ jobs:
                   done
                   exit $fail
 
+            - name: Stored files survive a cache clear
+              working-directory: project
+              run: |
+                  test -d tests/FileStorage || cp -r "$GITHUB_WORKSPACE/package/tests/FileStorage" tests/
+                  php tests/FileStorage/default_filesystem.php
+
             - name: Logs
               if: always()
               working-directory: project

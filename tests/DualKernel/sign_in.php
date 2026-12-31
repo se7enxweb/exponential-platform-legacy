@@ -1,8 +1,8 @@
 <?php
 
 /**
- * Dual kernel check, users. The Platform kernel gives the administrator of the installation a random password, with
- * which the check signs in to the Exponential 6 (Legacy) administration over HTTP. On MySQL and MariaDB the log of the database server also
+ * Dual kernel check, users. The Platform kernel creates an administrator with a random password, who then signs in
+ * to the Exponential 6 (Legacy) administration over HTTP. On MySQL and MariaDB the log of the database server also
  * has to show that Exponential reads the user from the table of the Platform.
  *
  *   php tests/DualKernel/sign_in.php <base URL> [siteaccess of the administration]
@@ -33,7 +33,7 @@ $check = static function (bool $isRight, string $what, string $found = '') use (
     $failures += $isRight ? 0 : 1;
 };
 
-$login = 'admin';
+$login = 'sign-in-check-' . bin2hex(random_bytes(4));
 $password = 'Aa1!' . bin2hex(random_bytes(12));
 
 $kernel = new Kernel((string) $_SERVER['APP_ENV'], false);
@@ -43,13 +43,19 @@ $repository = $kernel->getContainer()->get('ezpublish.api.repository');
 try {
     $repository->sudo(static function (Repository $repository) use ($login, $password): void {
         $userService = $repository->getUserService();
-        $userService->updateUserPassword($userService->loadUserByLogin($login), $password);
+        $struct = $userService->newUserCreateStruct($login, $login . '@example.com', $password, 'eng-GB');
+        $struct->setField('first_name', 'Sign-in');
+        $struct->setField('last_name', 'Check');
+        $groups = $userService->loadUserGroupsOfUser($userService->loadUserByLogin('admin'));
+        $userService->createUser($struct, is_array($groups) ? $groups : iterator_to_array($groups));
     });
 } catch (Throwable $e) {
     // Without this the error handler of Exponential prints one general sentence only.
-    $check(false, 'the Platform sets the password', $e::class . ': ' . $e->getMessage());
+    $check(false, 'the Platform creates a user', $e::class . ': ' . $e->getMessage());
     exit(1);
 }
+
+$check(true, 'the Platform creates a user');
 
 // Errors from here on are shown as well.
 set_exception_handler(static function (Throwable $e): void {
@@ -129,7 +135,7 @@ if ($hasServerLog) {
     // Only statements that look for the user of this check: other parts may name the tables for other reasons.
     $tables = [];
     foreach ($statements as $statement) {
-        if (str_contains($statement, "'$login'") && preg_match_all('/\b(?:ibexa_user|ezuser)\b/', $statement, $names)) {
+        if (str_contains($statement, $login) && preg_match_all('/\b(?:ibexa_user|ezuser)\b/', $statement, $names)) {
             foreach ($names[0] as $name) {
                 $tables[$name] = ($tables[$name] ?? 0) + 1;
             }

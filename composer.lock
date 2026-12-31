@@ -16524,16 +16524,16 @@
         },
         {
             "name": "se7enxweb/site-bundle",
-            "version": "v5.0.8",
+            "version": "v5.0.9",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/site-bundle.git",
-                "reference": "4ec606bb1636056c6f718cd23a44f5b32824f0af"
+                "reference": "2669156172bd345104a80e652f306033e5285591"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/site-bundle/zipball/4ec606bb1636056c6f718cd23a44f5b32824f0af",
-                "reference": "4ec606bb1636056c6f718cd23a44f5b32824f0af",
+                "url": "https://api.github.com/repos/se7enxweb/site-bundle/zipball/2669156172bd345104a80e652f306033e5285591",
+                "reference": "2669156172bd345104a80e652f306033e5285591",
                 "shasum": ""
             },
             "require": {
@@ -16618,7 +16618,7 @@
                 "site-bundle"
             ],
             "support": {
-                "source": "https://github.com/se7enxweb/site-bundle/tree/v5.0.8"
+                "source": "https://github.com/se7enxweb/site-bundle/tree/v5.0.9"
             },
             "funding": [
                 {
@@ -16646,7 +16646,7 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2026-12-20T08:24:15+00:00",
+            "time": "2026-12-29T20:31:52+00:00",
             "published-time": "2026-12-20T08:24:20+00:00"
         },
         {
