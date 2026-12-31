@@ -30,8 +30,11 @@ git config user.name t; git config user.email t@example.org
 echo 'APP_SECRET=secretoftheproject' >> .env
 secret() { [ "$(grep '^APP_SECRET=' .env | tail -1)" = APP_SECRET=secretoftheproject ] && echo "   the project's own secret is in place" || echo "   THE SECRET OF THE PROJECT IS NOT THE LAST ONE ANY MORE"; }
 curl -sf -o /tmp/router.php https://raw.githubusercontent.com/se7enxweb/gh-workflows/main/actions/exponential-browser-tests/router.php
-pages() { port=$((port+1)); php -S 127.0.0.1:$port -t public /tmp/router.php > /out/server-$1.txt 2>&1 & sleep 3; for a in / /admin/login /legacy_admin/user/login; do c=$(curl -sL -o /out/$1-page$(echo $a | tr / _).html -w '%{http_code}' http://127.0.0.1:$port$a); echo "   $1, page $a: $c, $(grep -o '<title>[^<]*' /out/$1-page$(echo $a | tr / _).html | head -1)"; [ $c = 200 ] || tail -2 var/log/prod.log | cut -c1-500; done; }
+pages() { port=$((port+1)); php -S 127.0.0.1:$port -t public /tmp/router.php > /out/server-$1.txt 2>&1 & sleep 3; for a in / /admin/login /legacy_admin/user/login; do c=$(curl -sL -o /out/$1-page$(echo $a | tr / _).html -w '%{http_code}' http://127.0.0.1:$port$a); echo "   $1, page $a: $c, $(grep -o '<title>[^<]*' /out/$1-page$(echo $a | tr / _).html | head -1)" | tee -a /out/pages.txt; [ $c = 200 ] || tail -2 var/log/prod.log | cut -c1-500; done; }
 setup() { for c in "assets:install --symlink --relative public" "ezpublish:legacy:assets_install --symlink --relative --force public" "ezpublish:legacybundles:install_extensions --relative" "ezpublish:legacy:script bin/php/ezpgenerateautoloads.php" "lexik:jwt:generate-keypair --skip-if-exists"; do php bin/console $c > /out/setup.txt 2>&1 || { echo "   $c: failed"; tail -5 /out/setup.txt | cut -c1-300; }; done; [ $p = exponential-platform-nexus ] && { php bin/console ngsite:symlink:project; php bin/console ngsite:symlink:legacy; } > /dev/null 2>&1; }
+printf '%s\n' APP_ENV=prod APP_DEBUG=0 "DATABASE_URL=\"$DATABASE_URL\"" MESSENGER_TRANSPORT_DSN=sync:// SEARCH_ENGINE=legacy > .env.local
+[ $p = exponential-platform-legacy ] && echo SERVER_ENVIRONMENT=dev >> .env.local
+git check-ignore .env.local || { echo "   .env.local is not ignored"; exit 1; }
 git add -A; git commit -qm "Before the update"; echo "1. $t with a bundle, a secret and a database of its own"
 sudo systemctl start mysql; mysql -uroot -proot -h127.0.0.1 -e 'CREATE DATABASE site CHARACTER SET utf8mb4' 2>/dev/null
 [ $p = exponential-platform-nexus ] && type=exponential-media || type=exponential-oss
@@ -55,4 +58,4 @@ composer install --no-progress > /out/install2.txt 2>&1; echo "   exit $?"; grep
 setup; con last; pages last; git status --short | head -20
 echo "5. nothing more to do"; composer update --no-scripts --no-progress 2>&1 | grep -E 'Nothing|onfiguring' | sort | uniq -c | head
 git diff --no-index --name-status /out/before-list.txt /out/last-list.txt > /dev/null
-php bin/console list > /dev/null && php bin/console debug:container --parameter=own_site.marker | grep -q 'line of the project works' && secret | grep -q 'in place'
+php bin/console list > /dev/null && php bin/console debug:container --parameter=own_site.marker | grep -q 'line of the project works' && secret | grep -q 'in place' && ! grep -v ': 200,' /out/pages.txt
