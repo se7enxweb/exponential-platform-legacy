@@ -1651,9 +1651,9 @@
   resolved "https://registry.yarnpkg.com/@hotwired/stimulus/-/stimulus-3.2.2.tgz#071aab59c600fed95b97939e605ff261a4251608"
   integrity sha512-eGeIqNOQpXoPAIP7tC1+1Yc1yl1xnwYqg+3mzqxyrbE5pg5YFBZcA6YoTiByJB6DKAEsiWtl6tjTJS4IYtbB7A==
 
-"@ibexa/frontend-config@https://github.com/ibexa/frontend-config#v6.0.0":
-  version "6.0.0"
-  resolved "https://github.com/ibexa/frontend-config#9398db12343cc1ffcefcd2c3fb11e90e85076733"
+"@ibexa/frontend-config@https://github.com/se7enxweb/frontend-config#v6.0.1":
+  version "6.0.1"
+  resolved "https://github.com/se7enxweb/frontend-config#90e75b4a97e1ad636d3441ab2c45bc7a138998fa"
 
 "@ibexa/ts-config@https://github.com/se7enxweb/ts-config-ibexa#2.x":
   version "2.0.1"
