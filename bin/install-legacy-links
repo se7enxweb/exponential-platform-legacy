@@ -119,7 +119,7 @@ $links = [
 ];
 
 $ok = 0;
-$skipped = 0;
+$blocked = [];
 
 foreach ($links as [$linkRel, $target]) {
     $link = $root . '/' . $linkRel;
@@ -142,9 +142,14 @@ foreach ($links as [$linkRel, $target]) {
         // Replace existing symlink unconditionally so target is always correct.
         unlink($link);
     } elseif (file_exists($link)) {
-        // Real file or directory — do not remove, skip with a warning.
-        echo "SKIP (real path exists, not a symlink): {$linkRel}\n";
-        ++$skipped;
+        if (str_starts_with($linkRel, 'src/')) {
+            // The project has a settings file of its own here, which is used.
+            echo "Kept: {$linkRel} (a file of the project)\n";
+            continue;
+        }
+
+        // A real file or directory is never moved or removed here, it may hold settings or pictures.
+        $blocked[] = [$linkRel, str_replace('../', '', $target)];
         continue;
     }
 
@@ -158,4 +163,21 @@ foreach ($links as [$linkRel, $target]) {
     ++$ok;
 }
 
-echo "\nDone: {$ok} link(s) created" . ($skipped ? ", {$skipped} skipped" : '') . ".\n";
+echo "\nDone: {$ok} link(s) created" . ($blocked ? ', ' . count($blocked) . ' NOT created' : '') . ".\n";
+
+// No error code: Composer would then leave out the scripts that follow, also in a project that works like this.
+foreach ($blocked as [$linkRel, $target]) {
+    $away = '../' . str_replace('/', '-', $linkRel);
+    fwrite(STDERR, <<<TEXT
+
+        NOT LINKED: {$linkRel} is a real folder or file. It has to be a link to {$target}.
+        Exponential uses what is in {$linkRel} and does not see {$target}.
+        What to do:
+          1. Compare both:                diff -r {$linkRel} {$target}
+          2. Copy what you still need to {$target}.
+          3. Move the folder away:        mv {$linkRel} {$away}
+          4. Run this script again:       php bin/install-legacy-links
+          5. Clear the cache:             php bin/console cache:clear
+
+        TEXT);
+}
