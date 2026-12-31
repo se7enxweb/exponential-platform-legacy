@@ -9,14 +9,14 @@ env:
     COMPOSER_NO_INTERACTION: 1
     COMPOSER_MEMORY_LIMIT: -1
     COMPOSER_NO_SECURITY_BLOCKING: 1
-    ADMIN_UI: '6.0.0.2'
-    LOGO: '404'
+    ADMIN_UI: '6.0.0.3'
+    LOGO: '200'
     APP_ENV: prod
     APP_DEBUG: 0
     APP_SECRET: 0123456789abcdef0123456789abcdef
 jobs:
     lock:
-        name: DXP starter with admin-ui 6.0.0.2
+        name: DXP starter with admin-ui 6.0.0.3
         runs-on: ubuntu-latest
         timeout-minutes: 45
         steps:
