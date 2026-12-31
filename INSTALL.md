@@ -1708,6 +1708,9 @@ php bin/console cache:clear
 php bin/console exponential:reindex   # if content model schema may have changed
 ```
 
+If `mv` says that `var/cache/prod` does not exist, the update has already moved it: `se7enxweb/post-install` does that from
+v6.0.0.5 on. Go on with the next line. Composer prints the new name of the folder; you can remove it after the update.
+
 Do not name `se7enxweb/exponential-platform-dxp-core` alone with `--with-all-dependencies`: on some lock files, Composer
 then takes the development version `6.0.x-dev` instead of the release.
 
