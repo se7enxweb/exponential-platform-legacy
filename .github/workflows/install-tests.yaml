@@ -237,6 +237,10 @@ jobs:
                   echo "legacy admin login: HTTP $code"; test "$code" = 200
                   grep -qi 'password' var/legacy_admin.html
 
+            - name: A new user of the Platform signs in to the Exponential 6 (Legacy) administration
+              working-directory: project
+              run: php tests/DualKernel/sign_in.php http://127.0.0.1:8080
+
             - name: Content written by one kernel is read by the other
               working-directory: project
               run: |
