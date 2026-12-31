@@ -21,6 +21,7 @@ jobs:
               working-directory: p
               run: |
                   composer config -g github-oauth.github.com "${{ github.token }}"
+                  composer config allow-plugins.symfony/runtime false
                   env -u COMPOSER_NO_AUDIT composer require --dev --prefer-dist --no-progress 'se7enxweb/test-core:^6.0.0.1'
                   composer show | grep -E 'dxp-core|test-core|se7enxweb/solr'
                   mkdir -p __solr/10.0.0; set -o pipefail
