@@ -122,7 +122,7 @@ The detailed sections below expand each step.
 
 ### PHP
 
-- **PHP 8.4+** on the 6.x line (8.4, 8.5 and 8.6 are tested; 8.3 follows once the Exponential Platform 6.x
+- **PHP 8.4.1+** on the 6.x line (8.4, 8.5 and 8.6 are tested; 8.3 follows once the Exponential Platform 6.x
   line supports it). The project ships its `composer.lock` with the tested versions of the
   6.x line (Ibexa 6 through the se7enxweb 6.x packages, Symfony 8 through 7x Synergy 8).
 - **Exponential Platform Layouts is always installed on the 6.x line**: `se7enxweb/layouts-ibexa` (its Ibexa 6 port),
