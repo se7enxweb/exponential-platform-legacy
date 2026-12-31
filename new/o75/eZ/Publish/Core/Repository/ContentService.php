@@ -1690,6 +1690,14 @@ class ContentService implements ContentServiceInterface
                 $currentVersionInfo->languageCodes,
                 $translations
             );
+            // What a draft made in Exponential does not have cannot be published from it, also when it is asked for
+            $missingLanguages = array_diff(
+                array_intersect($currentVersionInfo->languageCodes, $translations),
+                $versionInfo->languageCodes
+            );
+            if ($missingLanguages !== [] && $this->isDraftMadeInExponential($versionInfo)) {
+                $languagesToCopy = array_merge($languagesToCopy, $missingLanguages);
+            }
         }
 
         if (empty($languagesToCopy)) {
@@ -1700,7 +1708,12 @@ class ContentService implements ContentServiceInterface
             $currentVersionInfo->contentInfo->contentTypeId
         );
 
-        // Find only translatable fields to update with selected languages
+        // Fields that are not translatable are stored in the main language, which a draft made in Exponential for a
+        // translation does not have. They get the value of the published version, also in the language of the draft.
+        $mainLanguageCode = $currentVersionInfo->contentInfo->mainLanguageCode;
+        $isMainLanguageMissing = !\in_array($mainLanguageCode, $versionInfo->languageCodes);
+
+        // Find the fields to update with selected languages
         $updateStruct = $this->newContentUpdateStruct();
         $updateStruct->initialLanguageCode = $versionInfo->initialLanguageCode;
 
@@ -1710,7 +1723,13 @@ class ContentService implements ContentServiceInterface
         foreach ($currentContent->getFields() as $field) {
             $fieldDefinition = $contentType->getFieldDefinition($field->fieldDefIdentifier);
 
-            if (!$fieldDefinition->isTranslatable || !\in_array($field->languageCode, $languagesToCopy)) {
+            if (!\in_array($field->languageCode, $languagesToCopy)) {
+                continue;
+            }
+            if (
+                !$fieldDefinition->isTranslatable
+                && (!$isMainLanguageMissing || $field->languageCode !== $mainLanguageCode)
+            ) {
                 continue;
             }
 

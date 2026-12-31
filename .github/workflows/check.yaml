@@ -1,23 +1,32 @@
-name: Languages of Exponential drafts in the old kernels
+name: Drafts of folders in the old kernels
 on:
     push:
         branches: [old-kernels-draft-languages-check]
 permissions:
     contents: read
+concurrency:
+    group: old-kernels
+    cancel-in-progress: true
 env:
     COMPOSER_NO_INTERACTION: 1
 jobs:
-    line25:
-        name: ezpublish-kernel 7.5
+    kernels:
+        name: ${{ matrix.repo }} on PHP ${{ matrix.php }}
         runs-on: ubuntu-latest
-        timeout-minutes: 40
+        timeout-minutes: 60
+        strategy:
+            fail-fast: false
+            matrix:
+                include:
+                    - {repo: ezpublish-kernel, ref: exponential-draft-languages-7.5, dir: o75, php: '7.4'}
+                    - {repo: ezplatform-kernel, ref: 1.3.x, dir: o13, php: '7.4'}
         steps:
             - uses: actions/checkout@v4
               with: {path: check}
             - uses: actions/checkout@v4
-              with: {repository: se7enxweb/ezpublish-kernel, ref: bookmarks-of-system-pages-7.5, path: package}
+              with: {repository: 'se7enxweb/${{ matrix.repo }}', ref: '${{ matrix.ref }}', path: package}
             - uses: shivammathur/setup-php@v2
-              with: {php-version: '7.4', coverage: none, extensions: 'intl, xsl, gd, curl, mbstring, pdo_sqlite, fileinfo', ini-values: 'memory_limit=-1', tools: 'composer:v2'}
+              with: {php-version: '${{ matrix.php }}', coverage: none, extensions: 'intl, xsl, gd, curl, mbstring, pdo_sqlite, fileinfo', ini-values: 'memory_limit=-1', tools: 'composer:v2'}
             - name: Install
               working-directory: package
               run: |
@@ -28,15 +37,12 @@ jobs:
             - name: Without and with the change
               working-directory: package
               run: |
-                  t=eZ/Publish/API/Repository/Tests; n=$GITHUB_WORKSPACE/check/new/o75
+                  t=eZ/Publish/API/Repository/Tests; n=$GITHUB_WORKSPACE/check/new/${{ matrix.dir }}
                   cp $n/$t/ExponentialDraftPublishingTest.php $t/
                   r() { vendor/bin/phpunit -c phpunit-integration-legacy.xml --colors=never --verbose $1; }
                   echo "=== without"; r $t/ExponentialDraftPublishingTest.php || true
-                  g=eZ/Publish/Core/Persistence/Legacy; u() { vendor/bin/phpunit -c phpunit.xml --colors=never $1; }
-                  cp $n/$g/Tests/User/Role/Gateway/DoctrineDatabaseTest.php $g/Tests/User/Role/Gateway/; cp $n/$g/Tests/User/_fixtures/roles_in_reverse.php $g/Tests/User/_fixtures/
-                  echo "=== role order without"; u $g/Tests/User/Role/Gateway/DoctrineDatabaseTest.php || true
                   cp -r $n/. .
-                  echo "=== role order with"; u $g/Tests/User | tee /tmp/u.txt || true; ! grep -qE "^(FAILURES|ERRORS)" /tmp/u.txt
-                  echo "=== with"; r $t/ExponentialDraftPublishingTest.php
-                  echo "=== content service"; r $t/ContentServiceTest.php | tail -40
-                  vendor/bin/phpunit -c phpunit.xml --colors=never --filter 'Location|Persistence.Cache' | tail -30 || true
+                  s=0; echo "=== with"; r $t/ExponentialDraftPublishingTest.php || s=1
+                  echo "=== content service"; r $t/ContentServiceTest.php > /tmp/c.txt 2>&1 || s=1; tail -40 /tmp/c.txt
+                  echo "=== unit"; vendor/bin/phpunit -c phpunit.xml --colors=never eZ/Publish/Core/Repository/Tests > /tmp/u.txt 2>&1 || s=1; tail -20 /tmp/u.txt
+                  exit $s
