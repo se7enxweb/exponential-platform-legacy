@@ -4,7 +4,7 @@ p=$1 t=$2 n=$3 here=$(cd "$(dirname "$0")" && pwd)
 unset COMPOSER_NO_AUDIT; composer --version; env | grep ^COMPOSER_ | grep -v AUTH
 export APP_SECRET=0123456789abcdef APP_ENV=prod APP_DEBUG=0 DATABASE_URL='mysql://root:root@127.0.0.1:3306/site?serverVersion=8.0.36&charset=utf8mb4'
 con() { rm -rf var/cache/prod; for c in list cache:clear lint:container "debug:container --parameter=own_site.marker"; do o=/out/$1-$(echo $c | tr -c 'a-z\n' _).txt; timeout 900 php bin/console $c > $o 2>&1; rc=$?; echo "   $1, $c: exit $rc"; [ $rc = 0 ] || grep -vE '^\s*$|Deprecat' $o | tail -60 | grep -vE '^ +(\./|›|arguments)' | head -8 | cut -c1-400; done; }
-[ $p = exponential-platform-nexus ] && adm=/adminui/login k5=s5n k6=s6n || adm=/admin/login k5=s5l k6=s6l
+[ $p = exponential-platform-nexus ] && adm=/adminui/login k5=s5n k6=s6n || adm=/admin/login k5=s5x k6=s6x
 mapped() { mysql -uroot -proot -h127.0.0.1 -e "SET GLOBAL log_output='TABLE'; SET GLOBAL general_log=1; TRUNCATE mysql.general_log" 2>/dev/null; curl -sL -o /dev/null http://127.0.0.1:$port/legacy_admin/user/login; echo "   $1, tables of users: $(mysql -N -uroot -proot -h127.0.0.1 -e "SELECT CONVERT(argument USING utf8mb4) FROM mysql.general_log WHERE command_type IN ('Query','Execute')" 2>/dev/null | grep -oE '(ibexa_|ez)user(_setting)?\b' | sort | uniq -c | xargs)"; }
 build() { yarn install > /out/yarn-$1.txt 2>&1 && if [ $k5 = s5n ]; then yarn build:prod && composer ibexa-assets; else yarn build && yarn ibexa:build; fi >> /out/yarn-$1.txt 2>&1; echo "   $1, front end: exit $?"; }
 git clone -q https://github.com/se7enxweb/$p.git /sites/p && cd /sites/p && git checkout -q $t || exit 1
@@ -66,7 +66,7 @@ if [ $p = exponential-platform-nexus ]; then
   step s4n; sed -i 's/^\( *\)$container->addCompilerPass(new CompilerPass\\ExponentialInstallerTagPass());/&\n\1$container->addCompilerPass(new CompilerPass\\ExponentialMediaInstallerArgumentsPass());/' src/Kernel.php; git diff src/Kernel.php | grep '^[-+] '
 fi
 secret; stay copy; echo "   changed against the project:"; git status --short
-links updated; step $k5; echo "5. exit $?"; links last; grep -E 'Executing|rror' /out/step-$k5.txt | cut -c1-200 | tail -12
+links 'after composer update --no-scripts'; (ls -la ezpublish_legacy/settings ezpublish_legacy/settings/override/ | head -40); step $k5; echo "5. exit $?"; links last; grep -E 'after cache|after post|SKIP|Done:' /out/step-$k5.txt; grep -E 'Executing|rror' /out/step-$k5.txt | cut -c1-200 | tail -12
 stay copy; setup; con last; pages last; mapped last; step s5b; echo "   committed: exit $?"; git show --stat --format=%s HEAD | tail -15; git status --short
 echo "   the next update:"; composer update --no-scripts --no-progress > /out/next.txt 2>&1; echo "   exit $?"; git status --short; stay copy
 git show --name-only --format= HEAD | grep -E '^(var|public/var|ezpublish_legacy|data)/' && echo "   DATA COMMITTED"

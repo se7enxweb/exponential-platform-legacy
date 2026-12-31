@@ -1,7 +1,7 @@
-name: Way out for two old projects
+name: The printed update order
 on: push
 concurrency:
-    group: way-out
+    group: notes-order
     cancel-in-progress: true
 permissions:
     contents: read
@@ -19,7 +19,6 @@ jobs:
             matrix:
                 include:
                     - {project: exponential-platform-legacy, tag: v5.0.3.11, next: v5.0.3.16, php: 8.4, node: 24, mode: put-back, last: v5.0.3.16}
-                    - {project: exponential-platform-nexus, tag: v1.2.0.8, next: v1.2.0.17, php: 8.3, node: 18, mode: put-back, last: v1.2.0.17}
         steps:
             - uses: actions/checkout@v4
             - uses: shivammathur/setup-php@v2
