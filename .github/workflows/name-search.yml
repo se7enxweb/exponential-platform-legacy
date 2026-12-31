@@ -1,0 +1,48 @@
+name: Name search on Solr
+on:
+  push:
+    branches: [name-search-check]
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { repository: se7enxweb/solr, ref: 6.x, path: solr }
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: '8.5', coverage: none, extensions: 'pdo_sqlite, pdo_mysql, pdo_pgsql, curl, intl, xsl, gd', ini-values: memory_limit=-1, tools: 'composer:v2' }
+      - name: Composer
+        run: |
+          unset COMPOSER_NO_AUDIT
+          echo "COMPOSER_NO_AUDIT=" >> "$GITHUB_ENV"
+          composer config -g github-oauth.github.com "${{ github.token }}"
+          sudo ln -s "$PWD/solr" /w
+          cd solr && composer update --no-interaction --no-progress
+      - name: Searches of the old and the new code
+        run: cp check/ContentName.php solr/src/lib/Query/Content/CriterionVisitor/ContentName.php && php check/queries.php
+      - name: Solr
+        run: |
+          docker run -d --name solr -p 8983:8983 -v "$PWD/solr:/w:ro" --entrypoint bash solr:10.0.0 -c '
+            cd /tmp; mkdir -p home; cp /opt/solr/server/solr/solr.xml home/
+            ALLOW_URLS=localhost:8983/solr bash /w/bin/generate-solr-config.sh --solr-install-dir=/opt/solr --solr-version=10.0.0 --destination-dir=/tmp/template/conf
+            SOLR_JETTY_HOST=0.0.0.0 /opt/solr/bin/solr start --user-managed -p 8983 --solr-home /tmp/home
+            /opt/solr/bin/solr create -c t -d /tmp/template --solr-url http://localhost:8983 && touch /tmp/ready; sleep 1200'
+          for i in $(seq 1 60); do docker exec solr test -e /tmp/ready && break; sleep 2; done
+          docker logs solr 2>&1 | tail -15
+          php check/ask.php
+      - name: Built-in search on SQLite
+        if: always()
+        run: DATABASE_URL=sqlite:////tmp/n.db php check/builtin.php
+      - name: Built-in search on MariaDB
+        if: always()
+        run: |
+          docker run -d --name m -p 3306:3306 -e MARIADB_ROOT_PASSWORD=root -e MARIADB_DATABASE=t mariadb:11.4 --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_520_ci
+          for i in $(seq 1 60); do docker exec m mariadb -h127.0.0.1 -uroot -proot -e 'SELECT 1' >/dev/null 2>&1 && break; sleep 2; done
+          DATABASE_URL='mysql://root:root@127.0.0.1:3306/t?charset=utf8mb4' php check/builtin.php
+      - name: Built-in search on PostgreSQL
+        if: always()
+        run: |
+          docker run -d --name p -p 5432:5432 -e POSTGRES_PASSWORD=root postgres:17
+          for i in $(seq 1 60); do docker exec p psql -h127.0.0.1 -Upostgres -c 'SELECT 1' >/dev/null 2>&1 && break; sleep 2; done
+          DATABASE_URL='postgresql://postgres:root@127.0.0.1:5432/postgres?charset=utf8' php check/builtin.php
