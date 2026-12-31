@@ -46,7 +46,7 @@ sudo systemctl start mysql; mysql -uroot -proot -h127.0.0.1 -e 'CREATE DATABASE 
 php bin/console exponential:install --no-interaction $type > /out/dbinstall.txt 2>&1; echo "   database: exit $?"; tail -3 /out/dbinstall.txt | cut -c1-300; setup
 build before; links before; con before; pages before; mapped before; git add -A; git commit -qm "The site in use"; k=/tmp/steps
 cp -r "$here/steps" $k
-step() { echo "   step $1"; sed 's/^/   > /' $k/$1.sh; . $k/$1.sh > /out/step-$1${2:-}.txt 2>&1; }
+step() { echo "   step $1"; sed 's/^/   > /' $k/$1.sh; case $1 in s[56][ln]) ( set -e; . $k/$1.sh ) ;; *) . $k/$1.sh ;; esac > /out/step-$1${2:-}.txt 2>&1; }
 # data: a database and a stored file that Git knows and that change, new uploads below var, and a database outside var
 data() { mkdir -p var/own public/var/own ezpublish_legacy/var/own data; for f in var/own/site.sqlite public/var/own/old.jpg data/site.sqlite; do echo first > $f; git add -f $f 2>/dev/null; done; git commit -qm "Data in Git"; }
 use() { for f in var/own/site.sqlite public/var/own/old.jpg data/site.sqlite; do echo "changed since, $1" > $f; done; for f in var/own/upload.jpg public/var/own/upload.jpg ezpublish_legacy/var/own/upload.jpg data/upload.jpg; do echo "new, $1" > $f; done; }
@@ -66,7 +66,7 @@ if [ $p = exponential-platform-nexus ]; then
   step s4n; sed -i 's/^\( *\)$container->addCompilerPass(new CompilerPass\\ExponentialInstallerTagPass());/&\n\1$container->addCompilerPass(new CompilerPass\\ExponentialMediaInstallerArgumentsPass());/' src/Kernel.php; git diff src/Kernel.php | grep '^[-+] '
 fi
 secret; stay copy; echo "   changed against the project:"; git status --short
-links updated; step $k5; echo "5. exit $?"; links last; grep -E 'Executing|rror' /out/step-$k5.txt | cut -c1-200 | tail -12
+links updated; echo '   what stands in settings/override:'; ls -la ezpublish_legacy/settings/override/ 2>&1 | head; grep -n webpack-sources package.json; step $k5; echo "5. exit $?"; links last; grep -E 'Executing|rror' /out/step-$k5.txt | cut -c1-200 | tail -12
 stay copy; setup; con last; pages last; mapped last; step s5b; echo "   committed: exit $?"; git show --stat --format=%s HEAD | tail -15; git status --short
 echo "   the next update:"; composer update --no-scripts --no-progress > /out/next.txt 2>&1; echo "   exit $?"; git status --short; stay copy
 git show --name-only --format= HEAD | grep -E '^(var|public/var|ezpublish_legacy|data)/' && echo "   DATA COMMITTED"
