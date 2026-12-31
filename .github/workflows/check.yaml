@@ -8,7 +8,6 @@ permissions:
 env:
     COMPOSER_NO_INTERACTION: 1
     COMPOSER_MEMORY_LIMIT: -1
-    COMPOSER_NO_SECURITY_BLOCKING: 1
 jobs:
     built:
         name: Nexus ${{ matrix.tag }}
