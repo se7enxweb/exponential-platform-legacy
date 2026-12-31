@@ -14,6 +14,6 @@ composer audit --locked > /out/audit.txt 2>&1; echo "   composer audit: exit $?"
 grep -E 'Unconfiguring' /out/update.txt; echo "--- bundles.php"; diff /out/bundles1.php config/bundles.php
 composer show 2>/dev/null | grep -E '^(se7enxweb/(exponential-platform-dxp-core|exponential-platform-dxp|synergy|site-bundle|jms-translation-bundle)|ibexa/jms|netgen/layouts-core) ' | awk '{print "   "$1,$2}'
 con after
-f=$(git diff --name-only --diff-filter=AM $t $n -- config src templates | grep -v bundles.php); echo "--- other files the next version changed:" $f
+f=$(git diff --name-only --diff-filter=AM $t $n -- config src templates | grep -v bundles.php); f="$f config/bundles.php"; echo "--- bundles.php of the next version, and the other files it changed:" $f
 \cp -r var /tmp/var-after; git checkout -q $n -- $f; echo "3. with these files too"; con files
 [ "$(tail -1 /out/files-list.txt)" ] && grep -q 'cache:clear' /out/files-list.txt || exit 1
