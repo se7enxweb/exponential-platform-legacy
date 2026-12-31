@@ -3,7 +3,7 @@ oneup_flysystem:
     adapters:
         default_adapter:
             local:
-                location: '%kernel.cache_dir%/flysystem'
+                location: '%kernel.project_dir%/var/storage/flysystem'
     filesystems:
         default_filesystem:
             adapter: default_adapter

@@ -233,12 +233,13 @@ logs (Exponential 6 book, chapter 10.10); Symfony's log is not rotated, so add a
 
 ## 9.7 Backups and restore
 
-A consistent backup has four parts, taken together:
+A consistent backup has these parts, taken together:
 
 | Part | Where |
 |---|---|
 | The database | one database for both kernels (`mysqldump --single-transaction`, `pg_dump`, or the SQLite file copied with `sqlite3 <file> ".backup <copy>"`) |
 | Uploaded files | `ezpublish_legacy/var/site/storage/` (2.5, 3.x); on 4.6 and 5.x `src/LegacyRoot/var/site/storage/`, which `ezpublish_legacy/var/site/storage` links to. The web root's `var` is a link to `ezpublish_legacy/var`, so this one directory is the storage of both kernels |
+| Files your own code stores | `var/storage/flysystem/`, if it uses the [default file storage](../../INSTALL.md#files-in-the-default-file-storage) |
 | Configuration and secrets | `app/config/parameters.yml` (2.5) or `.env.local` (later), `config/jwt/` (3.x and later, REST JWT keys), the legacy overrides ([8.9](08-configuration.md#89-where-the-files-are-line-by-line)) |
 | Code | the git checkout plus `composer.lock` |
 
