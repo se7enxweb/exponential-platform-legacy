@@ -22,9 +22,10 @@ if [ $case = by-hand ]; then
     echo "4. afterwards"; all
 else
     python3 $H/local.py /sites/pi 6.0.0.5
-    echo "1. composer update with its scripts; the published plugin is in the lock, the new one comes with the update"; run composer update --no-progress; versions
+    echo "1. composer update --no-scripts: only the plugin can move the container; the published plugin is in the lock, the new one comes with the update"; cp -r var/cache/prod /tmp/old; run composer update --no-scripts --no-progress; versions
     grep -E 'var/cache|could not be moved|returned with error' /out/$n.txt | cut -c1-300; tail -4 /out/$n.txt | cut -c1-300; ls -d var/cache/*; line
     echo "2. afterwards"; all
+    echo "2b. the same update with the plugin switched off: the old container in place"; mv var/cache/prod /tmp/new; cp -rp /tmp/old var/cache/prod; run php bin/console list; mv var/cache/prod /tmp/old2; mv /tmp/new var/cache/prod
     echo "3. composer install without changes: the container stays"; run composer install --no-scripts --no-progress; grep -c 'was built before this update' /out/$n.txt; ls -d var/cache/*
 fi
 exit 0

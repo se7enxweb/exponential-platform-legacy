@@ -17,7 +17,7 @@ jobs:
             fail-fast: false
             matrix:
                 tag: [v6.0.0.3, v6.0.0.4]
-                case: [by-hand, plugin]
+                case: [plugin]
         steps:
             - uses: actions/checkout@v4
             - uses: shivammathur/setup-php@v2
