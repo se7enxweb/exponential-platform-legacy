@@ -5,10 +5,12 @@ unset COMPOSER_NO_AUDIT; composer --version; env | grep ^COMPOSER_ | grep -v AUT
 export APP_SECRET=0123456789abcdef APP_ENV=prod APP_DEBUG=0 DATABASE_URL='mysql://root:root@127.0.0.1:3306/site?serverVersion=8.0.36&charset=utf8mb4'
 con() { rm -rf var/cache/prod; for c in list cache:clear lint:container "debug:container --parameter=own_site.marker"; do o=/out/$1-$(echo $c | tr -c 'a-z\n' _).txt; timeout 900 php bin/console $c > $o 2>&1; rc=$?; echo "   $1, $c: exit $rc"; [ $rc = 0 ] || grep -vE '^\s*$|Deprecat' $o | tail -60 | grep -vE '^ +(\./|›|arguments)' | head -8 | cut -c1-400; done; }
 [ $p = exponential-platform-nexus ] && adm=/adminui/login k5=s5n k6=s6n || adm=/admin/login k5=s5l k6=s6l
-[ $p = exponential-platform-nexus ] || export DATABASE_URL='sqlite:///%kernel.project_dir%/var/data_prod.db'
+mapped() { mysql -uroot -proot -h127.0.0.1 -e "SET GLOBAL log_output='TABLE'; SET GLOBAL general_log=1; TRUNCATE mysql.general_log" 2>/dev/null; curl -sL -o /dev/null http://127.0.0.1:$port/legacy_admin/user/login; echo "   $1, tables of users: $(mysql -N -uroot -proot -h127.0.0.1 -e "SELECT CONVERT(argument USING utf8mb4) FROM mysql.general_log WHERE command_type IN ('Query','Execute')" 2>/dev/null | grep -oE '(ibexa_|ez)user(_setting)?\b' | sort | uniq -c | xargs)"; }
 build() { yarn install > /out/yarn-$1.txt 2>&1 && if [ $k5 = s5n ]; then yarn build:prod && composer ibexa-assets; else yarn build && yarn ibexa:build; fi >> /out/yarn-$1.txt 2>&1; echo "   $1, front end: exit $?"; }
 git clone -q https://github.com/se7enxweb/$p.git /sites/p && cd /sites/p && git checkout -q $t || exit 1
-composer install --no-scripts --no-progress > /out/install.txt 2>&1 || { tail -20 /out/install.txt; exit 1; }
+composer install --no-progress > /out/install.txt 2>&1 || { tail -20 /out/install.txt; exit 1; }
+links() { for l in ezpublish_legacy/settings/override ezpublish_legacy/extension/app ezpublish_legacy/settings/siteaccess/legacy_admin; do if [ -L $l ]; then echo "   $1, $l -> $(readlink $l)"; elif [ -e $l ]; then echo "   $1, $l: a real path"; else echo "   $1, $l: missing"; fi; done; }
+grep -iE 'SKIP|Done:|WARN' /out/install.txt | head; links installed
 if [ -z "$n" ]; then echo "$t as published"; con newest; exit 0; fi
 mkdir -p src/OwnSite
 cat > src/OwnSite/OwnSiteBundle.php <<'P'
@@ -42,7 +44,7 @@ git add -A; git commit -qm "Before the update"; echo "1. $t with a bundle, a sec
 sudo systemctl start mysql; mysql -uroot -proot -h127.0.0.1 -e 'CREATE DATABASE site CHARACTER SET utf8mb4' 2>/dev/null
 [ $p = exponential-platform-nexus ] && type=exponential-media || type=exponential-oss
 php bin/console exponential:install --no-interaction $type > /out/dbinstall.txt 2>&1; echo "   database: exit $?"; tail -3 /out/dbinstall.txt | cut -c1-300; setup
-build before; con before; pages before; git add -A; git commit -qm "The site in use"; k=/tmp/steps
+build before; links before; con before; pages before; mapped before; git add -A; git commit -qm "The site in use"; k=/tmp/steps
 cp -r "$here/steps" $k
 step() { echo "   step $1"; sed 's/^/   > /' $k/$1.sh; . $k/$1.sh > /out/step-$1${2:-}.txt 2>&1; }
 # data: a database and a stored file that Git knows and that change, new uploads below var, and a database outside var
@@ -64,24 +66,13 @@ if [ $p = exponential-platform-nexus ]; then
   step s4n; sed -i 's/^\( *\)$container->addCompilerPass(new CompilerPass\\ExponentialInstallerTagPass());/&\n\1$container->addCompilerPass(new CompilerPass\\ExponentialMediaInstallerArgumentsPass());/' src/Kernel.php; git diff src/Kernel.php | grep '^[-+] '
 fi
 secret; stay copy; echo "   changed against the project:"; git status --short
-step $k5; echo "5. exit $?"; grep -E 'Executing|rror' /out/step-$k5.txt | cut -c1-200 | tail -12
-stay copy; setup; con last; pages last; step s5b; echo "   committed: exit $?"; git show --stat --format=%s HEAD | tail -15; git status --short
+links updated; step $k5; echo "5. exit $?"; links last; grep -E 'Executing|rror' /out/step-$k5.txt | cut -c1-200 | tail -12
+stay copy; setup; con last; pages last; mapped last; step s5b; echo "   committed: exit $?"; git show --stat --format=%s HEAD | tail -15; git status --short
 echo "   the next update:"; composer update --no-scripts --no-progress > /out/next.txt 2>&1; echo "   exit $?"; git status --short; stay copy
 git show --name-only --format= HEAD | grep -E '^(var|public/var|ezpublish_legacy|data)/' && echo "   DATA COMMITTED"
 echo "6. the live server"; cd /sites/live; port=8100; 
-step $k6; echo "   exit $?"; grep -E 'rror|Aborting' /out/step-$k6.txt | cut -c1-200 | head; secret; stay live; git status --short; setup; con live; pages live
+links live0; step $k6; echo "   exit $?"; links live; grep -E 'rror|Aborting' /out/step-$k6.txt | cut -c1-200 | head; secret; stay live; git status --short; setup; con live; pages live; mapped live
 git diff --stat HEAD -- .env .env.dev .gitignore config src symfony.lock
 ok=0; for a in $(grep '^   before, page .*: 200,' /out/pages.txt | sed 's/.*page \(.*\): 200,.*/\1/'); do ok=1; for w in last live; do grep -q "^   $w, page $a: 200," /out/pages.txt || { echo "   $a worked before and not any more: $w"; ok=2; }; done; done
 [ $ok = 1 ] && echo "   every page that worked before works afterwards"
-(
-  [ $k5 = s5l ] || exit 0
-  # the old version without any update, on MySQL, with a database of its own installer
-  sudo cp -a /sites/p /sites/fresh; cd /sites/fresh; git -C /sites/p log --format='%h %s' | head -8; git checkout -qf "$t" || git reset -q --hard "$t"; composer install --no-scripts > /out/fresh.txt 2>&1; git checkout -qf "$t"; git reset -q --hard
-  export DATABASE_URL='mysql://root:root@127.0.0.1:3306/site?serverVersion=8.0.36&charset=utf8mb4'
-  echo APP_SECRET=0123456789abcdef >> .env.local; sed -i "s#^DATABASE_URL=.*#DATABASE_URL=\"mysql://root:root@127.0.0.1:3306/site?serverVersion=8.0.36\&charset=utf8mb4\"#" .env.local; grep -c mysql .env.local
-  mv var/cache/prod var/cache/away; php bin/console exponential:install --no-interaction exponential-oss > /out/fresh-install.txt 2>&1; echo "$t on MySQL without an update: installer exit $?"; setup; php bin/console cache:clear > /dev/null 2>&1
-  mysql -uroot -proot -h127.0.0.1 -e "SELECT VERSION(), @@sql_mode; SET GLOBAL general_log_file='/tmp/general.log'; SET GLOBAL general_log=1" 2>/dev/null
-  php -S 127.0.0.1:8300 -t public /tmp/router.php > /out/server-fresh.txt 2>&1 & sleep 3; curl -sL -o /out/fresh-page.html -w '   legacy administration: %{http_code}\n' http://127.0.0.1:8300/legacy_admin/user/login
-  grep -a 'mysqli_sql' /out/server-fresh.txt | cut -c1-300 | head -2; sudo cat /tmp/general.log > /out/general.log; echo "   the last statements:"; tail -8 /out/general.log | cut -c1-700
-)
 cd /sites/p; php bin/console debug:container --parameter=own_site.marker | grep -q 'line of the project works' && secret | grep -q 'in place' && [ "$(grep -c 'all 7' /out/stay.txt)" = 4 ] && [ $ok = 1 ]
