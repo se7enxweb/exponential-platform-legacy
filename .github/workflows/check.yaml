@@ -68,6 +68,13 @@ jobs:
                   cp /tmp/page.html /tmp/out/login.html; grep -c 'name="_username"' /tmp/page.html || bad=1
                   c=$(curl -s -o /dev/null -w '%{http_code}' $b/bundles/ibexaadminui/img/exponential-platform-dxp-logo.svg); echo "logo file: $c, expected $LOGO"; [ "$c" = "$LOGO" ] || bad=1
                   for u in $(grep -oE '(href|src)="/[^"]+\.(css|js|svg|png|ico)[^"]*"' /tmp/page.html | cut -d'"' -f2 | sort -u); do c=$(curl -s -o /dev/null -w '%{http_code}' "$b$u"); echo "$c $u"; [ "$c" = 200 ] || bad=1; done
+                  echo "--- why: the first failing address, then the same page in the published tree"
+                  for u in $(grep -oE '(href|src)="/assets/bundles/[^"]+"' /tmp/page.html | cut -d'"' -f2 | sort -u); do echo "== $u"; curl -s "$b$u" | sed 's/<[^>]*>//g' | grep -v '^ *$' | head -c 600; echo; done
+                  tail -n 12 var/log/dev.log | cut -c1-900 || true
+                  mkdir /tmp/o; git -C "$GITHUB_WORKSPACE/p" archive HEAD | tar -x -C /tmp/o; cd /tmp/o; php bin/console cache:clear > /dev/null
+                  php -S 127.0.0.1:8001 -t public /tmp/router.php > /tmp/out/server-old.txt 2>&1 & sleep 4; o=http://127.0.0.1:8001
+                  curl -sL -o /tmp/old.html $o/admin/login
+                  for u in $(grep -oE '(href|src)="/[^"]+\.(css|js|svg|png|ico)[^"]*"' /tmp/old.html | cut -d'"' -f2 | sort -u); do echo "published: $(curl -s -o /dev/null -w '%{http_code}' "$o$u") $u"; done
                   exit $bad
             - uses: actions/upload-artifact@v4
               if: always()
