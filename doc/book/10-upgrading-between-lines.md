@@ -120,6 +120,9 @@ composer update --with-all-dependencies            # on staging; review the plan
 php bin/console cache:clear --env=prod
 ```
 
+On line 6, if a command stops after the update, `cache:clear` included, move `var/cache/prod` away and check
+`config/bundles.php`: [If the console stops after an update](../../INSTALL.md#if-the-console-stops-after-an-update).
+
 The line's Composer scripts then link the legacy kernel's assets and extensions and regenerate its autoloads
 (2.5: `legacy-scripts`; 3.x and later: `auto-scripts` plus `project-scripts`, with `php bin/install-legacy-links` on
 4.6 and 5). Afterwards apply the legacy kernel's database update if the kernel version moved ([10.7](#107-the-legacy-kernel-inside-every-line))
