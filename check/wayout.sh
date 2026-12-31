@@ -25,17 +25,33 @@ class OwnSiteBundle extends Bundle
 }
 P
 sed -i 's#^\];#    App\\OwnSite\\OwnSiteBundle::class => ['"'all'"' => true],\n];#' config/bundles.php; php -l config/bundles.php; tail -3 config/bundles.php
-git add src config; git -c user.name=t -c user.email=t@example.org commit -qm own; own=$(git rev-parse HEAD)
-echo "1. $t with a bundle of its own"; con before; \cp config/bundles.php /out/bundles-before.php
-git checkout -q $n -- composer.json; composer update --no-scripts --no-progress > /out/update.txt 2>&1; rc=$?; echo "2. composer update with the composer.json of $n: exit $rc"; [ $rc = 0 ] || { grep -A25 'Problem 1' /out/update.txt | cut -c1-300; exit 1; }
-composer audit --locked > /out/audit.txt 2>&1; echo "   composer audit: exit $?"; grep -E 'CVE|Advisory ID|Package ' /out/audit.txt | cut -c1-160
-\cp config/bundles.php /out/bundles-after.php; git add -A; git diff --cached --no-renames --name-status $own | grep -vE 'vendor/' | tee /out/changed.txt; git diff --cached $own -- . ':!composer.lock' ':!symfony.lock' > /out/changed.diff
-echo "--- bundles.php"; diff /out/bundles-before.php config/bundles.php; con after
-echo "3. every removed line of bundles.php put back, nothing else"
-php -r '[$a,$b]=[file("/out/bundles-before.php"),file("config/bundles.php")]; $m=array_filter($a,fn($l)=>str_contains($l,"::class")&&!in_array($l,$b,true)); $e=array_search("];\n",$b,true); if($e===false)$e=count($b)-1; array_splice($b,$e,0,$m); file_put_contents("config/bundles.php",implode("",$b)); echo count($m)," lines put back\n";'
-con lines
-echo "4. every file of the project that Flex changed or removed put back (all but composer.json, composer.lock, symfony.lock)"
-git checkout -q $own -- . ':!composer.json' ':!composer.lock' ':!symfony.lock'; git diff --cached --no-renames --name-status $own | grep -v vendor/; con files
-echo "5. and the files Flex added taken away again"
-for f in $(git diff --cached --no-renames --name-only --diff-filter=A $own | grep -v ^vendor/); do mkdir -p /tmp/added/$(dirname $f); mv $f /tmp/added/$f; echo "   $f"; done; con clean
-[ "$(grep -c 'the line of the project works' /out/files-debug*.txt /out/clean-debug*.txt | grep -c ':1')" -ge 1 ]
+mode=$4 last=$5; url=https://raw.githubusercontent.com/se7enxweb/$p
+git config user.name t; git config user.email t@example.org
+echo 'APP_SECRET=secretoftheproject' >> .env
+secret() { [ "$(grep '^APP_SECRET=' .env | tail -1)" = APP_SECRET=secretoftheproject ] && echo "   the project's own secret is in place" || echo "   THE SECRET OF THE PROJECT IS NOT THE LAST ONE ANY MORE"; }
+git add -A; git commit -qm "Before the update"; echo "1. $t with a bundle and a secret of its own, way: $mode"; con before
+curl -sf -o composer.json $url/$n/composer.json; git add composer.json; git commit -qm "composer.json of the next version"
+if [ $mode = without-flex ]; then composer config allow-plugins.symfony/flex false; git diff composer.json | grep '^[-+] '; fi
+composer update --no-scripts --no-progress > /out/update.txt 2>&1; rc=$?; echo "2. composer update: exit $rc"; [ $rc = 0 ] || { tail -30 /out/update.txt; exit 1; }
+grep -ciE 'Configuring|Symfony operations' /out/update.txt
+[ $mode = without-flex ] && composer config allow-plugins.symfony/flex true
+composer audit --locked > /out/audit.txt 2>&1; echo "   composer audit: exit $?"; grep -E 'CVE|Advisory ID|Package |No sec' /out/audit.txt | cut -c1-160
+echo "   changed files:"; git status --short | grep -v '^??'; echo "   new files:"; git status --short | grep '^??' | head -40; secret
+if [ $mode = put-back ]; then
+  git checkout HEAD -- . ':!composer.json' ':!composer.lock' ':!symfony.lock'
+  git clean -fd -e config/packages/synergy.yaml > /out/clean.txt; echo "3. files back, $(wc -l < /out/clean.txt) new ones away"
+else curl -sf -o config/packages/synergy.yaml $url/$n/config/packages/synergy.yaml; echo "3. synergy.yaml of $n"; fi
+if [ $p = exponential-platform-nexus ]; then
+  con own; echo "   the new class of $n and its line in src/Kernel.php"; c=src/DependencyInjection/CompilerPass/ExponentialMediaInstallerArgumentsPass.php; curl -sf -o $c $url/$n/$c
+  sed -i 's/^\( *\)$container->addCompilerPass(new CompilerPass\\ExponentialInstallerTagPass());/&\n\1$container->addCompilerPass(new CompilerPass\\ExponentialMediaInstallerArgumentsPass());/' src/Kernel.php; git diff src/Kernel.php | grep '^[-+] '
+fi
+con ready; secret; echo "   changed against the project:"; git status --short
+ok=1; php bin/console list > /dev/null || ok=0; php bin/console debug:container --parameter=own_site.marker | grep -q 'line of the project works' || ok=0
+echo "4. composer install with its scripts"; git add -A; git commit -qm "After the update"
+composer install --no-progress > /out/install2.txt 2>&1; echo "   exit $?"; tail -4 /out/install2.txt | cut -c1-300; git status --short | head -20; git add -A; git commit -qm x > /dev/null
+echo "5. a page, with an empty database"
+timeout 300 php bin/console doctrine:database:create > /dev/null 2>&1; php -S 127.0.0.1:8000 -t public > /out/server.txt 2>&1 & sleep 3
+curl -s -o /out/page.html -w '   /: %{http_code}\n' http://127.0.0.1:8000/; sed 's/<[^>]*>//g' /out/page.html | grep -v '^ *$' | head -5 | cut -c1-200; tail -3 var/log/prod.log 2>/dev/null | cut -c1-400
+echo "6. the next update, with Flex on and the composer.json of $last"
+curl -sf -o composer.json $url/$last/composer.json; git add -A; git commit -qm y > /dev/null; composer update --no-scripts --no-progress > /out/update2.txt 2>&1; echo "   exit $?"; grep -E 'Nothing to|Unconfiguring|Configuring|Upgrading|Installing|Removing' /out/update2.txt | sort -u | head -20; git status --short | head -30; secret; con second
+[ $ok = 1 ]
