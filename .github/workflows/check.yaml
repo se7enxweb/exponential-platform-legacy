@@ -9,16 +9,14 @@ env:
     COMPOSER_NO_INTERACTION: 1
     COMPOSER_MEMORY_LIMIT: -1
     COMPOSER_NO_SECURITY_BLOCKING: 1
+    COMPOSER_PROCESS_TIMEOUT: 0
     ADMIN_UI: '6.0.0.3'
     LOGO: '200'
-    APP_ENV: prod
-    APP_DEBUG: 0
-    APP_SECRET: 0123456789abcdef0123456789abcdef
 jobs:
     lock:
         name: DXP starter with admin-ui 6.0.0.3
         runs-on: ubuntu-latest
-        timeout-minutes: 45
+        timeout-minutes: 60
         steps:
             - uses: actions/checkout@v4
               with: {repository: se7enxweb/exponential-platform-dxp-starter, ref: welcome-page-names-2.x, path: p}
@@ -26,28 +24,49 @@ jobs:
               with:
                   php-version: '8.4'
                   coverage: none
-                  extensions: gd, curl, intl, xsl, xml, mbstring, zip, sodium, pdo_sqlite, sqlite3
+                  extensions: gd, curl, intl, xsl, xml, mbstring, ctype, iconv, zip, sodium, pdo_sqlite, sqlite3
                   ini-values: memory_limit=-1, date.timezone=UTC
                   tools: composer:v2
-            - name: New lock file, installation and pages
+            - uses: actions/setup-node@v4
+              with: {node-version: '24'}
+            - name: New lock file and vendor
               working-directory: p
               run: |
+                  set -o pipefail
                   composer config -g github-oauth.github.com "${{ github.token }}"
-                  mkdir -p /tmp/out; cp composer.lock /tmp/out/lock-before.json; cp config/bundles.php /tmp/out/bundles-before.php
-                  composer install --no-scripts --no-progress > /tmp/out/install.txt 2>&1 || { tail -30 /tmp/out/install.txt; exit 1; }
-                  composer update "se7enxweb/admin-ui:$ADMIN_UI" --with-all-dependencies --no-scripts --no-progress 2>&1 | tee /tmp/out/update.txt | grep -E "^  - (Upgrading|Installing|Removing|Downgrading|Unconf|Conf)|rror" || true
-                  cp composer.lock symfony.lock config/bundles.php /tmp/out/; git status --short; git diff --stat
-                  composer validate --no-check-publish --no-check-all
+                  mkdir -p /tmp/out
+                  composer update "se7enxweb/admin-ui:$ADMIN_UI" --no-scripts --no-progress 2>&1 | tee /tmp/out/update.txt
                   composer show se7enxweb/admin-ui | grep -E "^versions.*$ADMIN_UI"
-                  [ "$(git status --short config/bundles.php)" = "" ] || { git diff config/bundles.php; git checkout config/bundles.php; }
-                  export DATABASE_URL="sqlite:///$PWD/var/data.db"; mkdir -p var public/build; [ -e public/build/manifest.json ] || echo '{}' > public/build/manifest.json
-                  printf 'webpack_encore:\n    strict_mode: false\n' > config/packages/zz_proof.yaml
-                  php bin/console cache:clear 2>&1 | grep -v Deprec | tail -5; php bin/console assets:install public > /dev/null 2>&1
-                  php bin/console exponential:install --no-interaction exponential-oss > /tmp/out/site.txt 2>&1 || { grep -v '^{' /tmp/out/site.txt | tail -20; exit 1; }
-                  echo '<?php $f=__DIR__."/public".parse_url($_SERVER["REQUEST_URI"],PHP_URL_PATH); if(is_file($f)) return false; $_SERVER["SCRIPT_FILENAME"]=__DIR__."/public/index.php"; $_SERVER["SCRIPT_NAME"]="/index.php"; require $_SERVER["SCRIPT_FILENAME"];' > router.php
-                  php -S 127.0.0.1:8000 -t public router.php > /tmp/out/server.txt 2>&1 & sleep 3; bad=0
-                  for page in / /admin/login; do code=$(curl -sL -o page.html -w '%{http_code}' http://127.0.0.1:8000$page); echo "$page $code"; [ "$code" = 200 ] || bad=1; done
-                  c=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8000/bundles/ibexaadminui/img/exponential-platform-dxp-logo.svg); echo "logo file: $c, expected $LOGO"; [ "$c" = "$LOGO" ] || bad=1
+                  find vendor -name .git -prune -exec rm -rf {} +
+                  php .github/scripts/check-vendor.php
+                  git status --short -- . ':!vendor'
+            - name: Built files
+              working-directory: p
+              run: |
+                  corepack enable || npm install -g yarn
+                  composer run-script auto-scripts > /tmp/out/scripts.txt 2>&1 || { tail -60 /tmp/out/scripts.txt; exit 1; }
+                  yarn build > /tmp/out/build.txt 2>&1 || { tail -40 /tmp/out/build.txt; exit 1; }
+                  php bin/console assets:install --symlink --relative public
+                  git status --short -- . ':!vendor' ':!public' | tee /tmp/out/other.txt
+            - name: The changed files
+              if: always()
+              working-directory: p
+              run: |
+                  git add -A -f vendor; git add -A public composer.lock symfony.lock
+                  git diff --cached --shortstat; git diff --cached --name-status --no-renames | tee /tmp/out/files.txt | grep -v 'vendor/se7enxweb/admin-ui/' | head -200
+                  git diff --cached --name-only --no-renames --diff-filter=d > /tmp/list; tar -cf /tmp/out/files.tar -T /tmp/list
+            - name: The committed tree serves its pages
+              working-directory: p
+              run: |
+                  git stash list; rm -rf /tmp/t; mkdir /tmp/t; git checkout-index -a --prefix=/tmp/t/; cd /tmp/t
+                  php .github/scripts/check-vendor.php
+                  curl -sfo /tmp/router.php --retry 5 --retry-all-errors https://raw.githubusercontent.com/se7enxweb/gh-workflows/main/actions/exponential-browser-tests/router.php
+                  php bin/console cache:clear
+                  php -S 127.0.0.1:8000 -t public /tmp/router.php > /tmp/out/server.txt 2>&1 & sleep 4; bad=0; b=http://127.0.0.1:8000
+                  for page in / /admin/login; do code=$(curl -sL -o /tmp/page.html -w '%{http_code}' $b$page); echo "$page $code"; [ "$code" = 200 ] || bad=1; done
+                  cp /tmp/page.html /tmp/out/login.html; grep -c 'name="_username"' /tmp/page.html || bad=1
+                  c=$(curl -s -o /dev/null -w '%{http_code}' $b/bundles/ibexaadminui/img/exponential-platform-dxp-logo.svg); echo "logo file: $c, expected $LOGO"; [ "$c" = "$LOGO" ] || bad=1
+                  for u in $(grep -oE '(href|src)="/[^"]+\.(css|js|svg|png|ico)[^"]*"' /tmp/page.html | cut -d'"' -f2 | sort -u); do c=$(curl -s -o /dev/null -w '%{http_code}' "$b$u"); echo "$c $u"; [ "$c" = 200 ] || bad=1; done
                   exit $bad
             - uses: actions/upload-artifact@v4
               if: always()
