@@ -167,6 +167,11 @@ override layout are in [INSTALL.md](INSTALL.md).
 
 ## One database for both kernels: the language bitmask
 
+**How many content languages?** At most 62 today, on every line of Exponential Platform, Nexus, Legacy and DXP: each language
+is one bit of the mask, and each can be the main language of content. Exponential 6.0.15 (main branch) on a database of its
+own has no fixed maximum number of content languages. Do not switch its further languages on
+(`./console exp:language:extra`) in a database that a Platform uses.
+
 Upstream Ibexa 6.0 removed the language bitmask from the content tables (`language_mask` and the
 always-available bit in `language_id`). The Exponential 6 kernel reads and writes content through that bitmask.
 The se7enxweb 6.x platform kernel keeps it, so both kernels go on sharing one database without a conversion, and
