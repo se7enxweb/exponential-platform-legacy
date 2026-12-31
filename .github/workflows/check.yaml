@@ -35,7 +35,7 @@ jobs:
                   set -o pipefail
                   composer config -g github-oauth.github.com "${{ github.token }}"
                   mkdir -p /tmp/out
-                  composer update "se7enxweb/admin-ui:$ADMIN_UI" --no-scripts --no-progress 2>&1 | tee /tmp/out/update.txt
+                  composer update "se7enxweb/admin-ui:$ADMIN_UI" se7enxweb/design-system-twig --no-scripts --no-progress 2>&1 | tee /tmp/out/update.txt
                   composer show se7enxweb/admin-ui | grep -E "^versions.*$ADMIN_UI"
                   find vendor -name .git -prune -exec rm -rf {} +
                   php .github/scripts/check-vendor.php
