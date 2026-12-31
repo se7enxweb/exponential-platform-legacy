@@ -2,7 +2,7 @@
 # wayout.sh project tag next: an old project takes over the composer.json of the next version, updates, and puts back its own files
 p=$1 t=$2 n=$3
 unset COMPOSER_NO_AUDIT; composer --version; env | grep ^COMPOSER_ | grep -v AUTH
-export APP_SECRET=0123456789abcdef APP_ENV=prod APP_DEBUG=0 DATABASE_URL=sqlite:////tmp/site.db
+export APP_SECRET=0123456789abcdef APP_ENV=prod APP_DEBUG=0 DATABASE_URL='mysql://root:root@127.0.0.1:3306/site?serverVersion=8.0.36&charset=utf8mb4'
 con() { rm -rf var/cache/prod; for c in list cache:clear lint:container "debug:container --parameter=own_site.marker"; do o=/out/$1-$(echo $c | tr -c 'a-z\n' _).txt; timeout 900 php bin/console $c > $o 2>&1; rc=$?; echo "   $1, $c: exit $rc"; [ $rc = 0 ] || grep -vE '^\s*$|Deprecat' $o | tail -60 | grep -vE '^ +(\./|›|arguments)' | head -8 | cut -c1-400; done; }
 git clone -q https://github.com/se7enxweb/$p.git /sites/p && cd /sites/p && git checkout -q $t || exit 1
 composer install --no-scripts --no-progress > /out/install.txt 2>&1 || { tail -20 /out/install.txt; exit 1; }
@@ -25,33 +25,34 @@ class OwnSiteBundle extends Bundle
 }
 P
 sed -i 's#^\];#    App\\OwnSite\\OwnSiteBundle::class => ['"'all'"' => true],\n];#' config/bundles.php; php -l config/bundles.php; tail -3 config/bundles.php
-mode=$4 last=$5; url=https://raw.githubusercontent.com/se7enxweb/$p
+url=https://raw.githubusercontent.com/se7enxweb/$p; port=8000
 git config user.name t; git config user.email t@example.org
 echo 'APP_SECRET=secretoftheproject' >> .env
 secret() { [ "$(grep '^APP_SECRET=' .env | tail -1)" = APP_SECRET=secretoftheproject ] && echo "   the project's own secret is in place" || echo "   THE SECRET OF THE PROJECT IS NOT THE LAST ONE ANY MORE"; }
-git add -A; git commit -qm "Before the update"; echo "1. $t with a bundle and a secret of its own, way: $mode"; con before
-curl -sf -o composer.json $url/$n/composer.json; git add composer.json; git commit -qm "composer.json of the next version"
-if [ $mode = without-flex ]; then composer config allow-plugins.symfony/flex false; git diff composer.json | grep '^[-+] '; fi
-composer update --no-scripts --no-progress > /out/update.txt 2>&1; rc=$?; echo "2. composer update: exit $rc"; [ $rc = 0 ] || { tail -30 /out/update.txt; exit 1; }
-grep -ciE 'Configuring|Symfony operations' /out/update.txt
-[ $mode = without-flex ] && composer config allow-plugins.symfony/flex true
-composer audit --locked > /out/audit.txt 2>&1; echo "   composer audit: exit $?"; grep -E 'CVE|Advisory ID|Package |No sec' /out/audit.txt | cut -c1-160
+curl -sf -o /tmp/router.php https://raw.githubusercontent.com/se7enxweb/gh-workflows/main/actions/exponential-browser-tests/router.php
+pages() { port=$((port+1)); php -S 127.0.0.1:$port -t public /tmp/router.php > /out/server-$1.txt 2>&1 & sleep 3; for a in / /admin/login /legacy_admin/user/login; do c=$(curl -sL -o /out/$1-page$(echo $a | tr / _).html -w '%{http_code}' http://127.0.0.1:$port$a); echo "   $1, page $a: $c, $(grep -o '<title>[^<]*' /out/$1-page$(echo $a | tr / _).html | head -1)"; [ $c = 200 ] || tail -2 var/log/prod.log | cut -c1-500; done; }
+setup() { for c in "assets:install --symlink --relative public" "ezpublish:legacy:assets_install --symlink --relative --force public" "ezpublish:legacybundles:install_extensions --relative" "ezpublish:legacy:script bin/php/ezpgenerateautoloads.php" "lexik:jwt:generate-keypair --skip-if-exists"; do php bin/console $c > /out/setup.txt 2>&1 || { echo "   $c: failed"; tail -5 /out/setup.txt | cut -c1-300; }; done; [ $p = exponential-platform-nexus ] && { php bin/console ngsite:symlink:project; php bin/console ngsite:symlink:legacy; } > /dev/null 2>&1; }
+git add -A; git commit -qm "Before the update"; echo "1. $t with a bundle, a secret and a database of its own"
+sudo systemctl start mysql; mysql -uroot -proot -h127.0.0.1 -e 'CREATE DATABASE site CHARACTER SET utf8mb4' 2>/dev/null
+[ $p = exponential-platform-nexus ] && type=exponential-media || type=exponential-oss
+php bin/console exponential:install --no-interaction $type > /out/dbinstall.txt 2>&1; echo "   database: exit $?"; tail -3 /out/dbinstall.txt | cut -c1-300; setup
+con before; pages before; git status --short | head; git add -A; git commit -qm "Before the update, installed"
+curl -sf -o composer.json $url/$n/composer.json; git add composer.json; git commit -qm "composer.json of the new version"
+composer update --no-scripts --no-progress > /out/update.txt 2>&1; rc=$?; echo "2. composer update to $n: exit $rc"; [ $rc = 0 ] || { tail -30 /out/update.txt; exit 1; }
+composer audit --locked > /out/audit.txt 2>&1; grep -E 'CVE|Advisory ID|Package |No sec' /out/audit.txt | cut -c1-160
 echo "   changed files:"; git status --short | grep -v '^??'; echo "   new files:"; git status --short | grep '^??' | head -40; secret
-if [ $mode = put-back ]; then
-  git checkout HEAD -- . ':!composer.json' ':!composer.lock' ':!symfony.lock'
-  git clean -fd -e config/packages/synergy.yaml > /out/clean.txt; echo "3. files back, $(wc -l < /out/clean.txt) new ones away"
-else curl -sf -o config/packages/synergy.yaml $url/$n/config/packages/synergy.yaml; echo "3. synergy.yaml of $n"; fi
+git checkout HEAD -- . ':!composer.json' ':!composer.lock' ':!symfony.lock'
+git clean -fd -e config/packages/synergy.yaml > /out/clean.txt; echo "3. files back, $(wc -l < /out/clean.txt) new ones away"; cat /out/clean.txt
+con ready
 if [ $p = exponential-platform-nexus ]; then
-  con own; echo "   the new class of $n and its line in src/Kernel.php"; c=src/DependencyInjection/CompilerPass/ExponentialMediaInstallerArgumentsPass.php; curl -sf -o $c $url/$n/$c
+  echo "   the new class of $n and its line in src/Kernel.php"; c=src/DependencyInjection/CompilerPass/ExponentialMediaInstallerArgumentsPass.php; curl -sf -o $c $url/$n/$c
   sed -i 's/^\( *\)$container->addCompilerPass(new CompilerPass\\ExponentialInstallerTagPass());/&\n\1$container->addCompilerPass(new CompilerPass\\ExponentialMediaInstallerArgumentsPass());/' src/Kernel.php; git diff src/Kernel.php | grep '^[-+] '
+  con ready
 fi
-con ready; secret; echo "   changed against the project:"; git status --short
-ok=1; php bin/console list > /dev/null || ok=0; php bin/console debug:container --parameter=own_site.marker | grep -q 'line of the project works' || ok=0
-echo "4. composer install with its scripts"; git add -A; git commit -qm "After the update"
-composer install --no-progress > /out/install2.txt 2>&1; echo "   exit $?"; tail -4 /out/install2.txt | cut -c1-300; git status --short | head -20; git add -A; git commit -qm x > /dev/null
-echo "5. a page, with an empty database"
-timeout 300 php bin/console doctrine:database:create > /dev/null 2>&1; php -S 127.0.0.1:8000 -t public > /out/server.txt 2>&1 & sleep 3
-curl -s -o /out/page.html -w '   /: %{http_code}\n' http://127.0.0.1:8000/; sed 's/<[^>]*>//g' /out/page.html | grep -v '^ *$' | head -5 | cut -c1-200; tail -3 var/log/prod.log 2>/dev/null | cut -c1-400
-echo "6. the next update, with Flex on and the composer.json of $last"
-curl -sf -o composer.json $url/$last/composer.json; git add -A; git commit -qm y > /dev/null; composer update --no-scripts --no-progress > /out/update2.txt 2>&1; echo "   exit $?"; grep -E 'Nothing to|Unconfiguring|Configuring|Upgrading|Installing|Removing' /out/update2.txt | sort -u | head -20; git status --short | head -30; secret; con second
-[ $ok = 1 ]
+secret; echo "   changed against the project:"; git status --short
+echo "4. composer install with its scripts"
+composer install --no-progress > /out/install2.txt 2>&1; echo "   exit $?"; grep -E 'Executing|rror' /out/install2.txt | cut -c1-200 | tail -12
+setup; con last; pages last; git status --short | head -20
+echo "5. nothing more to do"; composer update --no-scripts --no-progress 2>&1 | grep -E 'Nothing|onfiguring' | sort | uniq -c | head
+git diff --no-index --name-status /out/before-list.txt /out/last-list.txt > /dev/null
+php bin/console list > /dev/null && php bin/console debug:container --parameter=own_site.marker | grep -q 'line of the project works' && secret | grep -q 'in place'

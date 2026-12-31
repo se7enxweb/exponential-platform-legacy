@@ -18,10 +18,8 @@ jobs:
             fail-fast: false
             matrix:
                 include:
-                    - {project: exponential-platform-legacy, tag: v5.0.3.11, next: v5.0.3.12, php: 8.4, mode: without-flex, last: v5.0.3.16}
-                    - {project: exponential-platform-legacy, tag: v5.0.3.11, next: v5.0.3.12, php: 8.4, mode: put-back, last: v5.0.3.16}
-                    - {project: exponential-platform-nexus, tag: v1.2.0.8, next: v1.2.0.9, php: 8.3, mode: without-flex, last: v1.2.0.17}
-                    - {project: exponential-platform-nexus, tag: v1.2.0.8, next: v1.2.0.9, php: 8.3, mode: put-back, last: v1.2.0.17}
+                    - {project: exponential-platform-legacy, tag: v5.0.3.11, next: v5.0.3.16, php: 8.4, mode: put-back, last: v5.0.3.16}
+                    - {project: exponential-platform-nexus, tag: v1.2.0.8, next: v1.2.0.17, php: 8.3, mode: put-back, last: v1.2.0.17}
         steps:
             - uses: actions/checkout@v4
             - uses: shivammathur/setup-php@v2
