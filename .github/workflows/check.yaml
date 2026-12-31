@@ -1,0 +1,81 @@
+name: Logo of the administration
+on:
+    push:
+        branches: [admin-ui-logo-check]
+permissions:
+    contents: read
+env:
+    COMPOSER_NO_INTERACTION: 1
+    COMPOSER_MEMORY_LIMIT: -1
+    COMPOSER_NO_SECURITY_BLOCKING: 1
+    COMPOSER_ALLOW_SUPERUSER: 1
+    APP_ENV: prod
+    APP_DEBUG: 0
+jobs:
+    project:
+        name: ${{ matrix.name }}
+        runs-on: ubuntu-latest
+        timeout-minutes: 40
+        strategy:
+            fail-fast: false
+            matrix:
+                include:
+                    - {name: 'Published project', pins: '', logo: missing}
+                    - {name: 'Next administration, oldest companions', logo: found, pins: 'admin-ui:6.x-dev exponential-platform-dxp-core:6.0.0.2 content-forms:6.0.0.1 design-engine:6.0.0.1 rest:6.0.0.1 search:6.0.0.1 twig-components:6.0.0.1 user:6.0.0.1 design-system-twig:6.0.0.2'}
+        steps:
+            - uses: shivammathur/setup-php@v2
+              with:
+                  php-version: '8.5'
+                  coverage: none
+                  extensions: gd, curl, intl, xsl, xml, mbstring, ctype, iconv, zip, sodium, pdo_mysql, mysqli, pdo_sqlite, sqlite3
+                  ini-values: memory_limit=-1, date.timezone=UTC
+                  tools: composer:v2
+            - name: Project
+              run: |
+                  composer config -g github-oauth.github.com "${{ github.token }}"
+                  composer create-project se7enxweb/exponential-platform-legacy p v6.0.0.3 --no-install --no-progress
+                  cd p; pins=; for x in ${{ matrix.pins }}; do pins="$pins se7enxweb/$x"; done
+                  if [ -n "$pins" ]; then
+                      composer require --no-update $pins && composer update --no-progress > ../c.txt 2>&1 || { grep -A40 "Your requirements" ../c.txt || tail -50 ../c.txt; exit 1; }
+                  else composer install --no-progress > ../c.txt 2>&1 || { tail -50 ../c.txt; exit 1; }; fi
+                  composer show | grep -E "^se7enxweb/(admin-ui|exponential-platform-dxp-core|content-forms|design|rest|search|twig-c|user)"
+            - name: Installation
+              run: |
+                  docker run -d --name db -p 3306:3306 --tmpfs /var/lib/mysql -e MYSQL_ALLOW_EMPTY_PASSWORD=1 -e MYSQL_DATABASE=site mysql:8.4
+                  for i in $(seq 60); do php -r 'new PDO("mysql:host=127.0.0.1;dbname=site","root","");' 2>/dev/null && break; sleep 2; done; sleep 5
+                  cd p; printf 'webpack_encore:\n    strict_mode: false\n' > config/packages/zz_proof.yaml; mkdir -p public/build; [ -e public/build/manifest.json ] || echo '{}' > public/build/manifest.json
+                  touch .env.local; sed -i '/^DATABASE_/d' .env.local
+                  printf 'APP_SECRET=0123456789abcdef0123456789abcdef\nMESSENGER_TRANSPORT_DSN=sync://\nDATABASE_URL="mysql://root@127.0.0.1:3306/site?serverVersion=8.4.0&charset=utf8mb4"\n' >> .env.local
+                  php bin/console cache:clear; php bin/console exponential:install --no-interaction exponential-oss | tail -5; php bin/console assets:install public | tail -5
+            - name: Pages
+              run: |
+                  cd p; echo '<?php $f=__DIR__."/public".parse_url($_SERVER["REQUEST_URI"],PHP_URL_PATH); if(is_file($f)) return false; $_SERVER["SCRIPT_FILENAME"]=__DIR__."/public/index.php"; $_SERVER["SCRIPT_NAME"]="/index.php"; require $_SERVER["SCRIPT_FILENAME"];' > router.php
+                  php -S 127.0.0.1:8000 -t public router.php > server.txt 2>&1 & sleep 3; cd p; bad=0
+                  for page in / /admin/login; do
+                      code=$(curl -sL -o page.html -w '%{http_code}' http://127.0.0.1:8000$page); echo "$page $code"
+                      [ "$code" = 200 ] || { bad=1; grep -oE "<title>.*</title>" page.html; tail -5 server.txt; }
+                      for i in $(grep -oE 'src="[^"]*\.svg[^"]*"' page.html | cut -d'"' -f2 | sort -u); do echo "  $i $(curl -s -o /dev/null -w '%{http_code} %{content_type}' "http://127.0.0.1:8000$i")"; done
+                  done
+                  c=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8000/bundles/ibexaadminui/img/exponential-platform-dxp-logo.svg)
+                  echo "logo file: $c, expected: ${{ matrix.logo }}"
+                  [ "${{ matrix.logo }}" = found ] && { [ $c = 200 ] || bad=1; } || { [ $c = 404 ] || bad=1; }
+                  exit $bad
+    package:
+        name: Tests with the oldest companions
+        runs-on: ubuntu-latest
+        timeout-minutes: 30
+        steps:
+            - uses: actions/checkout@v4
+              with: {repository: se7enxweb/admin-ui, ref: 6.x}
+            - uses: shivammathur/setup-php@v2
+              with: {php-version: '8.5', coverage: none, extensions: 'pdo_sqlite, gd, xsl, intl', ini-values: 'memory_limit=-1', tools: 'composer:v2'}
+            - run: |
+                  composer config -g github-oauth.github.com "${{ github.token }}"
+                  export COMPOSER_ROOT_VERSION=6.0.x-dev
+                  composer require --no-update se7enxweb/exponential-platform-dxp-core:6.0.0.1 se7enxweb/content-forms:6.0.0.1 se7enxweb/design-engine:6.0.0.1 se7enxweb/rest:6.0.0.1 se7enxweb/search:6.0.0.1 se7enxweb/twig-components:6.0.0.1 se7enxweb/user:6.0.0.1 se7enxweb/design-system-twig:6.0.0.2
+                  composer update --no-progress
+                  composer show | grep -E "^se7enxweb/"
+            - if: '!cancelled()'
+              run: composer test-unit
+            - if: '!cancelled()'
+              run: composer test-integration
