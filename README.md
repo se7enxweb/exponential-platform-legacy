@@ -246,7 +246,7 @@ symfony server:start
 - Full support for Unicode
 - Template engine (Legacy TPL for legacy kernel + Twig 3.x for new stack)
 - A headless CRUD REST API
-- Database abstraction layer supporting MySQL, MariaDB, SQLite 3.x, PostgreSQL, and Oracle
+- Database abstraction layer for MySQL, MariaDB, PostgreSQL and SQLite 3.x. SQL Server and Oracle are in preparation
 - MVC architecture
 - Support for the latest image and video file formats (webp, webm, png, jpeg, etc)
 - Support for highly available and scalable configurations (multi-server clusters)

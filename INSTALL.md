@@ -83,7 +83,7 @@
     - [23c. SQLite → PostgreSQL](#23c-sqlite--postgresql)
     - [23d. MySQL / MariaDB → PostgreSQL](#23d-mysql--mariadb--postgresql)
     - [23e. PostgreSQL → MySQL / MariaDB](#23e-postgresql--mysql--mariadb)
-    - [23f. Any → Oracle (export only)](#23f-any--oracle-export-only)
+    - [23f. SQL Server and Oracle](#23f-sql-server-and-oracle)
     - [23g. Post-conversion checklist](#23g-post-conversion-checklist)
 24. [Complete CLI Reference](#24-complete-cli-reference)
 
@@ -2264,12 +2264,9 @@ DATABASE_VERSION=mariadb-10.6.0
 
 ---
 
-### 23f. Any → Oracle (export only)
+### 23f. SQL Server and Oracle
 
-Oracle XE (Express Edition) is free to use but **not open-source**. The recommended
-free/open-source path for Oracle targets is to use **SQLcl** (Oracle free CLI tool) or
-Doctrine Migrations to re-create the schema, then bulk-import data via SQL\*Loader or
-an intermediary CSV. Full Oracle migration is outside the scope of this guide.
+Both are in preparation. Do not use them for a site yet: no released version of this line works on them.
 
 For teams moving **from** Oracle to MySQL/PostgreSQL the recommended approach is:
 1. Export via [**ora2pg**](https://github.com/darold/ora2pg) (GPL v3) — the industry-standard
