@@ -10,39 +10,37 @@ concurrency:
 env:
     COMPOSER_NO_INTERACTION: 1
 jobs:
-    kernels:
-        name: ${{ matrix.repo }} on PHP ${{ matrix.php }}
+    kernel:
+        name: ezplatform-kernel 1.3
         runs-on: ubuntu-latest
-        timeout-minutes: 60
-        strategy:
-            fail-fast: false
-            matrix:
-                include:
-                    - {repo: ezpublish-kernel, ref: exponential-draft-languages-7.5, dir: o75, php: '7.4'}
-                    - {repo: ezplatform-kernel, ref: 1.3.x, dir: o13, php: '7.4'}
+        timeout-minutes: 40
         steps:
             - uses: actions/checkout@v4
               with: {path: check}
             - uses: actions/checkout@v4
-              with: {repository: 'se7enxweb/${{ matrix.repo }}', ref: '${{ matrix.ref }}', path: package}
+              with: {repository: se7enxweb/ezplatform-kernel, ref: 1.3.x, path: package}
             - uses: shivammathur/setup-php@v2
-              with: {php-version: '${{ matrix.php }}', coverage: none, extensions: 'intl, xsl, gd, curl, mbstring, pdo_sqlite, fileinfo', ini-values: 'memory_limit=-1', tools: 'composer:v2'}
+              with: {php-version: '8.5', coverage: none, extensions: 'gd, curl, intl, xsl, mbstring, zip, pdo_sqlite, sqlite3', ini-values: 'memory_limit=-1, date.timezone=UTC', tools: 'composer:v2'}
             - name: Install
-              working-directory: package
+              env:
+                  PACKAGE: '{"type":"path","url":"../package","options":{"symlink":false,"versions":{"se7enxweb/ezplatform-kernel":"1.3.9999"}}}'
               run: |
-                  php -r '$j = json_decode(file_get_contents("composer.json"), true); unset($j["config"]["platform"], $j["require-dev"]["friendsofphp/php-cs-fixer"], $j["require-dev"]["ezsystems/ezplatform-code-style"], $j["require-dev"]["ezsystems/behatbundle"]); file_put_contents("composer.json", json_encode($j, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));'
+                  composer create-project --no-install --no-scripts --no-progress "se7enxweb/exponential-platform-legacy:~3.3.0" project
+                  cd project
+                  composer config repositories.package "$PACKAGE"
+                  composer require --dev --no-update "matthiasnoback/symfony-dependency-injection-test:^4.1" "league/flysystem-memory:^1.0" "jenner/simple_fork:^1.2" "phpunit/phpunit:^8.5"
                   unset COMPOSER_NO_AUDIT
-                  composer update --no-progress
+                  composer update --no-scripts --no-progress
                   composer audit || true
             - name: Without and with the change
-              working-directory: package
+              working-directory: project
               run: |
-                  t=eZ/Publish/API/Repository/Tests; n=$GITHUB_WORKSPACE/check/new/${{ matrix.dir }}
-                  cp $n/$t/ExponentialDraftPublishingTest.php $t/
-                  r() { vendor/bin/phpunit -c phpunit-integration-legacy.xml --colors=never --verbose $1; }
-                  echo "=== without"; r $t/ExponentialDraftPublishingTest.php || true
-                  cp -r $n/. .
-                  s=0; echo "=== with"; r $t/ExponentialDraftPublishingTest.php || s=1
-                  echo "=== content service"; r $t/ContentServiceTest.php > /tmp/c.txt 2>&1 || s=1; tail -40 /tmp/c.txt
-                  echo "=== unit"; vendor/bin/phpunit -c phpunit.xml --colors=never eZ/Publish/Core/Repository/Tests > /tmp/u.txt 2>&1 || s=1; tail -20 /tmp/u.txt
+                  p=vendor/se7enxweb/ezplatform-kernel; t=eZ/Publish/API/Repository/Tests; n=$GITHUB_WORKSPACE/check/new/o13; s=0
+                  cp $n/$t/ExponentialDraftPublishingTest.php $p/$t/
+                  r() { vendor/bin/phpunit -c $p/$1 --bootstrap $p/tests/project-bootstrap.php --colors=never $2 > /tmp/o.txt 2>&1; tail -${3:-60} /tmp/o.txt; ! grep -qE '^(FAILURES|ERRORS)!' /tmp/o.txt && grep -qE '^(OK|WARNINGS|Tests:)' /tmp/o.txt; }
+                  echo "=== without"; r phpunit-integration-legacy.xml $p/$t/ExponentialDraftPublishingTest.php && s=1
+                  cp -r $n/. $p/
+                  echo "=== with"; r phpunit-integration-legacy.xml $p/$t/ExponentialDraftPublishingTest.php || s=1
+                  echo "=== content service"; r phpunit-integration-legacy.xml $p/$t/ContentServiceTest.php 12 || s=1
+                  echo "=== unit"; r phpunit.xml $p/eZ/Publish/Core/Repository/Tests 12 || s=1
                   exit $s

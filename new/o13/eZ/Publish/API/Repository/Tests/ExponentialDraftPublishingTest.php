@@ -11,6 +11,7 @@ namespace eZ\Publish\API\Repository\Tests;
 use eZ\Publish\API\Repository\Values\Content\Content;
 use eZ\Publish\API\Repository\Values\Content\VersionInfo;
 use eZ\Publish\API\Repository\Values\ContentType\ContentType;
+use eZ\Publish\API\Repository\Values\ContentType\FieldDefinition;
 use eZ\Publish\Core\Persistence\Legacy\Content\Location\Gateway as LocationGateway;
 
 /**
@@ -75,7 +76,7 @@ final class ExponentialDraftPublishingTest extends BaseContentServiceTest
     {
         $contentTypeService = $this->getRepository()->getContentTypeService();
         $folder = $contentTypeService->loadContentTypeByIdentifier('folder');
-        self::assertFalse($folder->getFieldDefinition('show_children')->isTranslatable);
+        self::assertFalse($this->getFieldDefinition($folder, 'show_children')->isTranslatable);
         $published = $this->createTranslatedContent($folder, 'name', ['show_children' => true]);
         $draft = $this->createDraftOfOneTranslation($published, 'show_children', ['data_int' => 0]);
 
@@ -84,8 +85,8 @@ final class ExponentialDraftPublishingTest extends BaseContentServiceTest
         self::assertEqualsCanonicalizing(['eng-US', 'eng-GB'], $content->getVersionInfo()->languageCodes);
         self::assertSame('Main', (string)$content->getFieldValue('name', 'eng-US'));
         self::assertSame('Changed in the draft', (string)$content->getFieldValue('name', 'eng-GB'));
-        self::assertTrue($content->getFieldValue('show_children', 'eng-US')->bool);
-        self::assertTrue($content->getFieldValue('show_children', 'eng-GB')->bool);
+        self::assertSame('1', (string)$content->getFieldValue('show_children', 'eng-US'));
+        self::assertSame('1', (string)$content->getFieldValue('show_children', 'eng-GB'));
     }
 
     /**
@@ -116,7 +117,11 @@ final class ExponentialDraftPublishingTest extends BaseContentServiceTest
         $update = $contentTypeService->newFieldDefinitionUpdateStruct();
         $update->isRequired = true;
         $update->defaultValue = $default;
-        $contentTypeService->updateFieldDefinition($contentTypeDraft, $contentType->getFieldDefinition('code'), $update);
+        $contentTypeService->updateFieldDefinition(
+            $contentTypeDraft,
+            $this->getFieldDefinition($contentType, 'code'),
+            $update
+        );
         $contentTypeService->publishContentTypeDraft($contentTypeDraft);
 
         $content = $this->publish($draft);
@@ -208,7 +213,7 @@ final class ExponentialDraftPublishingTest extends BaseContentServiceTest
             [
                 'contentobject_id' => $id,
                 'version' => $versionInfo->versionNo,
-                'contentclassattribute_id' => $draft->getContentType()->getFieldDefinition($identifier)->id,
+                'contentclassattribute_id' => $this->getFieldDefinition($draft->getContentType(), $identifier)->id,
             ]
         );
         $connection->delete(
@@ -228,6 +233,14 @@ final class ExponentialDraftPublishingTest extends BaseContentServiceTest
         $contentService->updateContentMetadata($versionInfo->getContentInfo(), $metadata);
 
         return $contentService->loadContent($id, null, $versionInfo->versionNo);
+    }
+
+    private function getFieldDefinition(ContentType $contentType, string $identifier): FieldDefinition
+    {
+        $fieldDefinition = $contentType->getFieldDefinition($identifier);
+        self::assertNotNull($fieldDefinition);
+
+        return $fieldDefinition;
     }
 
     private function createDraftWithoutLanguage(Content $published): Content
