@@ -1,93 +1,40 @@
-name: Oldest companions
+name: Way out for two old projects
 on: push
 concurrency:
-    group: oldest-companions
+    group: way-out
     cancel-in-progress: true
 permissions:
     contents: read
 env:
     COMPOSER_NO_INTERACTION: 1
     COMPOSER_MEMORY_LIMIT: -1
+    EXP_WITHOUT_NETGEN_LAYOUTS: 1
     COMPOSER_NO_SECURITY_BLOCKING: 1
 jobs:
-    field:
-        name: Field type, line ${{ matrix.line }}
+    entry:
+        name: ${{ matrix.project }} ${{ matrix.tag }}
         runs-on: ubuntu-latest
-        timeout-minutes: 40
+        timeout-minutes: 45
         strategy:
             fail-fast: false
             matrix:
                 include:
-                    - {line: 4, ref: '4.6', php: '8.3', core: 4.6.33.1, others: 4.6.33.1}
-                    - {line: 5, ref: main, php: '8.4', core: 5.1.4, others: 5.0.11.1}
-                    - {line: 6, ref: 6.x, php: '8.5', core: 6.0.0.1, others: 6.0.0.1}
-        steps:
-            - uses: actions/checkout@v4
-              with: {repository: se7enxweb/fieldtype-richtext, ref: '${{ matrix.ref }}'}
-            - uses: shivammathur/setup-php@v2
-              with:
-                  php-version: ${{ matrix.php }}
-                  coverage: none
-                  extensions: pdo_sqlite, gd, xsl, intl
-                  ini-values: memory_limit=-1
-                  tools: composer:v2
-            - name: Oldest companions
-              run: |
-                  composer config -g github-oauth.github.com "${{ github.token }}"
-                  export COMPOSER_ROOT_VERSION="$(jq -r '.extra["branch-alias"]["dev-main"] // empty' composer.json)"
-                  composer require --no-update se7enxweb/exponential-platform-dxp-core:${{ matrix.core }} se7enxweb/content-forms:${{ matrix.others }} se7enxweb/http-cache:${{ matrix.others }} se7enxweb/rest:${{ matrix.others }}
-                  composer update --no-progress
-                  composer show | grep -E "^se7enxweb/"
-            - name: Unit tests
-              if: '!cancelled()'
-              run: composer run-script --timeout=900 test
-            - name: Integration tests
-              if: '!cancelled()'
-              run: composer run-script --timeout=1500 integration
-    project:
-        name: Project, line ${{ matrix.line }}
-        runs-on: ubuntu-latest
-        timeout-minutes: 60
-        strategy:
-            fail-fast: false
-            matrix:
-                include:
-                    - {line: 4, project: v4.6.23.17, dt: 2.x, pins: 'exponential-platform-dxp-core:4.6.33.1 fieldtype-richtext:4.6.33.1', bridge: 4.0.0.0}
-                    - {line: 5, project: v5.0.3.16, dt: 5.x, pins: 'exponential-platform-dxp-core:5.1.4 fieldtype-richtext:5.0.11.1', bridge: 5.0.0.0}
-                    - {line: 6, project: v6.0.0.3, dt: 6.x, pins: 'exponential-platform-dxp-core:6.0.0.2 fieldtype-richtext:6.0.0.1', bridge: 6.0.0}
+                    - {project: exponential-platform-legacy, tag: v5.0.3.11, next: v5.0.3.12, php: 8.4}
+                    - {project: exponential-platform-nexus, tag: v1.2.0.8, next: v1.2.0.9, php: 8.3}
         steps:
             - uses: actions/checkout@v4
             - uses: shivammathur/setup-php@v2
               with:
-                  php-version: '8.5'
+                  php-version: ${{ matrix.php == 8.3 && '8.3' || '8.4' }}
                   coverage: none
-                  extensions: gd, curl, intl, xsl, xml, mbstring, ctype, iconv, zip, sodium, pdo_mysql, mysqli, pdo_pgsql, pgsql, pdo_sqlite, sqlite3
+                  extensions: gd, curl, intl, xsl, xml, mbstring, ctype, iconv, zip, sodium, pdo_mysql, mysqli, pdo_sqlite, sqlite3
                   ini-values: memory_limit=-1, date.timezone=UTC
                   tools: composer:v2
-            - name: Project with the oldest companions
+            - name: Update with the composer.json of the next version
               run: |
                   composer config -g github-oauth.github.com "${{ github.token }}"
-                  sudo mkdir -p /s /src /old /out /p /db; sudo chown "$USER" /s /src /old /out /p /db
-                  sudo cp "$(which composer)" /composer.phar; cp -r check/. /s/
-                  git clone -q --depth 1 --branch ${{ matrix.dt }} https://github.com/se7enxweb/NetgenRichTextDataTypeBundle.git /src/dt
-                  composer create-project se7enxweb/exponential-platform-legacy /p ${{ matrix.project }} --no-install --no-progress
-                  cd /p; pins=; for x in ${{ matrix.pins }}; do pins="$pins se7enxweb/$x"; done
-                  cp composer.json /old/composer.json
-                  composer require --no-update $pins se7enxweb/legacy-bridge:${{ matrix.bridge }}
-                  if composer update --no-progress > /out/create.txt 2>&1; then echo "with the oldest bridge"; else
-                      grep -A30 "Your requirements" /out/create.txt || tail -30 /out/create.txt
-                      echo "WITHOUT the oldest bridge"; cp /old/composer.json composer.json; composer require --no-update $pins
-                      composer update --no-progress > /out/create.txt 2>&1 || { tail -60 /out/create.txt; exit 1; }
-                  fi
-                  composer show 2>/dev/null | grep -E "platform-dxp-core|legacy-bridge|richtext|translator|/exponential |synergy "
-                  test -f ezpublish_legacy/index.php
-            - name: Database
-              run: |
-                  docker run -d --name db -p 3306:3306 --tmpfs /var/lib/mysql -e MYSQL_ALLOW_EMPTY_PASSWORD=1 -e MYSQL_DATABASE=site mysql:8.4
-                  for i in $(seq 60); do php -r 'new PDO("mysql:host=127.0.0.1;dbname=site","root","");' 2>/dev/null && break; sleep 2; done
-                  sleep 5
-            - name: Steps
-              run: bash /s/oldest.sh ${{ matrix.line }}
+                  sudo mkdir -p /sites /out; sudo chown "$USER" /sites /out
+                  bash check/wayout.sh ${{ matrix.project }} ${{ matrix.tag }} ${{ matrix.next }}
             - uses: actions/upload-artifact@v4
               if: always()
-              with: {name: 'out-${{ matrix.line }}', path: /out}
+              with: {name: 'out-${{ matrix.tag }}', path: /out}
