@@ -1,0 +1,23 @@
+name: Commands created on demand
+on: push
+permissions:
+    contents: read
+env:
+    COMPOSER_NO_INTERACTION: 1
+    COMPOSER_MEMORY_LIMIT: -1
+jobs:
+    commands:
+        runs-on: ubuntu-latest
+        timeout-minutes: 40
+        steps:
+            - uses: actions/checkout@v4
+            - uses: shivammathur/setup-php@v2
+              with:
+                  php-version: '8.4'
+                  coverage: none
+                  extensions: gd, curl, intl, xsl, xml, mbstring, ctype, iconv, zip, sodium, pdo_mysql, mysqli, pdo_sqlite, sqlite3
+                  ini-values: memory_limit=-1, date.timezone=UTC
+                  tools: composer:v2
+            - run: |
+                  composer config -g github-oauth.github.com "${{ github.token }}"
+                  env -u COMPOSER_NO_AUDIT bash check/commands.sh
