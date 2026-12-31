@@ -1686,18 +1686,30 @@ record. `composer update` resolves newer versions within the constraints of `com
 publishing) before you commit the new lock. Recipe updates are a separate step: `composer recipes` lists them
 and `composer recipes:update <package>` applies one.
 
+Run Composer as the user the site runs as, not as root. Otherwise a new `var/cache/prod` can belong to root, and the
+site cannot write to it.
+
 ```bash
 # Update all packages within constraints
 composer update
 
-# Update a single package
-composer update se7enxweb/exponential-platform-dxp-core
+# Update only the Platform: the package that names the versions belonging together, with everything it needs
+composer update se7enxweb/exponential-platform-dxp --with-all-dependencies
+
+# In production, use this order instead: the scripts run after the old container is gone
+composer update --no-scripts
+mv var/cache/prod var/cache/prod.old
+php bin/console cache:clear --env=prod
+composer run-script post-update-cmd
 
 # After update, always run:
 php bin/console doctrine:migration:migrate --allow-no-migration
 php bin/console cache:clear
 php bin/console exponential:reindex   # if content model schema may have changed
 ```
+
+Do not name `se7enxweb/exponential-platform-dxp-core` alone with `--with-all-dependencies`: on some lock files, Composer
+then takes the development version `6.0.x-dev` instead of the release.
 
 > 💾 **Git Save Point — After composer update**
 > ```bash
@@ -2873,7 +2885,7 @@ composer install --no-dev -o            # production + optimised autoloader
 
 # ── Updating ───────────────────────────────────────────────────────────────
 composer update                         # update all within constraints
-composer update se7enxweb/exponential-platform-dxp-core   # update one package
+composer update se7enxweb/exponential-platform-dxp -W      # update only the Platform
 composer update --dry-run               # preview without applying
 
 # ── Autoloader ─────────────────────────────────────────────────────────────
