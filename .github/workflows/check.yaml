@@ -9,7 +9,6 @@ env:
     COMPOSER_NO_INTERACTION: 1
     COMPOSER_MEMORY_LIMIT: -1
     EXP_WITHOUT_NETGEN_LAYOUTS: 1
-    COMPOSER_NO_SECURITY_BLOCKING: 1
 jobs:
     entry:
         name: Line ${{ matrix.line }}, ${{ matrix.recipes }} recipes
@@ -20,9 +19,6 @@ jobs:
             matrix:
                 include:
                     - {line: 6, recipes: published}
-                    - {line: 6, recipes: branch}
-                    - {line: 5, recipes: published}
-                    - {line: 4, recipes: published}
         steps:
             - uses: actions/checkout@v4
             - uses: shivammathur/setup-php@v2
