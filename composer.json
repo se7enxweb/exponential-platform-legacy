@@ -4,7 +4,7 @@
     "license": "GPL-2.0-or-later",
     "description": "A project skeleton for installing 7x Exponential Platform Legacy 6 (DXP v3.0, Ibexa 6 based, with the Exponential 6 kernel through Legacy Bridge 6.x; Open Source; PHP 8.4 to 8.7)",
     "require": {
-        "php": ">=8.4",
+        "php": ">=8.4.1",
         "ext-ctype": "*",
         "ext-curl": "*",
         "ext-gd": "*",

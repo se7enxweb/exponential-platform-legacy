@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "b265be903570e18b6f6368f488e66f28",
+    "content-hash": "acce0952a397b19203fc4ef22a82aa2b",
     "packages": [
         {
             "name": "api-platform/core",
@@ -2364,16 +2364,16 @@
         },
         {
             "name": "friendsofsymfony/http-cache",
-            "version": "3.2.0",
+            "version": "3.2.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/FriendsOfSymfony/FOSHttpCache.git",
-                "reference": "50f4c73f80628d9707342446263656b905b7efb8"
+                "reference": "3c9c483032931ef1ee58cbc34c8345fdb5b60655"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/FriendsOfSymfony/FOSHttpCache/zipball/50f4c73f80628d9707342446263656b905b7efb8",
-                "reference": "50f4c73f80628d9707342446263656b905b7efb8",
+                "url": "https://api.github.com/repos/FriendsOfSymfony/FOSHttpCache/zipball/3c9c483032931ef1ee58cbc34c8345fdb5b60655",
+                "reference": "3c9c483032931ef1ee58cbc34c8345fdb5b60655",
                 "shasum": ""
             },
             "require": {
@@ -2384,7 +2384,8 @@
                 "psr/http-client-implementation": "^1.0 || ^2.0",
                 "psr/http-factory": "^1.0",
                 "symfony/event-dispatcher": "^6.4 || ^7.0 || ^8.0",
-                "symfony/options-resolver": "^6.4 || ^7.0 || ^8.0"
+                "symfony/options-resolver": "^6.4 || ^7.0 || ^8.0",
+                "symfony/service-contracts": "^1.1 || ^2.0 || ^3.0"
             },
             "conflict": {
                 "toflar/psr6-symfony-http-cache-store": "<2.2.1"
@@ -2440,10 +2441,10 @@
             ],
             "support": {
                 "issues": "https://github.com/FriendsOfSymfony/FOSHttpCache/issues",
-                "source": "https://github.com/FriendsOfSymfony/FOSHttpCache/tree/3.2.0"
+                "source": "https://github.com/FriendsOfSymfony/FOSHttpCache/tree/3.2.2"
             },
-            "time": "2026-03-04T16:25:47+00:00",
-            "published-time": "2026-03-04T16:26:53+00:00"
+            "time": "2026-12-31T09:36:59+00:00",
+            "published-time": "2026-12-31T09:37:41+00:00"
         },
         {
             "name": "friendsofsymfony/http-cache-bundle",
@@ -2681,92 +2682,6 @@
             },
             "time": "2026-09-22T09:50:41+00:00",
             "published-time": "2026-09-22T09:55:31+00:00"
-        },
-        {
-            "name": "ibexa/jms-translation-bundle",
-            "version": "3.0.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/ibexa/jms-translation-bundle.git",
-                "reference": "8bd9ec307f04b9f4ff247798dd03b68b4d369fe4"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/ibexa/jms-translation-bundle/zipball/8bd9ec307f04b9f4ff247798dd03b68b4d369fe4",
-                "reference": "8bd9ec307f04b9f4ff247798dd03b68b4d369fe4",
-                "shasum": ""
-            },
-            "require": {
-                "doctrine/annotations": "^2.0",
-                "nikic/php-parser": "^5",
-                "php": ">=8.3",
-                "psr/log": "^1.0 || ^2.0 || ^3.0",
-                "symfony/config": "^7.4 || ^8.0",
-                "symfony/console": "^7.4 || ^8.0",
-                "symfony/framework-bundle": "^7.4 || ^8.0",
-                "symfony/translation": "^7.4 || ^8.0",
-                "symfony/translation-contracts": "^3.0",
-                "symfony/validator": "^7.4 || ^8.0",
-                "twig/twig": "^3.17"
-            },
-            "require-dev": {
-                "doctrine/coding-standard": "^9.0",
-                "matthiasnoback/symfony-dependency-injection-test": "^6.0",
-                "nyholm/nsa": "^1.0.1",
-                "phpstan/phpstan": "^2.0",
-                "phpunit/phpunit": "^11.5",
-                "symfony/asset": "^7.4 || ^8.0",
-                "symfony/browser-kit": "^7.4 || ^8.0",
-                "symfony/css-selector": "^7.4 || ^8.0",
-                "symfony/filesystem": "^7.4 || ^8.0",
-                "symfony/form": "^7.4 || ^8.0",
-                "symfony/phpunit-bridge": "^7.4 || ^8.0",
-                "symfony/property-access": "^7.4 || ^8.0",
-                "symfony/routing": "^7.4 || ^8.0",
-                "symfony/security-csrf": "^7.4 || ^8.0",
-                "symfony/twig-bundle": "^7.4 || ^8.0"
-            },
-            "type": "symfony-bundle",
-            "extra": {
-                "symfony": {
-                    "allow-contrib": true
-                },
-                "branch-alias": {
-                    "dev-3.x": "3.0.x-dev"
-                }
-            },
-            "autoload": {
-                "psr-4": {
-                    "JMS\\TranslationBundle\\": ""
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "Apache-2.0"
-            ],
-            "authors": [
-                {
-                    "name": "Johannes M. Schmitt",
-                    "email": "schmittjoh@gmail.com"
-                }
-            ],
-            "description": "Puts the Symfony Translation Component on steroids",
-            "homepage": "http://jmsyst.com/bundles/JMSTranslationBundle",
-            "keywords": [
-                "extract",
-                "extraction",
-                "i18n",
-                "interface",
-                "multilanguage",
-                "translation",
-                "ui",
-                "webinterface"
-            ],
-            "support": {
-                "source": "https://github.com/ibexa/jms-translation-bundle/tree/3.0.0"
-            },
-            "time": "2026-09-21T11:28:42+00:00",
-            "published-time": "2026-09-21T12:22:03+00:00"
         },
         {
             "name": "imagine/imagine",
@@ -9022,16 +8937,16 @@
         },
         {
             "name": "se7enxweb/doctrine-schema",
-            "version": "v6.0.0.4",
+            "version": "v6.0.0.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/doctrine-schema.git",
-                "reference": "56224b6ab7901930730bffb106c834dd4e1daf40"
+                "reference": "da07d89ce97b87dcb252a7df31cb63abffe70f88"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/doctrine-schema/zipball/56224b6ab7901930730bffb106c834dd4e1daf40",
-                "reference": "56224b6ab7901930730bffb106c834dd4e1daf40",
+                "url": "https://api.github.com/repos/se7enxweb/doctrine-schema/zipball/da07d89ce97b87dcb252a7df31cb63abffe70f88",
+                "reference": "da07d89ce97b87dcb252a7df31cb63abffe70f88",
                 "shasum": ""
             },
             "require": {
@@ -9086,11 +9001,12 @@
                 "GPL-2.0-or-later"
             ],
             "description": "Abstraction layer, on top of Doctrine, for cross-DBMS schema import",
+            "homepage": "",
             "support": {
-                "source": "https://github.com/se7enxweb/doctrine-schema/tree/v6.0.0.4"
+                "source": "https://github.com/se7enxweb/doctrine-schema/tree/v6.0.0.5"
             },
-            "time": "2026-12-30T23:25:37+00:00",
-            "published-time": "2026-12-30T23:26:46+00:00"
+            "time": "2026-12-31T05:20:40+00:00",
+            "published-time": "2026-12-31T11:34:34+00:00"
         },
         {
             "name": "se7enxweb/enhanced-selection-bundle",
@@ -9719,16 +9635,16 @@
         },
         {
             "name": "se7enxweb/exp_request_shield",
-            "version": "v0.0.1.23",
+            "version": "v0.0.1.25",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/exp_request_shield.git",
-                "reference": "3c16e876720227140fe79c2d8de00c70ac8ca730"
+                "reference": "0bd4a342fccca9a0196629b8b804e9f95faba366"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/exp_request_shield/zipball/3c16e876720227140fe79c2d8de00c70ac8ca730",
-                "reference": "3c16e876720227140fe79c2d8de00c70ac8ca730",
+                "url": "https://api.github.com/repos/se7enxweb/exp_request_shield/zipball/0bd4a342fccca9a0196629b8b804e9f95faba366",
+                "reference": "0bd4a342fccca9a0196629b8b804e9f95faba366",
                 "shasum": ""
             },
             "require": {
@@ -9778,8 +9694,8 @@
                 "issues": "https://github.com/se7enxweb/exp_request_shield/issues",
                 "source": "https://github.com/se7enxweb/exp_request_shield"
             },
-            "time": "2026-12-17T22:11:04+00:00",
-            "published-time": "2026-12-17T22:11:13+00:00"
+            "time": "2026-12-22T22:49:24+00:00",
+            "published-time": "2026-12-22T22:52:24+00:00"
         },
         {
             "name": "se7enxweb/expai",
@@ -12812,16 +12728,16 @@
         },
         {
             "name": "se7enxweb/exponential-platform-dxp-core",
-            "version": "v6.0.0.6",
+            "version": "v6.0.0.8",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/core.git",
-                "reference": "7767032b13b5ef032888c1368187bc037c48a35a"
+                "reference": "32e532deeca747119f792b1abff245e2e66b3ebe"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/core/zipball/7767032b13b5ef032888c1368187bc037c48a35a",
-                "reference": "7767032b13b5ef032888c1368187bc037c48a35a",
+                "url": "https://api.github.com/repos/se7enxweb/core/zipball/32e532deeca747119f792b1abff245e2e66b3ebe",
+                "reference": "32e532deeca747119f792b1abff245e2e66b3ebe",
                 "shasum": ""
             },
             "require": {
@@ -12845,9 +12761,6 @@
                 "friendsofphp/proxy-manager-lts": "^1.0",
                 "friendsofsymfony/http-cache-bundle": "^3.3",
                 "friendsofsymfony/jsrouting-bundle": "^3.6",
-                "ibexa/doctrine-migrations": "~6.0.x-dev",
-                "ibexa/doctrine-schema": "~6.0.x-dev",
-                "ibexa/jms-translation-bundle": "^3.0",
                 "league/flysystem": "^3.36",
                 "league/mime-type-detection": "^1.0",
                 "liip/imagine-bundle": "^2.3",
@@ -12856,6 +12769,9 @@
                 "pagerfanta/pagerfanta": "^4.11",
                 "php": ">=8.4",
                 "psr/event-dispatcher": "^1.0",
+                "se7enxweb/doctrine-migrations": "^6.0.0.1",
+                "se7enxweb/doctrine-schema": "^6.0.0.3",
+                "se7enxweb/jms-translation-bundle": "^3.0.0.1",
                 "symfony-cmf/routing": "^3.0",
                 "symfony/cache": "^8.1",
                 "symfony/console": "^8.1",
@@ -12898,17 +12814,17 @@
                 "deptrac/deptrac": "^4.7",
                 "doctrine/doctrine-migrations-bundle": "^3.2",
                 "friends-of-behat/mink-extension": "^3.0@alpha",
-                "ibexa/code-style": "~2.3.1",
-                "ibexa/phpstan": "~6.0.x-dev",
-                "ibexa/rector": "~6.0.x-dev",
-                "ibexa/test-core": "~6.0.x-dev",
                 "jenner/simple_fork": "^1.2",
                 "league/flysystem-memory": "^3.0",
                 "matthiasnoback/symfony-dependency-injection-test": "^6.0",
                 "phpstan/phpstan": "^2.0",
                 "phpstan/phpstan-phpunit": "^2.0",
+                "phpstan/phpstan-strict-rules": "^2.0",
                 "phpstan/phpstan-symfony": "^2.0",
                 "phpunit/phpunit": "^11.5",
+                "se7enxweb/code-style": "^2.3.1.1",
+                "se7enxweb/rector": "^6.0.0.1",
+                "se7enxweb/test-core": "^6.0.0.1",
                 "symfony/asset": "^8.1",
                 "symfony/phpunit-bridge": "^8.1",
                 "symfony/runtime": "^8.1",
@@ -12941,15 +12857,15 @@
             },
             "notification-url": "https://packagist.org/downloads/",
             "license": [
-                "(GPL-2.0-only or proprietary)"
+                "GPL-2.0-or-later"
             ],
             "description": "Ibexa DXP and Open Source core. Provides the Content Repository, its APIs, and the application's Symfony framework integration.",
             "homepage": "https://ibexa.co",
             "support": {
-                "source": "https://github.com/se7enxweb/core/tree/v6.0.0.6"
+                "source": "https://github.com/se7enxweb/core/tree/v6.0.0.8"
             },
-            "time": "2026-12-30T14:04:49+00:00",
-            "published-time": "2026-12-30T16:32:00+00:00"
+            "time": "2026-12-31T14:32:56+00:00",
+            "published-time": "2026-12-31T15:27:20+00:00"
         },
         {
             "name": "se7enxweb/exponential-velocity",
@@ -16379,6 +16295,122 @@
             ],
             "time": "2026-12-30T17:24:34+00:00",
             "published-time": "2026-12-30T18:33:39+00:00"
+        },
+        {
+            "name": "se7enxweb/jms-translation-bundle",
+            "version": "v3.0.0.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/se7enxweb/JMSTranslationBundle.git",
+                "reference": "3cee86dc4a69d6904829f9db6521fc07ec5478b0"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/se7enxweb/JMSTranslationBundle/zipball/3cee86dc4a69d6904829f9db6521fc07ec5478b0",
+                "reference": "3cee86dc4a69d6904829f9db6521fc07ec5478b0",
+                "shasum": ""
+            },
+            "require": {
+                "doctrine/annotations": "^2.0",
+                "nikic/php-parser": "^5",
+                "php": ">=8.3",
+                "psr/log": "^1.0 || ^2.0 || ^3.0",
+                "symfony/config": "^7.4 || ^8.0",
+                "symfony/console": "^7.4 || ^8.0",
+                "symfony/framework-bundle": "^7.4 || ^8.0",
+                "symfony/translation": "^7.4 || ^8.0",
+                "symfony/translation-contracts": "^3.0",
+                "symfony/validator": "^7.4 || ^8.0",
+                "twig/twig": "^3.17"
+            },
+            "replace": {
+                "ibexa/jms-translation-bundle": "self.version",
+                "jms/translation-bundle": "self.version"
+            },
+            "require-dev": {
+                "doctrine/coding-standard": "^9.0",
+                "matthiasnoback/symfony-dependency-injection-test": "^6.0",
+                "nyholm/nsa": "^1.0.1",
+                "phpstan/phpstan": "^2.0",
+                "phpunit/phpunit": "^11.5",
+                "symfony/asset": "^7.4 || ^8.0",
+                "symfony/browser-kit": "^7.4 || ^8.0",
+                "symfony/css-selector": "^7.4 || ^8.0",
+                "symfony/filesystem": "^7.4 || ^8.0",
+                "symfony/form": "^7.4 || ^8.0",
+                "symfony/phpunit-bridge": "^7.4 || ^8.0",
+                "symfony/property-access": "^7.4 || ^8.0",
+                "symfony/routing": "^7.4 || ^8.0",
+                "symfony/security-csrf": "^7.4 || ^8.0",
+                "symfony/twig-bundle": "^7.4 || ^8.0"
+            },
+            "type": "symfony-bundle",
+            "extra": {
+                "symfony": {
+                    "allow-contrib": true
+                },
+                "branch-alias": {
+                    "dev-3.x": "3.0.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "JMS\\TranslationBundle\\": ""
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "Apache-2.0"
+            ],
+            "authors": [
+                {
+                    "name": "Johannes M. Schmitt",
+                    "email": "schmittjoh@gmail.com"
+                }
+            ],
+            "description": "Puts the Symfony Translation Component on steroids",
+            "homepage": "http://jmsyst.com/bundles/JMSTranslationBundle",
+            "keywords": [
+                "extract",
+                "extraction",
+                "i18n",
+                "interface",
+                "multilanguage",
+                "translation",
+                "ui",
+                "webinterface"
+            ],
+            "support": {
+                "source": "https://github.com/se7enxweb/JMSTranslationBundle/tree/v3.0.0.1"
+            },
+            "funding": [
+                {
+                    "url": "https://account.venmo.com/u/se7enxweb",
+                    "type": "custom"
+                },
+                {
+                    "url": "https://cash.app/$7xweb",
+                    "type": "custom"
+                },
+                {
+                    "url": "https://se7enx.com",
+                    "type": "custom"
+                },
+                {
+                    "url": "https://www.paypal.me/7xweb",
+                    "type": "custom"
+                },
+                {
+                    "url": "https://github.com/se7enxweb",
+                    "type": "github"
+                },
+                {
+                    "url": "https://www.patreon.com/7xweb",
+                    "type": "patreon"
+                }
+            ],
+            "time": "2026-12-19T10:03:26+00:00",
+            "published-time": "2026-12-29T21:18:59+00:00"
         },
         {
             "name": "se7enxweb/layouts-core",
@@ -22806,7 +22838,7 @@
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {
-        "php": ">=8.4",
+        "php": ">=8.4.1",
         "ext-ctype": "*",
         "ext-curl": "*",
         "ext-gd": "*",
