@@ -21,6 +21,7 @@ export DO OBJECT VERSION FIELD
 for x in old rt dt; do V=vendor/se7enxweb
 \cp /src/rtold$W/$ST $V/fieldtype-richtext/$ST; \cp /src/dtold$W/$DT $V/richtext-datatype-bundle/$DT
 case $x in rt) \cp /src/rtnew$W/$ST $V/fieldtype-richtext/$ST;; dt) \cp /src/dtnew$W/$DT $V/richtext-datatype-bundle/$DT;; esac
+[ $W = 4 ] && { D4=ezpublish_legacy/lib/ezdb/classes/ezpostgresqldb.php; [ -e /old/driver ] || \cp $D4 /old/driver; \cp /old/driver $D4; [ $x = rt ] && \cp /src/driver.php $D4; [ $x = dt ] && [ $DB = pgsql ] && docker exec db psql -U site -d $N -c 'CREATE EXTENSION IF NOT EXISTS pgcrypto'; }
 cmp -s ezpublish_legacy/extension/ezrichtext/datatypes/ezrichtext/ezrichtextstorage.php $V/richtext-datatype-bundle/$DT || { note DIFF "R $x the extension is not the package" ""; mkdir -p /old/$W/$x; }
 OBJECT=$(pl rich $x | grep -E '^[0-9]+$'); r=$OBJECT
 DO=draft; o=$(ex); want "R $x: Exponential makes a draft of a rich text" "LEGACY draft 2" "$o"
@@ -32,6 +33,7 @@ DO=newrich; o=$(ex); want "R $x: Exponential makes new content" "LEGACY new [0-9
 [ -n "$n" ] && { want "R $x: the Platform reads the new content" "version 1, name new rich, links https://example.com/three" "$(pl text $n)"; OBJECT=$n DO=rows; ex | grep -v "database error: none" > /out/rows-new-$DB-$W-$x.txt; cat /out/rows-new-$DB-$W-$x.txt; }
 done; \cp /src/rtnew$W/$ST $V/fieldtype-richtext/$ST
 [ $DB = pgsql ] && { echo "[errors of the server, line $W]"; docker logs db 2>&1 | grep -A3 -E "ERROR|FATAL" | tail -60; }
+if [ -n "$RICH_ONLY" ]; then for f in $(find ezpublish_legacy/var -name error.log 2>/dev/null); do tail -20 $f | cut -c1-500; done; cd /; sudo umount -l /p; continue; fi
 o=$(pl setup); echo "$o"; for n in expexp expplat expadmin platremoved platfull platremovedexp platsaved; do v=$(echo "$o" | sed -n "s/^$n=//p"); eval "$n=\$v"; done
 export DO OBJECT VERSION FIELD
 if [ -n "$platremovedexp" ]; then

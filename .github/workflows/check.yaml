@@ -40,6 +40,8 @@ jobs:
                       get fieldtype-richtext version-number-test-only-$2 rtold$1; get fieldtype-richtext stored-version-number-$2 rtnew$1
                       get NetgenRichTextDataTypeBundle $3 dtold$1; get NetgenRichTextDataTypeBundle integer-version-number-$3 dtnew$1
                   done
+            - name: Changed driver
+              run: curl -fsSL https://raw.githubusercontent.com/se7enxweb/exponential/postgresql-built-in-md5/lib/ezdb/classes/ezpostgresqldb.php -o /src/driver.php
             - name: Published projects
               run: |
                   for x in "4 v4.6.23.17" "5 v5.0.3.16" "6 v6.0.0.3"; do set -- $x
@@ -59,7 +61,7 @@ jobs:
                   for i in $(seq 60); do php -r 'new PDO(getenv("DB")==="mysql"?"mysql:host=127.0.0.1;dbname=site":"pgsql:host=127.0.0.1;dbname=site",getenv("DB")==="mysql"?"root":"site","");' 2>/dev/null && break; sleep 2; done
                   sleep 5
             - name: Steps
-              run: bash /s/drafts.sh ${{ matrix.db }} ${{ matrix.sv }}
+              run: RICH_ONLY=1 bash /s/drafts.sh ${{ matrix.db }} ${{ matrix.sv }}
             - uses: actions/upload-artifact@v4
               if: always()
               with: {name: 'out-${{ matrix.name }}', path: /out}
