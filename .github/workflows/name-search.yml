@@ -1,69 +1,20 @@
-name: Name search on Solr
+name: The core suite that runs the language tests
 on:
   push:
     branches: [name-search-check]
 jobs:
-  compare:
-    name: "Line ${{ matrix.line }}, PHP ${{ matrix.php }}, Solr ${{ matrix.solr }}"
-    runs-on: ubuntu-latest
-    timeout-minutes: 25
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - { line: '5.0', php: '8.3', solr: '8.11.2' }
-          - { line: '5.0', php: '8.3', solr: '9.8.1' }
-          - { line: '4.6', php: '7.4', solr: '7.7.3' }
-          - { line: '4.6', php: '8.3', solr: '8.11.2' }
-          - { line: '4.6', php: '8.3', solr: '9.8.1' }
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
-        with: { repository: se7enxweb/solr, ref: "${{ matrix.line }}", path: solr }
-      - uses: shivammathur/setup-php@v2
-        with: { php-version: "${{ matrix.php }}", coverage: none, extensions: 'pdo_sqlite, curl, intl, xsl, gd', ini-values: memory_limit=-1, tools: 'composer:v2' }
-      - name: Composer
-        run: |
-          unset COMPOSER_NO_AUDIT
-          composer config -g github-oauth.github.com "${{ github.token }}"
-          sudo ln -s "$PWD/solr" /w
-          cd solr
-          export COMPOSER_ROOT_VERSION="${{ matrix.line }}.x-dev"
-          if [ "${{ matrix.php }}" = 7.4 ]; then composer require --no-update --no-interaction "se7enxweb/flysystem:^2.5.1" "se7enxweb/jwt:4.3.1" "se7enxweb/graphql-php:^14.11.12" "se7enxweb/twig:~3.11.7 || ~3.19.4"; fi
-          composer update --no-interaction --no-progress
-      - name: Searches of the old and the new code
-        run: cp "check/ContentName-${{ matrix.line }}.php" solr/src/lib/Query/Content/CriterionVisitor/ContentName.php && php check/queries.php
-      - name: Solr
-        run: |
-          docker run -d --name solr -p 8983:8983 -v "$PWD/solr:/w:ro" -v "$PWD/check:/check:ro" --entrypoint bash "solr:${{ matrix.solr }}" /check/start.sh "${{ matrix.solr }}"
-          for i in $(seq 1 60); do docker exec solr test -e /tmp/ready && break; sleep 2; done
-          docker logs solr 2>&1 | tail -15
-          php check/ask.php
-  databases:
-    name: Built-in search on MariaDB and PostgreSQL
+  suite:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
-        with: { repository: se7enxweb/solr, ref: 6.x, path: solr }
+        with: { repository: se7enxweb/core, ref: 6.x }
       - uses: shivammathur/setup-php@v2
-        with: { php-version: '8.5', coverage: none, extensions: 'pdo_sqlite, pdo_mysql, pdo_pgsql, curl, intl, xsl, gd', ini-values: memory_limit=-1, tools: 'composer:v2' }
+        with: { php-version: '8.5', coverage: none, extensions: 'pdo_sqlite, intl, xsl, gd', ini-values: memory_limit=-1, tools: 'composer:v2' }
       - name: Composer
         run: |
           unset COMPOSER_NO_AUDIT
           composer config -g github-oauth.github.com "${{ github.token }}"
-          sudo ln -s "$PWD/solr" /w
-          cd solr && composer update --no-interaction --no-progress
-          cp ../check/ContentName.php src/lib/Query/Content/CriterionVisitor/ContentName.php && php ../check/queries.php
-      - name: MariaDB
-        run: |
-          docker run -d --name maria -p 3306:3306 -e MARIADB_ROOT_PASSWORD=root -e MARIADB_DATABASE=t mariadb:11.4 --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_520_ci
-          for i in $(seq 1 60); do docker exec maria mariadb -h127.0.0.1 -uroot -proot -e 'SELECT 1' >/dev/null 2>&1 && break; sleep 2; done
-          DATABASE_URL='mysql://root:root@127.0.0.1:3306/t?charset=utf8mb4' php check/builtin.php
-      - name: PostgreSQL
-        if: always()
-        run: |
-          docker run -d --name pgsql -p 5432:5432 -e POSTGRES_PASSWORD=root postgres:17
-          for i in $(seq 1 60); do docker exec pgsql psql -h127.0.0.1 -Upostgres -c 'SELECT 1' >/dev/null 2>&1 && break; sleep 2; done
-          DATABASE_URL='postgresql://postgres:root@127.0.0.1:5432/postgres?charset=utf8' php check/builtin.php
+          COMPOSER_ROOT_VERSION=6.0.x-dev composer update --no-interaction --no-progress
+      - name: The whole suite, with the names of the tests
+        run: git log -1 --format=%H && vendor/bin/phpunit -c phpunit-integration.xml --testdox --no-progress
