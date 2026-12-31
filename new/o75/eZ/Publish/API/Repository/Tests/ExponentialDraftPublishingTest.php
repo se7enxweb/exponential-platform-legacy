@@ -21,7 +21,7 @@ use eZ\Publish\Core\Persistence\Legacy\Content\Location\Gateway as LocationGatew
  */
 final class ExponentialDraftPublishingTest extends BaseContentServiceTest
 {
-    private const LANGUAGE = 'eng-US';
+    private const LANGUAGE = 'eng-GB';
 
     /**
      * What Exponential writes into the column from_node_id of the assignments of its drafts.
@@ -36,7 +36,7 @@ final class ExponentialDraftPublishingTest extends BaseContentServiceTest
 
         $content = $this->publish($draft);
 
-        self::assertEqualsCanonicalizing(['eng-GB', self::LANGUAGE], $content->getVersionInfo()->languageCodes);
+        self::assertEqualsCanonicalizing(['eng-US', self::LANGUAGE], $content->getVersionInfo()->languageCodes);
         self::assertEquals(
             $published->getFieldValue('name', self::LANGUAGE),
             $content->getFieldValue('name', self::LANGUAGE)
@@ -45,7 +45,7 @@ final class ExponentialDraftPublishingTest extends BaseContentServiceTest
             $published->getVersionInfo()->getName(self::LANGUAGE),
             $content->getVersionInfo()->getName(self::LANGUAGE)
         );
-        self::assertSame('Changed in the draft', (string)$content->getFieldValue('name', 'eng-GB'));
+        self::assertSame('Changed in the draft', (string)$content->getFieldValue('name', 'eng-US'));
     }
 
     public function testLanguageRemovedFromAnotherDraftStaysRemoved(): void
@@ -60,7 +60,7 @@ final class ExponentialDraftPublishingTest extends BaseContentServiceTest
 
         $content = $this->publish($draft);
 
-        self::assertSame(['eng-GB'], [...$content->getVersionInfo()->languageCodes]);
+        self::assertSame(['eng-US'], $content->getVersionInfo()->languageCodes);
     }
 
     private function createDraftWithoutLanguage(Content $published): Content
@@ -70,7 +70,7 @@ final class ExponentialDraftPublishingTest extends BaseContentServiceTest
         $draft = $contentService->deleteTranslationFromDraft($draft->getVersionInfo(), self::LANGUAGE);
 
         $contentUpdate = $contentService->newContentUpdateStruct();
-        $contentUpdate->setField('name', 'Changed in the draft', 'eng-GB');
+        $contentUpdate->setField('name', 'Changed in the draft', 'eng-US');
 
         return $contentService->updateContent($draft->getVersionInfo(), $contentUpdate);
     }
