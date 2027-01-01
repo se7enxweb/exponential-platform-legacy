@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "67b3d69d625fdac3883b1b7f5dd08b6a",
+    "content-hash": "f1cd15b87061e255b25728911c03e37a",
     "packages": [
         {
             "name": "api-platform/core",
@@ -2083,6 +2083,74 @@
             },
             "time": "2026-02-08T16:21:46+00:00",
             "published-time": "2026-02-08T16:22:50+00:00"
+        },
+        {
+            "name": "egulias/email-validator",
+            "version": "4.0.7",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/egulias/EmailValidator.git",
+                "reference": "e5e9c9f956ab8539002cc7c5569f119cd7b599b5"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/egulias/EmailValidator/zipball/e5e9c9f956ab8539002cc7c5569f119cd7b599b5",
+                "reference": "e5e9c9f956ab8539002cc7c5569f119cd7b599b5",
+                "shasum": ""
+            },
+            "require": {
+                "doctrine/lexer": "^3.0.3",
+                "php": ">=8.1",
+                "symfony/polyfill-intl-idn": "^1.43"
+            },
+            "require-dev": {
+                "phpunit/phpunit": "^10.5.67",
+                "vimeo/psalm": "^5.26.1"
+            },
+            "suggest": {
+                "ext-intl": "PHP Internationalization Libraries are required to use the SpoofChecking validation"
+            },
+            "type": "library",
+            "extra": {
+                "branch-alias": {
+                    "dev-master": "4.0.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Egulias\\EmailValidator\\": "src"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Eduardo Gulias Davis"
+                }
+            ],
+            "description": "A library for validating emails against several RFCs",
+            "homepage": "https://github.com/egulias/EmailValidator",
+            "keywords": [
+                "email",
+                "emailvalidation",
+                "emailvalidator",
+                "validation",
+                "validator"
+            ],
+            "support": {
+                "issues": "https://github.com/egulias/EmailValidator/issues",
+                "source": "https://github.com/egulias/EmailValidator/tree/4.0.7"
+            },
+            "funding": [
+                {
+                    "url": "https://github.com/egulias",
+                    "type": "github"
+                }
+            ],
+            "time": "2026-12-28T15:37:14+00:00",
+            "published-time": "2026-12-28T15:38:22+00:00"
         },
         {
             "name": "erusev/parsedown",
@@ -7432,7 +7500,6 @@
                 "GPL-2.0-or-later"
             ],
             "description": "Abstraction layer, on top of Doctrine, for cross-DBMS schema import",
-            "homepage": "",
             "support": {
                 "source": "https://github.com/se7enxweb/doctrine-schema/tree/v5.0.11.5"
             },
@@ -13295,15 +13362,15 @@
             "name": "se7enxweb/eztags",
             "version": "v2.4.38",
             "source": {
-                "url": "https://github.com/se7enxweb/eztags.git",
                 "type": "git",
+                "url": "https://github.com/se7enxweb/eztags.git",
                 "reference": "97b82a5e369fb8d873925d42b9d0db864f4398e3"
             },
             "dist": {
-                "url": "https://api.github.com/repos/se7enxweb/eztags/zipball/97b82a5e369fb8d873925d42b9d0db864f4398e3",
                 "type": "zip",
-                "shasum": "",
-                "reference": "97b82a5e369fb8d873925d42b9d0db864f4398e3"
+                "url": "https://api.github.com/repos/se7enxweb/eztags/zipball/97b82a5e369fb8d873925d42b9d0db864f4398e3",
+                "reference": "97b82a5e369fb8d873925d42b9d0db864f4398e3",
+                "shasum": ""
             },
             "require": {
                 "php": ">=7.4",
@@ -13311,8 +13378,8 @@
                 "se7enxweb/expui": "^1.0.0.1"
             },
             "replace": {
-                "se7enxweb/eztags-ls": "self.version",
-                "ezsystems/eztags-ls": "self.version"
+                "ezsystems/eztags-ls": "self.version",
+                "se7enxweb/eztags-ls": "self.version"
             },
             "suggest": {
                 "se7enxweb/ezfind": "Tag suggestions, related tags and the tag cloud over Solr"
@@ -13353,13 +13420,13 @@
             "description": "eZ Tags LS: taxonomy management for Exponential. A tag tree with synonyms and translations, a tags datatype with autocomplete, select and tree editing, a tags admin tab, fetch functions, attribute filters and a tag cloud.",
             "homepage": "https://github.com/se7enxweb/eztags",
             "keywords": [
-                "taxonomy",
+                "exponential",
                 "extension",
-                "tags",
+                "ezpublish-legacy",
                 "keywords",
                 "tag-cloud",
-                "exponential",
-                "ezpublish-legacy"
+                "tags",
+                "taxonomy"
             ],
             "support": {
                 "issues": "https://github.com/se7enxweb/eztags/issues",
@@ -15421,16 +15488,16 @@
         },
         {
             "name": "se7enxweb/post-install",
-            "version": "v5.0.11.1",
+            "version": "v5.0.11.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/post-install.git",
-                "reference": "468b01deb7197601383e96724693cc5bde5d6d7a"
+                "reference": "bbc7d20dab25d001b1ac5c2709c4d146c563886c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/post-install/zipball/468b01deb7197601383e96724693cc5bde5d6d7a",
-                "reference": "468b01deb7197601383e96724693cc5bde5d6d7a",
+                "url": "https://api.github.com/repos/se7enxweb/post-install/zipball/bbc7d20dab25d001b1ac5c2709c4d146c563886c",
+                "reference": "bbc7d20dab25d001b1ac5c2709c4d146c563886c",
                 "shasum": ""
             },
             "require": {
@@ -15466,7 +15533,7 @@
             },
             "notification-url": "https://packagist.org/downloads/",
             "license": [
-                "(GPL-2.0-only or proprietary)"
+                "GPL-2.0-or-later"
             ],
             "authors": [
                 {
@@ -15476,10 +15543,10 @@
             ],
             "description": "Post Installation Tool for Ibexa products",
             "support": {
-                "source": "https://github.com/se7enxweb/post-install/tree/v5.0.11.1"
+                "source": "https://github.com/se7enxweb/post-install/tree/v5.0.11.3"
             },
-            "time": "2026-12-19T12:28:14+00:00",
-            "published-time": "2026-12-19T15:42:09+00:00"
+            "time": "2026-12-31T23:13:57+00:00",
+            "published-time": "2026-12-31T23:17:28+00:00"
         },
         {
             "name": "se7enxweb/powercontent",
@@ -16297,12 +16364,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/sevenx_exponential_platform_v5_database_translator.git",
-                "reference": "63d936bac7248595f06892e3586844c1773096f6"
+                "reference": "a5ed864f0fb787c5ddcb808f14b9b704b91b7103"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/sevenx_exponential_platform_v5_database_translator/zipball/63d936bac7248595f06892e3586844c1773096f6",
-                "reference": "63d936bac7248595f06892e3586844c1773096f6",
+                "url": "https://api.github.com/repos/se7enxweb/sevenx_exponential_platform_v5_database_translator/zipball/a5ed864f0fb787c5ddcb808f14b9b704b91b7103",
+                "reference": "a5ed864f0fb787c5ddcb808f14b9b704b91b7103",
                 "shasum": ""
             },
             "require": {
@@ -16349,8 +16416,8 @@
                 "issues": "https://github.com/se7enxweb/sevenx_exponential_platform_v5_database_translator/issues",
                 "source": "https://github.com/se7enxweb/sevenx_exponential_platform_v5_database_translator/tree/main"
             },
-            "time": "2026-12-18T10:01:53+00:00",
-            "published-time": "2026-12-18T10:01:58+00:00"
+            "time": "2027-01-01T01:04:21+00:00",
+            "published-time": "2027-01-01T01:04:25+00:00"
         },
         {
             "name": "se7enxweb/sevenx_smarty",
@@ -16524,16 +16591,16 @@
         },
         {
             "name": "se7enxweb/site-bundle",
-            "version": "v5.0.9",
+            "version": "v5.0.10",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/site-bundle.git",
-                "reference": "2669156172bd345104a80e652f306033e5285591"
+                "reference": "7db37dfbab37ac58ccfaffea66b0c8a86c062eb5"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/site-bundle/zipball/2669156172bd345104a80e652f306033e5285591",
-                "reference": "2669156172bd345104a80e652f306033e5285591",
+                "url": "https://api.github.com/repos/se7enxweb/site-bundle/zipball/7db37dfbab37ac58ccfaffea66b0c8a86c062eb5",
+                "reference": "7db37dfbab37ac58ccfaffea66b0c8a86c062eb5",
                 "shasum": ""
             },
             "require": {
@@ -16618,7 +16685,7 @@
                 "site-bundle"
             ],
             "support": {
-                "source": "https://github.com/se7enxweb/site-bundle/tree/v5.0.9"
+                "source": "https://github.com/se7enxweb/site-bundle/tree/v5.0.10"
             },
             "funding": [
                 {
@@ -16646,8 +16713,8 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2026-12-29T20:31:52+00:00",
-            "published-time": "2026-12-20T08:24:20+00:00"
+            "time": "2027-01-01T01:33:27+00:00",
+            "published-time": "2027-01-01T08:39:26+00:00"
         },
         {
             "name": "se7enxweb/site-legacy-bundle",
@@ -17196,16 +17263,16 @@
         },
         {
             "name": "se7enxweb/synergy",
-            "version": "v7.4.29",
+            "version": "v7.4.30",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/synergy.git",
-                "reference": "a64b3ea430aca49384cab051ec396c0700579633"
+                "reference": "371c2264f5dd0fbadb02a98ddb7f14f5fdb02df2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/synergy/zipball/a64b3ea430aca49384cab051ec396c0700579633",
-                "reference": "a64b3ea430aca49384cab051ec396c0700579633",
+                "url": "https://api.github.com/repos/se7enxweb/synergy/zipball/371c2264f5dd0fbadb02a98ddb7f14f5fdb02df2",
+                "reference": "371c2264f5dd0fbadb02a98ddb7f14f5fdb02df2",
                 "shasum": ""
             },
             "require": {
@@ -17213,6 +17280,7 @@
                 "composer/semver": "^3.0",
                 "doctrine/event-manager": "^2",
                 "doctrine/persistence": "^3.1|^4",
+                "egulias/email-validator": "^3.2.7|^4.0.6",
                 "ext-xml": "*",
                 "league/uri": "^6.5|^7.0",
                 "masterminds/html5": "^2.7.2",
@@ -17353,7 +17421,6 @@
                 "doctrine/dbal": "^3.6|^4",
                 "doctrine/orm": "^2.15|^3",
                 "dragonmantank/cron-expression": "^3.1",
-                "egulias/email-validator": "^2.1.10|^3.1|^4",
                 "guzzlehttp/promises": "^1.4|^2.0",
                 "jolicode/jolinotif": "^2.7.2|^3.0",
                 "jsonpath-standard/jsonpath-compliance-test-suite": "*",
@@ -17381,6 +17448,12 @@
                 "twig/inky-extra": "^3",
                 "twig/markdown-extra": "^3",
                 "web-token/jwt-library": "^3.3.2|^4.0"
+            },
+            "suggest": {
+                "ext-dom": "To use the HtmlSanitizer component",
+                "ext-intl": "To use the Emoji component",
+                "ext-ldap": "To use the Ldap component",
+                "monolog/monolog": "To use the Monolog bridge"
             },
             "type": "library",
             "autoload": {
@@ -17431,10 +17504,10 @@
                 "synergy"
             ],
             "support": {
-                "source": "https://github.com/se7enxweb/synergy/tree/v7.4.29"
+                "source": "https://github.com/se7enxweb/synergy/tree/v7.4.30"
             },
-            "time": "2026-12-19T11:37:48+00:00",
-            "published-time": "2026-12-19T11:39:28+00:00"
+            "time": "2027-01-01T08:47:19+00:00",
+            "published-time": "2027-01-01T09:54:56+00:00"
         },
         {
             "name": "se7enxweb/system-info",
@@ -17510,29 +17583,29 @@
         },
         {
             "name": "se7enxweb/tagsbundle",
-            "version": "v6.0.3",
+            "version": "v6.0.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/TagsBundle.git",
-                "reference": "1edd0965ad822c22e0607f6a425b3f109211af49"
+                "reference": "8f75e9358284f27861f365508e44d0eb8487bfd2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/TagsBundle/zipball/1edd0965ad822c22e0607f6a425b3f109211af49",
-                "reference": "1edd0965ad822c22e0607f6a425b3f109211af49",
+                "url": "https://api.github.com/repos/se7enxweb/TagsBundle/zipball/8f75e9358284f27861f365508e44d0eb8487bfd2",
+                "reference": "8f75e9358284f27861f365508e44d0eb8487bfd2",
                 "shasum": ""
             },
             "require": {
                 "doctrine/collections": "^2.4 || ^3.0",
-                "ibexa/admin-ui": "^5.0",
-                "ibexa/content-forms": "^5.0",
-                "ibexa/core": "^5.0",
-                "ibexa/http-cache": "^5.0",
-                "ibexa/rest": "^5.0",
-                "ibexa/solr": "^5.0",
                 "lolautruche/ez-core-extra-bundle": "^5.0",
                 "pagerfanta/pagerfanta": "^3.8 || ^4.8",
                 "php": "^8.3",
+                "se7enxweb/admin-ui": "^5.0.5 || ^6.0",
+                "se7enxweb/content-forms": "^5.0.11.1",
+                "se7enxweb/exponential-platform-dxp-core": "^5.1.3 || ^6.0",
+                "se7enxweb/http-cache": "^5.0.11.1",
+                "se7enxweb/rest": "^5.0.11 || ^6.0",
+                "se7enxweb/solr": "^5.0.11.1",
                 "symfony/polyfill-php84": "^1.33",
                 "symfony/translation-contracts": "^3.6"
             },
@@ -17560,7 +17633,7 @@
             },
             "notification-url": "https://packagist.org/downloads/",
             "license": [
-                "GPL-2.0-only"
+                "GPL-2.0-or-later"
             ],
             "authors": [
                 {
@@ -17578,7 +17651,7 @@
                 "taxonomy"
             ],
             "support": {
-                "source": "https://github.com/se7enxweb/TagsBundle/tree/v6.0.3"
+                "source": "https://github.com/se7enxweb/TagsBundle/tree/v6.0.4"
             },
             "funding": [
                 {
@@ -17606,8 +17679,8 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2026-10-25T00:04:43+00:00",
-            "published-time": "2026-10-25T01:33:35+00:00"
+            "time": "2027-01-01T08:48:59+00:00",
+            "published-time": "2027-01-01T09:10:31+00:00"
         },
         {
             "name": "se7enxweb/templated-uri-bundle",
