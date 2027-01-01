@@ -1482,6 +1482,20 @@ php bin/console exponential:reindex   # if content model schema may have changed
 > git add composer.lock && git commit -m "chore(deps): composer update $(date +%Y-%m-%d)"
 > ```
 
+### Install the recipes again
+
+Before you install the recipes again with `composer recipes:install --force`, copy the `APP_SECRET` line from `.env` to
+`.env.local`. Otherwise the line is removed and a new secret is generated: web tokens issued before are no longer valid,
+and `cache:clear` stops until you have emptied `var/cache`.
+
+Copy the lines `APP_ENV`, `MAILER_DSN` and `MESSENGER_TRANSPORT_DSN` as well, if you have changed them. They are removed
+too, and your values no longer apply.
+
+If you keep your own `config/packages/messenger.yaml`, copy the `MESSENGER_TRANSPORT_DSN` line in any case. Otherwise
+commands that read this setting stop with `Environment variable not found`.
+
+Deutsch: [doc/ger-de/recipes-again.md](doc/ger-de/recipes-again.md)
+
 ### Update Node packages
 
 ```bash
