@@ -14,6 +14,43 @@ on:
   workflow_dispatch:
 
 jobs:
+  new-project:
+    name: composer create-project
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      COMPOSER_NO_INTERACTION: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: template
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: gd, curl, intl, xsl, xml, mbstring, ctype, iconv, zip, pdo_mysql, mysqli, pdo_pgsql, pgsql, pdo_sqlite, sqlite3
+          ini-values: memory_limit=-1, date.timezone=UTC
+          coverage: none
+          tools: composer
+
+      # Flex removes the first "name" line of composer.json from a new project. It has to be the name of this
+      # template; without that line a user's project loses the name of the first author, and Composer refuses the
+      # file. Here the path repository already stops when the line is missing.
+      - name: A new project, as the README describes
+        env:
+          COMPOSER_NO_AUDIT: '0'
+        run: |
+          composer create-project se7enxweb/exponential-platform-legacy project 99.0.0 --no-progress \
+            --repository='{"type":"path","url":"template","options":{"symlink":false,"versions":{"se7enxweb/exponential-platform-legacy":"99.0.0"}}}'
+
+      - name: Composer accepts the composer.json of the new project
+        env:
+          COMPOSER_NO_AUDIT: '0'
+        run: |
+          cd project
+          composer validate --no-check-publish
+          composer update --dry-run --no-progress
+
   install:
     name: PHP ${{ matrix.php }} / ${{ matrix.db }}
     runs-on: ubuntu-latest
