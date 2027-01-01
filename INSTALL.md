@@ -1124,8 +1124,6 @@ php bin/console dbal:run-sql "SELECT (SELECT COUNT(*) FROM nguser_setting) AS us
 If a table exists already, the command for it ends with an error and changes nothing. A later update of the bundles leaves
 these tables as they are.
 
-Forms of the information collection bundle need the next version of that bundle, which creates its tables itself.
-
 ### Run Doctrine migrations (on updates)
 
 ```bash
