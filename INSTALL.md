@@ -39,6 +39,8 @@
    php bin/console doctrine:database:create
    php bin/console exponential:install
    ```
+
+   Then [add the tables of three bundles](#add-the-tables-of-three-bundles), otherwise no user can be created.
 6. **Build frontend assets**:
    ```bash
    yarn install
@@ -1094,6 +1096,36 @@ Change the admin password immediately after installation via the Platform v6 Adm
 > git commit --allow-empty -m "chore(install): database created and demo data imported"
 > ```
 
+### Add the tables of three bundles
+
+Needed once in every project made with version 6.0.0.3 of this repository or an earlier one: in a new project right after
+the installation, in an existing project if the tables are still missing. Back up the database of an existing project first.
+
+`exponential:install` does not create the tables of the site bundle (`nguser_setting`), the tags bundle (`eztags`,
+`eztags_attribute_link`, `eztags_keyword`) and the enhanced selection bundle (`sckenhancedselection`) yet. Without them,
+creating a user ends with an error, and so does saving content with tags or an enhanced selection. These
+commands create them on any of the supported databases:
+
+```bash
+composer update se7enxweb/site-bundle   # the locked version 6.0.0 does not have the next command
+php bin/console ngsite:database:create-tables
+for bundle in tagsbundle enhanced-selection-bundle; do
+    php bin/console ibexa:doctrine:schema:dump-sql "vendor/se7enxweb/$bundle/bundle/Resources/schema/legacy.yaml" |
+        while read -r sql; do php bin/console dbal:run-sql "$sql" </dev/null; done
+done
+```
+
+`dump-sql` prints a caution about production environments for each bundle. It is meant for changes to existing tables and
+harmless here. Any other error means that the tables of that bundle are missing. This command shows that all five tables
+are there, with the number of their rows:
+
+```bash
+php bin/console dbal:run-sql "SELECT (SELECT COUNT(*) FROM nguser_setting) AS users, (SELECT COUNT(*) FROM eztags) AS tags, (SELECT COUNT(*) FROM eztags_attribute_link) AS tag_links, (SELECT COUNT(*) FROM eztags_keyword) AS tag_keywords, (SELECT COUNT(*) FROM sckenhancedselection) AS selections"
+```
+
+If a table exists already, the command for it ends with an error and changes nothing. A later update of the bundles leaves
+these tables as they are.
+
 ### Run Doctrine migrations (on updates)
 
 ```bash
@@ -1132,7 +1164,7 @@ Remove or comment out any `DATABASE_DRIVER`, `DATABASE_HOST`, `DATABASE_PORT`, `
 php bin/console exponential:install exponential-oss
 ```
 
-This single command:
+Then [add the tables of three bundles](#add-the-tables-of-three-bundles). The installation command:
 
 1. Creates the SQLite `.db` file at `var/data_<environment>.db` (e.g. `var/data_dev.db`)
 2. Imports the seed content (content classes, content objects, users, roles)
