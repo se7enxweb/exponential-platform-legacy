@@ -37,6 +37,11 @@ jobs:
                   ini-values: memory_limit=-1, date.timezone=UTC
                   tools: composer:v2
 
+            - name: The security check of Composer stays on
+              run: |
+                  # setup-php switches it off
+                  echo COMPOSER_NO_AUDIT=0 >> "$GITHUB_ENV"
+
             - name: Install the project
               run: |
                   composer config -g github-oauth.github.com "${{ github.token }}"
