@@ -97,6 +97,13 @@ Both kernels share the same database, content repository, and web server entry p
 
 > **This is the LegacyBridge (LB) release — Platform v4.** It includes Exponential Platform Layouts 1.4+ and the Netgen Site bundle for advanced layout-driven page building on top of this stack.
 
+**How many content languages?** More than 62 from core 4.6.33.10 on. 62 of them can be the main language of content;
+further ones are for translations. They are switched on in the Exponential inside the project (main branch), and only
+when every platform on this database has core 4.6.33.10 or newer and TagsBundle 5.3.5 or newer. Do not switch them on
+yet for a public site on Oracle, SQL Server or MongoDB. Core 4.6.33.8 and 4.6.33.9 refuse to save on such a website;
+older versions lose the translations. The guide of the core: [More than 62 content
+languages](https://github.com/se7enxweb/core/blob/4.6/doc/content-languages.md).
+
 ### Recent Improvements to Exponential Platform Legacy
 
 Exponential Platform Legacy 4.6.x (Platform v4) releases run the **Exponential (Legacy) 6.x kernel + LegacyBridge 4.x + Exponential Platform v4 OSS + Symfony 5.4 LTS + Exponential Platform Layouts 1.4+** — providing the classic eZ Publish experience with modern PHP 8.x runtime support.
