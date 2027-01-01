@@ -268,6 +268,15 @@ jobs:
                   php bin/console cache:pool:clear --all >/dev/null
                   php tests/DualKernel/symfony_content.php read "dk-legacy-$id" "Written by the Exponential 6 kernel"
 
+            - name: Rich text written by one kernel is read by the other
+              working-directory: project
+              run: |
+                  id="dk-text-${{ github.run_id }}-${{ matrix.php }}-${{ matrix.database }}"
+                  php bin/console --siteaccess=legacy_admin ezpublish:legacy:script ../tests/DualKernel/legacy_rich_text.php --dk-mode=write --dk-remote-id="$id" --dk-text="Written by the Exponential 6 kernel"
+                  php bin/console cache:pool:clear --all >/dev/null
+                  php tests/DualKernel/symfony_rich_text.php "$id" "Written by the Exponential 6 kernel" "Written by the Platform kernel"
+                  php bin/console --siteaccess=legacy_admin ezpublish:legacy:script ../tests/DualKernel/legacy_rich_text.php --dk-mode=read --dk-remote-id="$id" --dk-text="Written by the Platform kernel"
+
             - name: The project starts in production
               working-directory: project
               env:
