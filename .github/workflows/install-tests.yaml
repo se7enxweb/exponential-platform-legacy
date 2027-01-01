@@ -237,6 +237,10 @@ jobs:
                   echo "Platform admin login: HTTP $code"; test "$code" = 200
                   grep -q 'name="_username"' var/admin.html
 
+            - name: Pages of the Platform administration
+              working-directory: project
+              run: php tests/DualKernel/admin_pages.php http://127.0.0.1:8080 /admin /dashboard /nglayouts/admin/mappings/list /nglayouts/admin/layouts/list /nglayouts/admin/shared_layouts/list
+
             - name: An image is stored and delivered
               working-directory: project
               run: php tests/DualKernel/storage.php upload http://127.0.0.1:8080
