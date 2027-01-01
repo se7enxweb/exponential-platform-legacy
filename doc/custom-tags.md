@@ -38,9 +38,9 @@ bin/console exponential:custom-tags:parity --manifest=<file>
 ## The Exponential 6 kernel library
 
 Exponential Platform Legacy runs the Exponential 6 kernel next to the platform. The kernel has its own custom tag library
-(`content.ini`, the legacy Online Editor and the admin4 editor), which arrives with **kernel 6.0.15**. This line does
-not require 6.0.15: its kernel constraint already allows it, so `composer update` brings it in when it is released.
-Until then the legacy administration keeps the custom tags it has today.
+(`content.ini`, the legacy Online Editor and the admin4 editor), which arrives with **kernel 6.0.15**. This line
+installs the development version of the kernel, which already contains it, so there is no need to wait for the
+release of 6.0.15.
 
 The two libraries have separate definitions and never read each other's configuration. They share tag ids,
 attribute names, attribute types and markup, so content converted from the legacy rich text renders the same on
@@ -49,7 +49,7 @@ keep them in step.
 
 ## Releases
 
-This line's releases come out before the Exponential 6.0.15 kernel release and require no particular kernel version.
+This line's releases come out before the Exponential 6.0.15 kernel release and install the kernel's development version.
 
 ## More
 
