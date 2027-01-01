@@ -119,7 +119,7 @@ them. The 2.5 skeleton does not; its README lists them instead.
 | `zip`, `fileinfo` | yes | recommended | recommended | recommended | packages, uploads, MIME detection |
 | `opcache` | recommended | listed by the guide | listed | listed | performance |
 | `redis` | optional | listed by the 3.x guide | optional | optional | Redis cache pool and sessions |
-| `sockets` | yes | yes | for Velocity | yes | required by `se7enxweb/exponential-velocity`, which Composer installs together with the development version of the legacy kernel on PHP 8.0 and later; needed whichever web server you use. Line 4.6.x installs the released kernel, which does not ask for it |
+| `sockets` | yes | yes | yes, on PHP 8.0 and later | yes | required by `se7enxweb/exponential-velocity`, which Composer installs together with the development version of the legacy kernel on PHP 8.0 and later; needed whichever web server you use. Line 4.6.x installs the development version of the kernel too: on PHP 8.0 and later together with Velocity, so it needs `sockets`; on PHP 7.4 without Velocity, so it does not |
 | `pcntl`, `posix`, `openssl` | for Velocity | the same | the same | the same | Velocity forks and manages workers and terminates TLS |
 
 Why both PDO and the native drivers: the new stack talks to the database through Doctrine DBAL (PDO), the legacy kernel
