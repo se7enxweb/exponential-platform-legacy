@@ -168,12 +168,13 @@ override layout are in [INSTALL.md](INSTALL.md).
 
 ## One database for both kernels: the language bitmask
 
-**How many content languages?** Core 6.0.0.9 and later have no fixed maximum number of content languages. 62 of them can be
-the main language of content, because each of these is one bit of the mask; further ones are for translations. They are
-switched on in the development version of Exponential (main branch), and only when every platform on this database has core
-6.0.0.9. Do not switch them on yet for a public site on Oracle, SQL Server or MongoDB. Core 6.0.0.8 and older, and the lines
-4.6 and 5, have at most 62 content languages. The guide of the core:
-[More than 62 content languages](https://github.com/se7enxweb/core/blob/6.x/doc/content-languages.md).
+**How many content languages?** Core 6.0.0.9 and later have no fixed maximum number of content languages. 62 of them can
+be the main language of content, because each of these is one bit of the mask; further ones are for translations. Core
+4.6.33.10 and later, and core 5.1.7 and later in Exponential Platform Legacy 5, can do this too. Older versions and all
+other lines have at most 62 content languages. The further ones are switched on in the development version of
+Exponential (main branch), and only when every platform on this database has one of the versions named here. Do not
+switch them on yet for a public site on Oracle, SQL Server or MongoDB. The guide of the core: [More than 62 content
+languages](https://github.com/se7enxweb/core/blob/6.x/doc/content-languages.md).
 
 Upstream Ibexa 6.0 removed the language bitmask from the content tables (`language_mask` and the
 always-available bit in `language_id`). The Exponential 6 kernel reads and writes content through that bitmask.
