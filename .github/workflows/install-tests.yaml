@@ -53,6 +53,16 @@ jobs:
                   ini-values: memory_limit=-1, date.timezone=UTC
                   tools: composer:v2
 
+            - name: The security check of Composer stays on
+              run: |
+                  # setup-php switches it off
+                  echo COMPOSER_NO_AUDIT=0 >> "$GITHUB_ENV"
+
+            - name: Keep a core dump if PHP crashes
+              run: |
+                  mkdir -p "$RUNNER_TEMP/cores"
+                  sudo sysctl -q -w kernel.core_pattern="$RUNNER_TEMP/cores/core.%p"
+
             - name: PHP version
               run: |
                   php -r 'echo "PHP_VERSION=", PHP_VERSION, PHP_EOL;'
@@ -226,7 +236,8 @@ jobs:
             - name: Start the web server
               working-directory: project
               run: |
-                  nohup php -S 127.0.0.1:8080 -t public > var/server.log 2>&1 &
+                  ulimit -c unlimited || true
+                  nohup bash -c 'php -S 127.0.0.1:8080 -t public > var/server.log 2>&1; status=$?; echo "$(date -u +%T) php -S 127.0.0.1:8080 ended with exit status $status" >> "$RUNNER_TEMP/server-end.txt"' > /dev/null 2>&1 &
                   for i in $(seq 1 60); do curl -s -o /dev/null http://127.0.0.1:8080/ && break; sleep 2; done
 
             - name: Platform front end
@@ -284,7 +295,8 @@ jobs:
                   if [ -f var/data_dev.db ]; then cp var/data_dev.db var/data_prod.db; fi
                   php bin/console cache:clear
                   php bin/console about | grep -E 'Environment +prod'
-                  nohup php -S 127.0.0.1:8081 -t public > var/server-prod.log 2>&1 &
+                  ulimit -c unlimited || true
+                  nohup bash -c 'php -S 127.0.0.1:8081 -t public > var/server-prod.log 2>&1; status=$?; echo "$(date -u +%T) php -S 127.0.0.1:8081 ended with exit status $status" >> "$RUNNER_TEMP/server-end.txt"' > /dev/null 2>&1 &
                   for i in $(seq 1 60); do curl -s -o /dev/null http://127.0.0.1:8081/ && break; sleep 2; done
                   fail=0
                   for path in / /admin/login /legacy_site/ /legacy_admin/user/login; do
@@ -300,6 +312,27 @@ jobs:
               run: |
                   test -d tests/FileStorage || cp -r "$GITHUB_WORKSPACE/package/tests/FileStorage" tests/
                   php tests/FileStorage/default_filesystem.php
+
+            - name: How the web server ended
+              if: always()
+              run: |
+                  # A server writes this file only if it ends before the tests do. 128 + n: ended by signal n
+                  ended="$RUNNER_TEMP/server-end.txt"
+                  shopt -s nullglob
+                  cores=("$RUNNER_TEMP"/cores/core.*)
+                  if [ ! -s "$ended" ] && [ "${#cores[@]}" = 0 ]; then echo "No web server ended early, and there is no core dump."; exit 0; fi
+                  cat "$ended" 2>/dev/null || true
+                  echo "== the kernel"; sudo dmesg | grep -iE 'segfault|traps:|out of memory|oom-kill' | tail -n 20 || true
+                  echo "== the last requests"; tail -n 12 project/var/server.log project/var/server-prod.log 2>/dev/null || true
+                  if [ "${#cores[@]}" -gt 0 ]; then
+                      command -v gdb > /dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq gdb > /dev/null; } || true
+                      for core in "${cores[@]:0:3}"; do
+                          echo "== $core"
+                          sudo gdb -batch -ex 'set pagination off' -ex 'bt 60' -ex 'x/8i $pc' -ex 'info registers' -ex 'info threads' -ex 'info sharedlibrary' "$(readlink -f "$(command -v php)")" "$core" 2>&1 | cut -c1-500 || true
+                      done
+                  fi
+                  if [ -s "$ended" ]; then echo "::error::$(head -n 1 "$ended")"; exit 1; fi
+                  echo "::warning::A PHP process crashed, see the backtrace"
 
             - name: Logs
               if: always()
