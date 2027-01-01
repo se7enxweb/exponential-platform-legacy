@@ -371,6 +371,11 @@ APP_ENV=prod make build   # production equivalent
 
 Create: `cp .env .env.local`
 
+Keep your own secret key in `.env.local`. The recipe of `exponential-platform-dxp` writes a generated `APP_SECRET` to
+`.env` when it runs for the first time; the value in `.env.local` still applies.
+
+Deutsch: [ger-de/secret-key.md](ger-de/secret-key.md)
+
 ### Minimum required variables
 
 ```dotenv
