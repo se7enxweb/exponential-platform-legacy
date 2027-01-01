@@ -7012,16 +7012,16 @@
         },
         {
             "name": "se7enxweb/content-forms",
-            "version": "v5.0.11.1",
+            "version": "v5.0.11.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/content-forms.git",
-                "reference": "64ba3a8af9875488767a6f9f73ad3ad72dc6cf50"
+                "reference": "04706d0b03d36d49bc31c3ee9b77f57ad546a51a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/content-forms/zipball/64ba3a8af9875488767a6f9f73ad3ad72dc6cf50",
-                "reference": "64ba3a8af9875488767a6f9f73ad3ad72dc6cf50",
+                "url": "https://api.github.com/repos/se7enxweb/content-forms/zipball/04706d0b03d36d49bc31c3ee9b77f57ad546a51a",
+                "reference": "04706d0b03d36d49bc31c3ee9b77f57ad546a51a",
                 "shasum": ""
             },
             "require": {
@@ -7067,14 +7067,14 @@
             },
             "notification-url": "https://packagist.org/downloads/",
             "license": [
-                "(GPL-2.0-only or proprietary)"
+                "GPL-2.0-or-later"
             ],
             "description": "Use Symfony Forms with Ibexa Content & User objects",
             "support": {
-                "source": "https://github.com/se7enxweb/content-forms/tree/v5.0.11.1"
+                "source": "https://github.com/se7enxweb/content-forms/tree/v5.0.11.2"
             },
-            "time": "2026-12-19T14:28:55+00:00",
-            "published-time": "2026-12-19T15:42:47+00:00"
+            "time": "2026-12-30T19:21:39+00:00",
+            "published-time": "2026-12-31T08:49:48+00:00"
         },
         {
             "name": "se7enxweb/content-type-list-bundle",
@@ -7193,16 +7193,16 @@
         },
         {
             "name": "se7enxweb/core-search",
-            "version": "v5.0.11.1",
+            "version": "v5.0.11.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/core-search.git",
-                "reference": "595823877d9a020f3cd0be7fb5ad8982776cfe1e"
+                "reference": "418b66307f9fcab2d6ef15b3f070910382883e8d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/core-search/zipball/595823877d9a020f3cd0be7fb5ad8982776cfe1e",
-                "reference": "595823877d9a020f3cd0be7fb5ad8982776cfe1e",
+                "url": "https://api.github.com/repos/se7enxweb/core-search/zipball/418b66307f9fcab2d6ef15b3f070910382883e8d",
+                "reference": "418b66307f9fcab2d6ef15b3f070910382883e8d",
                 "shasum": ""
             },
             "require": {
@@ -7240,29 +7240,29 @@
             },
             "notification-url": "https://packagist.org/downloads/",
             "license": [
-                "(GPL-2.0-only or proprietary)"
+                "GPL-2.0-or-later"
             ],
             "keywords": [
                 "ibexa-dxp"
             ],
             "support": {
-                "source": "https://github.com/se7enxweb/core-search/tree/v5.0.11.1"
+                "source": "https://github.com/se7enxweb/core-search/tree/v5.0.11.2"
             },
-            "time": "2026-12-19T12:27:34+00:00",
-            "published-time": "2026-12-19T15:42:55+00:00"
+            "time": "2026-12-31T01:43:16+00:00",
+            "published-time": "2026-12-31T06:53:52+00:00"
         },
         {
             "name": "se7enxweb/cron",
-            "version": "v5.0.11.1",
+            "version": "v5.0.11.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/cron.git",
-                "reference": "2d765e8af7959a3236082bb2a6047e5368e1396b"
+                "reference": "b048872e77ae903c4945c4f74bf6365318cad496"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/cron/zipball/2d765e8af7959a3236082bb2a6047e5368e1396b",
-                "reference": "2d765e8af7959a3236082bb2a6047e5368e1396b",
+                "url": "https://api.github.com/repos/se7enxweb/cron/zipball/b048872e77ae903c4945c4f74bf6365318cad496",
+                "reference": "b048872e77ae903c4945c4f74bf6365318cad496",
                 "shasum": ""
             },
             "require": {
@@ -7300,27 +7300,27 @@
             },
             "notification-url": "https://packagist.org/downloads/",
             "license": [
-                "(GPL-2.0-only or proprietary)"
+                "GPL-2.0-or-later"
             ],
             "description": "Simple cron bundle for Ibexa",
             "support": {
-                "source": "https://github.com/se7enxweb/cron/tree/v5.0.11.1"
+                "source": "https://github.com/se7enxweb/cron/tree/v5.0.11.2"
             },
-            "time": "2026-12-19T13:44:43+00:00",
-            "published-time": "2026-12-19T15:42:58+00:00"
+            "time": "2026-12-30T19:10:44+00:00",
+            "published-time": "2026-12-31T00:29:18+00:00"
         },
         {
             "name": "se7enxweb/design-engine",
-            "version": "v5.0.11.1",
+            "version": "v5.0.11.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/design-engine.git",
-                "reference": "9b801bf77e3c01053087275a714a9a382f7711bc"
+                "reference": "6986ca93a05d6cf4438885754cc203c0d25d8093"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/design-engine/zipball/9b801bf77e3c01053087275a714a9a382f7711bc",
-                "reference": "9b801bf77e3c01053087275a714a9a382f7711bc",
+                "url": "https://api.github.com/repos/se7enxweb/design-engine/zipball/6986ca93a05d6cf4438885754cc203c0d25d8093",
+                "reference": "6986ca93a05d6cf4438885754cc203c0d25d8093",
                 "shasum": ""
             },
             "require": {
@@ -7363,7 +7363,7 @@
             },
             "notification-url": "https://packagist.org/downloads/",
             "license": [
-                "(GPL-2.0-only or proprietary)"
+                "GPL-2.0-or-later"
             ],
             "authors": [
                 {
@@ -7377,10 +7377,10 @@
             ],
             "description": "Design fallback mechanism for Ibexa",
             "support": {
-                "source": "https://github.com/se7enxweb/design-engine/tree/v5.0.11.1"
+                "source": "https://github.com/se7enxweb/design-engine/tree/v5.0.11.2"
             },
-            "time": "2026-12-19T12:27:40+00:00",
-            "published-time": "2026-12-19T15:43:02+00:00"
+            "time": "2026-12-30T19:10:44+00:00",
+            "published-time": "2026-12-31T00:28:51+00:00"
         },
         {
             "name": "se7enxweb/doctrine-migrations",
@@ -13711,16 +13711,16 @@
         },
         {
             "name": "se7enxweb/fieldtype-matrix",
-            "version": "v5.0.11.1",
+            "version": "v5.0.11.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/fieldtype-matrix.git",
-                "reference": "1fc2b1c1337d94111afb102f9272d0a6ffb654fe"
+                "reference": "94e35310a859e753b5d1e73465ea77d40f4fc9b6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/fieldtype-matrix/zipball/1fc2b1c1337d94111afb102f9272d0a6ffb654fe",
-                "reference": "1fc2b1c1337d94111afb102f9272d0a6ffb654fe",
+                "url": "https://api.github.com/repos/se7enxweb/fieldtype-matrix/zipball/94e35310a859e753b5d1e73465ea77d40f4fc9b6",
+                "reference": "94e35310a859e753b5d1e73465ea77d40f4fc9b6",
                 "shasum": ""
             },
             "require": {
@@ -13771,27 +13771,27 @@
             },
             "notification-url": "https://packagist.org/downloads/",
             "license": [
-                "(GPL-2.0-only or proprietary)"
+                "GPL-2.0-or-later"
             ],
             "description": "Repository dedicated to Matrix Field Type for eZ Platform",
             "support": {
-                "source": "https://github.com/se7enxweb/fieldtype-matrix/tree/v5.0.11.1"
+                "source": "https://github.com/se7enxweb/fieldtype-matrix/tree/v5.0.11.2"
             },
-            "time": "2026-12-19T15:29:49+00:00",
-            "published-time": "2026-12-19T15:44:03+00:00"
+            "time": "2026-12-30T19:21:49+00:00",
+            "published-time": "2026-12-31T08:49:47+00:00"
         },
         {
             "name": "se7enxweb/fieldtype-query",
-            "version": "v5.0.11.1",
+            "version": "v5.0.11.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/fieldtype-query.git",
-                "reference": "570d34ab1ab6f7913d46a79b248e6850274df77c"
+                "reference": "74b3d3ca34968b65a3bcbf12fa2473454c0c875f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/fieldtype-query/zipball/570d34ab1ab6f7913d46a79b248e6850274df77c",
-                "reference": "570d34ab1ab6f7913d46a79b248e6850274df77c",
+                "url": "https://api.github.com/repos/se7enxweb/fieldtype-query/zipball/74b3d3ca34968b65a3bcbf12fa2473454c0c875f",
+                "reference": "74b3d3ca34968b65a3bcbf12fa2473454c0c875f",
                 "shasum": ""
             },
             "require": {
@@ -13821,7 +13821,6 @@
                 "se7enxweb/fieldtype-richtext": "^5.0.11.1",
                 "se7enxweb/http-cache": "^5.0.11.1",
                 "se7enxweb/notifications": "^5.0.11.1",
-                "se7enxweb/phpstan": "^5.0.11.1",
                 "se7enxweb/rector": "^5.0.11.1",
                 "se7enxweb/search": "^5.0.11.1",
                 "se7enxweb/twig-components": "^5.0.11.1",
@@ -13842,14 +13841,14 @@
             },
             "notification-url": "https://packagist.org/downloads/",
             "license": [
-                "(GPL-2.0-only or proprietary)"
+                "GPL-2.0-or-later"
             ],
             "description": "Ibexa Field Type that defines a query.",
             "support": {
-                "source": "https://github.com/se7enxweb/fieldtype-query/tree/v5.0.11.1"
+                "source": "https://github.com/se7enxweb/fieldtype-query/tree/v5.0.11.2"
             },
-            "time": "2026-12-19T14:28:59+00:00",
-            "published-time": "2026-12-19T15:44:08+00:00"
+            "time": "2026-12-30T19:11:30+00:00",
+            "published-time": "2026-12-31T00:28:52+00:00"
         },
         {
             "name": "se7enxweb/fieldtype-richtext",
@@ -14028,16 +14027,16 @@
         },
         {
             "name": "se7enxweb/graphql",
-            "version": "v5.0.11.1",
+            "version": "v5.0.11.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/graphql.git",
-                "reference": "4e3bfd442226441bcd2ac2b48ed38b043779a573"
+                "reference": "123944b75a3e50ed666cbdb408597708bac9148c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/graphql/zipball/4e3bfd442226441bcd2ac2b48ed38b043779a573",
-                "reference": "4e3bfd442226441bcd2ac2b48ed38b043779a573",
+                "url": "https://api.github.com/repos/se7enxweb/graphql/zipball/123944b75a3e50ed666cbdb408597708bac9148c",
+                "reference": "123944b75a3e50ed666cbdb408597708bac9148c",
                 "shasum": ""
             },
             "require": {
@@ -14093,7 +14092,7 @@
             },
             "notification-url": "https://packagist.org/downloads/",
             "license": [
-                "(GPL-2.0-only or proprietary)"
+                "GPL-2.0-or-later"
             ],
             "authors": [
                 {
@@ -14103,10 +14102,10 @@
             ],
             "description": "GraphQL server for Ibexa",
             "support": {
-                "source": "https://github.com/se7enxweb/graphql/tree/v5.0.11.1"
+                "source": "https://github.com/se7enxweb/graphql/tree/v5.0.11.2"
             },
-            "time": "2026-12-19T12:27:51+00:00",
-            "published-time": "2026-12-19T15:43:54+00:00"
+            "time": "2026-12-30T19:11:32+00:00",
+            "published-time": "2026-12-31T00:28:52+00:00"
         },
         {
             "name": "se7enxweb/hcaptcha",
@@ -14275,16 +14274,16 @@
         },
         {
             "name": "se7enxweb/http-cache",
-            "version": "v5.0.11.3",
+            "version": "v5.0.11.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/http-cache.git",
-                "reference": "c204e411a94102d48b3fde2cadd9764bdb2e188d"
+                "reference": "4c389fc69dd308d8efb85428e70087f0e59237f8"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/http-cache/zipball/c204e411a94102d48b3fde2cadd9764bdb2e188d",
-                "reference": "c204e411a94102d48b3fde2cadd9764bdb2e188d",
+                "url": "https://api.github.com/repos/se7enxweb/http-cache/zipball/4c389fc69dd308d8efb85428e70087f0e59237f8",
+                "reference": "4c389fc69dd308d8efb85428e70087f0e59237f8",
                 "shasum": ""
             },
             "require": {
@@ -14332,7 +14331,7 @@
             },
             "notification-url": "https://packagist.org/downloads/",
             "license": [
-                "(GPL-2.0-only or proprietary)"
+                "GPL-2.0-or-later"
             ],
             "authors": [
                 {
@@ -14342,10 +14341,10 @@
             ],
             "description": "HTTP cache handling for Ibexa DXP.",
             "support": {
-                "source": "https://github.com/se7enxweb/http-cache/tree/v5.0.11.3"
+                "source": "https://github.com/se7enxweb/http-cache/tree/v5.0.11.4"
             },
-            "time": "2026-12-30T16:57:29+00:00",
-            "published-time": "2026-12-30T16:58:40+00:00"
+            "time": "2026-12-30T19:21:52+00:00",
+            "published-time": "2026-12-31T08:00:44+00:00"
         },
         {
             "name": "se7enxweb/i18n",
@@ -14948,16 +14947,16 @@
         },
         {
             "name": "se7enxweb/messenger",
-            "version": "v5.0.11.1",
+            "version": "v5.0.11.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/messenger.git",
-                "reference": "b747560dd740cb4233de195403ef7ccbb1d9338a"
+                "reference": "496bde944b9d8c339ac37af823c51ec321607c9f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/messenger/zipball/b747560dd740cb4233de195403ef7ccbb1d9338a",
-                "reference": "b747560dd740cb4233de195403ef7ccbb1d9338a",
+                "url": "https://api.github.com/repos/se7enxweb/messenger/zipball/496bde944b9d8c339ac37af823c51ec321607c9f",
+                "reference": "496bde944b9d8c339ac37af823c51ec321607c9f",
                 "shasum": ""
             },
             "require": {
@@ -14984,7 +14983,6 @@
                 "se7enxweb/behat": "^5.0.11.1",
                 "se7enxweb/code-style": "^2.3.1.1",
                 "se7enxweb/doctrine-schema": "^5.0.11.1",
-                "se7enxweb/phpstan": "^5.0.11.1",
                 "se7enxweb/rector": "^5.0.11.1",
                 "se7enxweb/test-core": "^5.0.11.1",
                 "symfony/amazon-sqs-messenger": "^7.4",
@@ -15007,16 +15005,16 @@
             },
             "notification-url": "https://packagist.org/downloads/",
             "license": [
-                "proprietary"
+                "GPL-2.0-or-later"
             ],
             "keywords": [
                 "ibexa-dxp"
             ],
             "support": {
-                "source": "https://github.com/se7enxweb/messenger/tree/v5.0.11.1"
+                "source": "https://github.com/se7enxweb/messenger/tree/v5.0.11.2"
             },
-            "time": "2026-12-19T13:44:50+00:00",
-            "published-time": "2026-12-19T15:43:31+00:00"
+            "time": "2026-12-30T19:11:45+00:00",
+            "published-time": "2026-12-31T10:51:45+00:00"
         },
         {
             "name": "se7enxweb/netgen-ezclasslists",
@@ -15269,16 +15267,16 @@
         },
         {
             "name": "se7enxweb/notifications",
-            "version": "v5.0.11.1",
+            "version": "v5.0.11.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/notifications.git",
-                "reference": "2c0711ab4bfbdb228c82e81ddf841dfe300ba68d"
+                "reference": "2b915bd3c34b3b5a122126651134774c4c0c28ac"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/notifications/zipball/2c0711ab4bfbdb228c82e81ddf841dfe300ba68d",
-                "reference": "2c0711ab4bfbdb228c82e81ddf841dfe300ba68d",
+                "url": "https://api.github.com/repos/se7enxweb/notifications/zipball/2b915bd3c34b3b5a122126651134774c4c0c28ac",
+                "reference": "2b915bd3c34b3b5a122126651134774c4c0c28ac",
                 "shasum": ""
             },
             "require": {
@@ -15317,16 +15315,16 @@
             },
             "notification-url": "https://packagist.org/downloads/",
             "license": [
-                "(GPL-2.0-only or proprietary)"
+                "GPL-2.0-or-later"
             ],
             "keywords": [
                 "ibexa-dxp"
             ],
             "support": {
-                "source": "https://github.com/se7enxweb/notifications/tree/v5.0.11.1"
+                "source": "https://github.com/se7enxweb/notifications/tree/v5.0.11.2"
             },
-            "time": "2026-12-19T12:28:09+00:00",
-            "published-time": "2026-12-19T15:43:10+00:00"
+            "time": "2026-12-30T19:21:54+00:00",
+            "published-time": "2026-12-31T09:09:32+00:00"
         },
         {
             "name": "se7enxweb/open-graph-bundle",
@@ -15827,20 +15825,20 @@
         },
         {
             "name": "se7enxweb/rest",
-            "version": "v5.0.11.1",
+            "version": "v5.0.11.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/rest.git",
-                "reference": "e87721e146dcb89ba3a1e3f6039627b988d13a2a"
+                "reference": "fbdbe137420c01f44e81f952b6d59cf498cfc114"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/rest/zipball/e87721e146dcb89ba3a1e3f6039627b988d13a2a",
-                "reference": "e87721e146dcb89ba3a1e3f6039627b988d13a2a",
+                "url": "https://api.github.com/repos/se7enxweb/rest/zipball/fbdbe137420c01f44e81f952b6d59cf498cfc114",
+                "reference": "fbdbe137420c01f44e81f952b6d59cf498cfc114",
                 "shasum": ""
             },
             "require": {
-                "api-platform/core": "~4.3.23 || ^4.4.11",
+                "api-platform/core": "^4.4.13",
                 "ext-dom": "*",
                 "ext-json": "*",
                 "ext-libxml": "*",
@@ -15888,14 +15886,14 @@
             },
             "notification-url": "https://packagist.org/downloads/",
             "license": [
-                "(GPL-2.0-only or proprietary)"
+                "GPL-2.0-or-later"
             ],
             "description": "Exponential Platform REST bundle (fork of ibexa/rest on api-platform/core releases without known security advisories)",
             "support": {
-                "source": "https://github.com/se7enxweb/rest/tree/v5.0.11.1"
+                "source": "https://github.com/se7enxweb/rest/tree/v5.0.11.2"
             },
-            "time": "2026-12-19T14:47:02+00:00",
-            "published-time": "2026-12-19T15:43:17+00:00"
+            "time": "2026-12-30T19:21:57+00:00",
+            "published-time": "2026-12-31T09:09:32+00:00"
         },
         {
             "name": "se7enxweb/richtext-datatype-bundle",
@@ -15982,16 +15980,16 @@
         },
         {
             "name": "se7enxweb/search",
-            "version": "v5.0.11.1",
+            "version": "v5.0.11.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/search.git",
-                "reference": "f9d3ef9d98d1e80f227838df1eda9ed3f8d2a97c"
+                "reference": "e521d0383f52d621a82e77131bd540e513b1a051"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/search/zipball/f9d3ef9d98d1e80f227838df1eda9ed3f8d2a97c",
-                "reference": "f9d3ef9d98d1e80f227838df1eda9ed3f8d2a97c",
+                "url": "https://api.github.com/repos/se7enxweb/search/zipball/e521d0383f52d621a82e77131bd540e513b1a051",
+                "reference": "e521d0383f52d621a82e77131bd540e513b1a051",
                 "shasum": ""
             },
             "require": {
@@ -16030,14 +16028,14 @@
             },
             "notification-url": "https://packagist.org/downloads/",
             "license": [
-                "(GPL-2.0-only or proprietary)"
+                "GPL-2.0-or-later"
             ],
             "description": "Ibexa DXP Search bundle",
             "support": {
-                "source": "https://github.com/se7enxweb/search/tree/v5.0.11.1"
+                "source": "https://github.com/se7enxweb/search/tree/v5.0.11.2"
             },
-            "time": "2026-12-19T12:28:27+00:00",
-            "published-time": "2026-12-19T15:43:20+00:00"
+            "time": "2026-12-30T19:11:55+00:00",
+            "published-time": "2026-12-31T00:26:06+00:00"
         },
         {
             "name": "se7enxweb/sevenx-themes-media",
@@ -16864,16 +16862,16 @@
         },
         {
             "name": "se7enxweb/solr",
-            "version": "v5.0.11.1",
+            "version": "v5.0.11.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/solr.git",
-                "reference": "b6832f9150856cce23023148f860cfbee4a39e84"
+                "reference": "8dd00cdc2bf28fe60a074a3f6d8d5bc75269c9ad"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/solr/zipball/b6832f9150856cce23023148f860cfbee4a39e84",
-                "reference": "b6832f9150856cce23023148f860cfbee4a39e84",
+                "url": "https://api.github.com/repos/se7enxweb/solr/zipball/8dd00cdc2bf28fe60a074a3f6d8d5bc75269c9ad",
+                "reference": "8dd00cdc2bf28fe60a074a3f6d8d5bc75269c9ad",
                 "shasum": ""
             },
             "require": {
@@ -16917,7 +16915,7 @@
             },
             "notification-url": "https://packagist.org/downloads/",
             "license": [
-                "(GPL-2.0-only or proprietary)"
+                "GPL-2.0-or-later"
             ],
             "authors": [
                 {
@@ -16927,10 +16925,10 @@
             ],
             "description": "Solr search engine implementation for Ibexa",
             "support": {
-                "source": "https://github.com/se7enxweb/solr/tree/v5.0.11.1"
+                "source": "https://github.com/se7enxweb/solr/tree/v5.0.11.2"
             },
-            "time": "2026-12-19T14:18:28+00:00",
-            "published-time": "2026-12-19T15:43:24+00:00"
+            "time": "2026-12-31T02:09:09+00:00",
+            "published-time": "2026-12-31T06:53:52+00:00"
         },
         {
             "name": "se7enxweb/sqliimport",
@@ -17050,16 +17048,16 @@
         },
         {
             "name": "se7enxweb/standard-design",
-            "version": "v5.0.11.1",
+            "version": "v5.0.11.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/standard-design.git",
-                "reference": "017e52c1b36ee4c2ed6e75ab85d668deca487677"
+                "reference": "8f79d281a973acd88aac49d36ddf2f1a0d3bc94f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/standard-design/zipball/017e52c1b36ee4c2ed6e75ab85d668deca487677",
-                "reference": "017e52c1b36ee4c2ed6e75ab85d668deca487677",
+                "url": "https://api.github.com/repos/se7enxweb/standard-design/zipball/8f79d281a973acd88aac49d36ddf2f1a0d3bc94f",
+                "reference": "8f79d281a973acd88aac49d36ddf2f1a0d3bc94f",
                 "shasum": ""
             },
             "require": {
@@ -17095,14 +17093,14 @@
             },
             "notification-url": "https://packagist.org/downloads/",
             "license": [
-                "(GPL-2.0-only or proprietary)"
+                "GPL-2.0-or-later"
             ],
             "description": "Ibexa Standard Design Bundle",
             "support": {
-                "source": "https://github.com/se7enxweb/standard-design/tree/v5.0.11.1"
+                "source": "https://github.com/se7enxweb/standard-design/tree/v5.0.11.2"
             },
-            "time": "2026-12-19T12:28:33+00:00",
-            "published-time": "2026-12-19T15:43:36+00:00"
+            "time": "2026-12-30T19:12:09+00:00",
+            "published-time": "2026-12-31T00:28:52+00:00"
         },
         {
             "name": "se7enxweb/swark",
@@ -17511,16 +17509,16 @@
         },
         {
             "name": "se7enxweb/system-info",
-            "version": "v5.0.11.1",
+            "version": "v5.0.11.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/system-info.git",
-                "reference": "7000c63a8e9ef44640f80b291b107d29bc010c77"
+                "reference": "816e1f868e5f5a74f285005dcb69334705165e42"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/system-info/zipball/7000c63a8e9ef44640f80b291b107d29bc010c77",
-                "reference": "7000c63a8e9ef44640f80b291b107d29bc010c77",
+                "url": "https://api.github.com/repos/se7enxweb/system-info/zipball/816e1f868e5f5a74f285005dcb69334705165e42",
+                "reference": "816e1f868e5f5a74f285005dcb69334705165e42",
                 "shasum": ""
             },
             "require": {
@@ -17572,14 +17570,14 @@
             },
             "notification-url": "https://packagist.org/downloads/",
             "license": [
-                "(GPL-2.0-or-later or proprietary)"
+                "GPL-2.0-or-later"
             ],
             "description": "Providing information about the system Exponential is running on, and Exponential install itself",
             "support": {
-                "source": "https://github.com/se7enxweb/system-info/tree/v5.0.11.1"
+                "source": "https://github.com/se7enxweb/system-info/tree/v5.0.11.2"
             },
-            "time": "2026-12-19T15:29:44+00:00",
-            "published-time": "2026-12-19T15:43:59+00:00"
+            "time": "2026-12-30T19:22:53+00:00",
+            "published-time": "2026-12-31T09:09:32+00:00"
         },
         {
             "name": "se7enxweb/tagsbundle",
@@ -17928,16 +17926,16 @@
         },
         {
             "name": "se7enxweb/twig-components",
-            "version": "v5.0.11.1",
+            "version": "v5.0.11.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/twig-components.git",
-                "reference": "7a44387168e025174283e962ad14c871dfa84570"
+                "reference": "ad5c6acd5714a477bf886c39cfc9e884fd61feeb"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/twig-components/zipball/7a44387168e025174283e962ad14c871dfa84570",
-                "reference": "7a44387168e025174283e962ad14c871dfa84570",
+                "url": "https://api.github.com/repos/se7enxweb/twig-components/zipball/ad5c6acd5714a477bf886c39cfc9e884fd61feeb",
+                "reference": "ad5c6acd5714a477bf886c39cfc9e884fd61feeb",
                 "shasum": ""
             },
             "require": {
@@ -17981,29 +17979,29 @@
             },
             "notification-url": "https://packagist.org/downloads/",
             "license": [
-                "(GPL-2.0-only or proprietary)"
+                "GPL-2.0-or-later"
             ],
             "keywords": [
                 "ibexa-dxp"
             ],
             "support": {
-                "source": "https://github.com/se7enxweb/twig-components/tree/v5.0.11.1"
+                "source": "https://github.com/se7enxweb/twig-components/tree/v5.0.11.2"
             },
-            "time": "2026-12-19T14:31:15+00:00",
-            "published-time": "2026-12-19T15:43:40+00:00"
+            "time": "2026-12-30T19:22:52+00:00",
+            "published-time": "2026-12-31T08:49:49+00:00"
         },
         {
             "name": "se7enxweb/user",
-            "version": "v5.0.11.1",
+            "version": "v5.0.11.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/user.git",
-                "reference": "ab5a16ccae9e6b8b251996671c85032db6122a32"
+                "reference": "83b14f9aa0ab413190a4a611a220218b2464cd9d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/user/zipball/ab5a16ccae9e6b8b251996671c85032db6122a32",
-                "reference": "ab5a16ccae9e6b8b251996671c85032db6122a32",
+                "url": "https://api.github.com/repos/se7enxweb/user/zipball/83b14f9aa0ab413190a4a611a220218b2464cd9d",
+                "reference": "83b14f9aa0ab413190a4a611a220218b2464cd9d",
                 "shasum": ""
             },
             "require": {
@@ -18055,14 +18053,14 @@
             },
             "notification-url": "https://packagist.org/downloads/",
             "license": [
-                "(GPL-2.0-only or proprietary)"
+                "GPL-2.0-or-later"
             ],
             "description": "Ibexa User bundle",
             "support": {
-                "source": "https://github.com/se7enxweb/user/tree/v5.0.11.1"
+                "source": "https://github.com/se7enxweb/user/tree/v5.0.11.2"
             },
-            "time": "2026-12-19T15:29:58+00:00",
-            "published-time": "2026-12-19T15:43:43+00:00"
+            "time": "2026-12-30T19:22:55+00:00",
+            "published-time": "2026-12-31T08:00:44+00:00"
         },
         {
             "name": "se7enxweb/xrowextract",
