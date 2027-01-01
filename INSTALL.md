@@ -1108,13 +1108,23 @@ right after the installation, on any of the supported databases:
 ```bash
 php bin/console ngsite:database:create-tables
 for bundle in tagsbundle enhanced-selection-bundle; do
-    php bin/console ibexa:doctrine:schema:dump-sql "vendor/se7enxweb/$bundle/bundle/Resources/schema/legacy.yaml" 2>/dev/null |
+    php bin/console ibexa:doctrine:schema:dump-sql "vendor/se7enxweb/$bundle/bundle/Resources/schema/legacy.yaml" |
         while read -r sql; do php bin/console dbal:run-sql "$sql" </dev/null; done
 done
 ```
 
+`dump-sql` prints a caution about production environments for each bundle. It is meant for changes to existing tables and
+harmless here. Any other error means that the tables of that bundle are missing. This command shows that all five tables
+are there, with the number of their rows:
+
+```bash
+php bin/console dbal:run-sql "SELECT (SELECT COUNT(*) FROM nguser_setting) AS users, (SELECT COUNT(*) FROM eztags) AS tags, (SELECT COUNT(*) FROM eztags_attribute_link) AS tag_links, (SELECT COUNT(*) FROM eztags_keyword) AS tag_keywords, (SELECT COUNT(*) FROM sckenhancedselection) AS selections"
+```
+
 If a table exists already, the command for it ends with an error and changes nothing. A later update of the bundles leaves
 these tables as they are.
+
+Forms of the information collection bundle need the next version of that bundle, which creates its tables itself.
 
 ### Run Doctrine migrations (on updates)
 

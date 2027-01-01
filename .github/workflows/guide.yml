@@ -63,16 +63,17 @@ jobs:
       - name: Without the step of the guide (has to fail)
         working-directory: project
         run: |
+          sed -n '/^### Add the tables of three bundles/,/^### Run/p' INSTALL.md | grep '^php bin/console dbal:run-sql' > shows.sh; test -s shows.sh
+          if bash shows.sh; then exit 1; fi
           if php check/create_user.php; then exit 1; fi
           if php check/store_selection.php; then exit 1; fi
       - name: The step of the guide
         working-directory: project
         run: |
           sed -n '/^### Add the tables of three bundles/,/^### Run/p' INSTALL.md | sed -n '/^```bash/,/^```$/p' | sed '/^```/d' > step.sh
-          cat step.sh; bash step.sh
+          cat step.sh; bash -e step.sh
           php check/create_user.php
           php check/store_selection.php
-          for t in eztags eztags_attribute_link eztags_keyword; do php bin/console dbal:run-sql "SELECT COUNT(*) AS c FROM $t"; done
       - name: A second time changes nothing
         if: ${{ !cancelled() }}
         working-directory: project
