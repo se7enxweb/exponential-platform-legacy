@@ -94,6 +94,13 @@ Exponential Platform Legacy v5 runs two complementary content kernels in a singl
 
 The Legacy Bridge is what makes this skeleton uniquely valuable for teams running (or migrating) long-established eZ Publish-based sites: you get the full modern Symfony 7.4 LTS HTTPS stack, REST API, GraphQL, Platform v5 Admin UI, and Twig front-end — all running alongside a fully working legacy kernel with your existing legacy designs, templates, extensions, and content URLs. No legacy functionality is lost.
 
+**How many content languages?** More than 62 from core 5.1.7 on. 62 of them can be the main language of content; further
+ones are for translations. They are switched on in the Exponential inside the project (main branch), and only when every
+platform on this database has core 5.1.7 or newer, TagsBundle 6.0.4 or newer, and version 1.0.3 or newer of
+`se7enxweb/sevenx_exponential_platform_v5_database_translator`. Do not switch them on yet for a public site on Oracle,
+SQL Server or MongoDB. Core 5.1.6 refuses to save on such a website; older versions lose the translations. The guide of
+the core: [More than 62 content languages](https://github.com/se7enxweb/core/blob/main/doc/content-languages.md).
+
 ### Recent Improvements to Exponential Platform Legacy
 
 Exponential Platform Legacy v5 (5.0.x) releases run the Exponential Platform v5 OSS new-stack kernel on **Symfony 7.4 LTS** with **PHP 8.3 to 8.6** — while simultaneously shipping the full **Legacy Bridge by default**, making this the most capable single-project starting point available for the platform. Key improvements in recent releases include:
