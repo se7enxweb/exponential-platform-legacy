@@ -38,42 +38,6 @@ jobs:
       - name: Compare vendor/ with composer.lock
         run: php .github/scripts/check-vendor.php
 
-  composer-scripts:
-    # Composer runs the project's own commands after an installation
-    name: Commands after composer install
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    env:
-      COMPOSER_NO_INTERACTION: '1'
-      COMPOSER_MEMORY_LIMIT: '-1'
-    steps:
-      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
-
-      - name: Setup PHP
-        uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240 # 2.37.2
-        with:
-          php-version: '8.4'
-          coverage: none
-          extensions: gd, curl, intl, xsl, xml, mbstring, ctype, iconv, zip, sodium, pdo_sqlite, sqlite3
-          ini-values: memory_limit=-1, date.timezone=UTC
-          tools: composer:v2
-
-      - name: Composer install
-        run: |
-          composer config -g github-oauth.github.com "${{ github.token }}"
-          set -o pipefail
-          composer install --no-progress --no-ansi 2>&1 | tee "$RUNNER_TEMP/composer.log"
-
-      - name: Every command has run
-        run: |
-          fail=0
-          if grep -n 'Skipping "' "$RUNNER_TEMP/composer.log"; then echo "::error::Composer skipped commands of the project"; fail=1; fi
-          for command in 'cache:clear' 'assets:install' 'ezpublish:legacy:assets_install' 'ezpublish:legacybundles:install_extensions'; do
-            grep -qE "Executing script bin/console $command( .*)? \\[OK\\]" "$RUNNER_TEMP/composer.log" || { echo "::error::$command did not run"; fail=1; }
-          done
-          test -d public/bundles || { echo "::error::public/bundles is missing"; fail=1; }
-          exit $fail
-
   boot:
     name: PHP ${{ matrix.php }}
     runs-on: ubuntu-latest

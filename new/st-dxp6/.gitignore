@@ -3,6 +3,10 @@
 # SQLite demo database var/data_dev.db. Rebuild it with the "Rebuild the
 # starter" workflow; do not edit vendor/ by hand.
 
+# Written by the 7x Synergy recipe; not part of the starter.
+/AGENTS.md
+/.symfony.local.yaml
+
 ###> symfony/framework-bundle ###
 /.env.local
 /.env.local.php

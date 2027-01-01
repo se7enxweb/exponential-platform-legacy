@@ -102,12 +102,12 @@ corepack enable                # activates Yarn 1.22.x
 | OS | Package manager install |
 |---|---|
 | Debian / Ubuntu / Mint / Pop!_OS | `apt install nodejs npm` then `npm i -g yarn` |
-| RHEL / CentOS / AlmaLinux / Rocky | `dnf module enable nodejs:24 && dnf install nodejs` |
+| RHEL / CentOS / AlmaLinux / Rocky | `dnf module enable nodejs:20 && dnf install nodejs` |
 | Fedora | `dnf install nodejs` |
-| openSUSE / SUSE SLES | `zypper install nodejs24` |
+| openSUSE / SUSE SLES | `zypper install nodejs20` |
 | Arch / Manjaro | `pacman -S nodejs npm` |
-| FreeBSD | `pkg install node24` |
-| macOS (Homebrew) | `brew install node@24` |
+| FreeBSD | `pkg install node20` |
+| macOS (Homebrew) | `brew install node@20` |
 | Generic binary | nodejs.org/en/download |
 
 ### Composer
@@ -175,7 +175,7 @@ sudo mv composer.phar /usr/local/bin/composer
 |---|---|---|
 | PHP | 8.3 | 8.3 or 8.5 |
 | Composer | 2.x | latest 2.x |
-| Node.js | 24 LTS | 24 LTS (via nvm) |
+| Node.js | 20 LTS | 20 LTS (via nvm) |
 | Yarn | 1.x | 1.22.22 (corepack) |
 | MySQL | 8.0 | 8.0+ (utf8mb4) |
 | MariaDB | 10.3 | 10.6+ |
@@ -273,7 +273,7 @@ Exponential Platform Layouts 2 (`se7enxweb/layouts-core` 2.0) needs **PHP 8.4 or
 `se7enxweb/exponential-platform-dxp` therefore does not require it. Instead, `composer create-project` runs
 `php bin/add-netgen-layouts`:
 
-- on **PHP 8.4 and later** it runs `composer require se7enxweb/layouts-core:^2.0`, so Layouts is part of the
+- on **PHP 8.4 and later** it runs `composer require se7enxweb/layouts-core:2.0.x-dev`, so Layouts is part of the
   project by default (Symfony Flex registers its bundles);
 - on **PHP 8.3** it adds nothing and says so; the project is complete without Layouts.
 
@@ -334,8 +334,13 @@ yarn dev
 
 ```bash
 php bin/console assets:install --symlink --relative public
+php bin/console bazinga:js-translation:dump public/assets --merge-domains
+yarn ibexa-generate-tsconfig --use-relative-paths
 yarn ibexa:build
 ```
+
+`yarn ibexa-generate-tsconfig` writes `tsconfig.ibexa.json`, which `tsconfig.json` refers to; without it the
+Admin UI build stops with "TS18002: The 'files' list in config file 'tsconfig.json' is empty".
 
 #### Step 7 — Generate JWT keypair
 
@@ -1132,14 +1137,21 @@ php bin/console cache:clear
 
 ### Update Composer packages
 
-Projects created with 0.0.0.5 or older: follow ["Updating an older project"](https://github.com/se7enxweb/exponential-platform-legacy/blob/5.x/INSTALL.md#updating-an-older-project) first.
+Run Composer as the user the site runs as, not as root. Otherwise a new `var/cache/prod` can belong to root, and the
+site cannot write to it.
 
 ```bash
 # Update all packages within constraints
 composer update
 
-# Update only the Platform packages and what they need
+# Update only the Platform: the package that names the versions belonging together, with everything it needs
 composer update se7enxweb/exponential-platform-dxp --with-all-dependencies
+
+# In production, use this order instead: the scripts run after the old container is gone
+composer update --no-scripts
+mv var/cache/prod var/cache/prod.old
+php bin/console cache:clear --env=prod
+composer run-script post-update-cmd
 
 # After update, always run:
 php bin/console doctrine:migration:migrate --allow-no-migration
@@ -1147,12 +1159,56 @@ php bin/console cache:clear
 php bin/console exponential:reindex   # if content model schema may have changed
 ```
 
+If `mv` says that `var/cache/prod` does not exist, the update has already moved it: `se7enxweb/post-install` does that from
+v6.0.0.5 on. Go on with the next line. Composer prints the new name of the folder; you can remove it after the update.
+
+Do not name `se7enxweb/exponential-platform-dxp-core` alone with `--with-all-dependencies`: on some lock files, Composer
+then takes the development version `6.0.x-dev` instead of the release.
+
 > 💾 **Git Save Point — After composer update**
 > ```bash
 > git add composer.lock && git commit -m "chore(deps): composer update $(date +%Y-%m-%d)"
 > ```
 
+### If the console stops after an update
+
+Two things can stop every command, `cache:clear` included.
+
+**1. The container from before the update.** In production, the console starts with the container that was built before
+the update. It can call a new class with the old arguments. The message then names a class and an argument:
+
+```
+AuditUserDatabaseCommand::__construct(): Argument #3 ($gateway) must be of type …
+```
+
+Move the old container away. The next command builds a new one:
+
+```bash
+mv var/cache/prod var/cache/prod.old
+php bin/console cache:clear --env=prod
+```
+
+Then reload PHP (PHP-FPM, Apache or Exponential Velocity), because a running PHP keeps the old code.
+
+**2. A missing line in `config/bundles.php`.** Since core v6.0.0.7, the package `se7enxweb/jms-translation-bundle` takes
+the place of `ibexa/jms-translation-bundle`. While Composer exchanges the two, Symfony Flex can remove the bundle's line.
+The message is:
+
+```
+There is no extension able to load the configuration for "jms_translation"
+```
+
+Put the line back, then move the container away as above:
+
+```php
+JMS\TranslationBundle\JMSTranslationBundle::class => ['all' => true],
+```
+
+Deutsch: [doc/ger-de/console-after-update.md](doc/ger-de/console-after-update.md).
+
 ### Files in the default file storage
+
+Deutsch: [doc/ger-de/stored-files.md](doc/ger-de/stored-files.md)
 
 Your own code can store files with the service `League\Flysystem\Filesystem` (`default_filesystem` in
 `config/packages/oneup_flysystem.yaml`). The platform itself does not use it: uploaded pictures and files lie elsewhere.
@@ -1161,8 +1217,9 @@ New projects keep these files in `var/storage/flysystem/`. `cache:clear` leaves 
 The web server's user must be able to write below `var/`, and the folder belongs in your backup.
 
 Projects created earlier keep them in `var/cache/<environment>/flysystem/`, where `cache:clear` removes them. An update
-does not change your configuration and moves no files. If your code uses this service, do this while nobody writes files
-and **before** the next `cache:clear`:
+of the packages with Composer does not change this setting. Merging a newer version of this repository into your project
+does. Neither of them moves files. If your code uses this service, do this while nobody writes files, **before** the next
+`cache:clear` and before you merge:
 
 1. Copy the files (here for production; nothing in the new folder is overwritten):
 
@@ -1171,7 +1228,8 @@ and **before** the next `cache:clear`:
    cp -Rpn var/cache/prod/flysystem/. var/storage/flysystem/
    ```
 
-   If an update has already set the old cache aside, the files are in `var/cache/prod.before-update-<time>/flysystem/`.
+   If the old cache has already been set aside, by Composer or by hand, the files are in the `flysystem/` folder inside
+   it, for example `var/cache/prod.before-update-<time>/flysystem/`.
 2. In `config/packages/oneup_flysystem.yaml`, set `location: '%kernel.project_dir%/var/storage/flysystem'`.
 3. If `.gitignore` does not contain `/var/`, add `/var/storage/flysystem/`.
 4. Run `php bin/console cache:clear --env=prod`.
@@ -1676,7 +1734,8 @@ DATABASE_VERSION=mariadb-10.6.0
 
 ### 21f. SQL Server and Oracle
 
-Both are in preparation. Do not use them for a site yet: no released version of this line, up to 5.1.6, works on them.
+Both are in preparation and not supported yet. Do not use them for a public site. To try them with a copy of your data, see
+the guides [SQL Server](https://github.com/se7enxweb/core/blob/6.x/doc/database-sqlserver.md) and [Oracle](https://github.com/se7enxweb/core/blob/6.x/doc/database-oracle.md).
 
 To move data from Oracle, [ora2pg](https://github.com/darold/ora2pg) (GPL v3) copies it to PostgreSQL. This guide does not
 describe such a move.
@@ -1806,14 +1865,16 @@ php bin/console doctrine:database:drop --force                    # drop the dat
 ```
 
 > **Warning: read every generated migration before you run it.** Doctrine compares the whole
-> database with the entities of your project. Without `--filter-expression` the migration contains `DROP TABLE` for the
-> tables of the platform, and running it deletes your content. `--em=default` alone does not prevent that.
+> database with the entities it knows. Without `--filter-expression` the migration also changes tables of the platform.
+> `--em=default` alone does not prevent that.
 >
 > - `--em=default` names the entity manager of your own entities in `src/Entity`.
 > - Give the tables of your entities a common prefix, here `app_`, and name it in the filter.
+> - Run `php bin/console cache:clear` after you generated a migration. Without debug mode Doctrine does not find the new
+>   file before that.
 > - Never run a migration that contains `DROP TABLE` for a table that you did not create yourself, for example one whose
 >   name starts with `ibexa_` or `ez`.
-> - Never run `doctrine:schema:update` with `--complete` and `--force` together. It drops the same tables.
+> - Never run `doctrine:schema:update` with `--force`. It changes tables of the platform as well.
 
 ### 22.3 Platform v5 — `exponential:` Commands
 
@@ -2250,7 +2311,7 @@ composer install --no-dev -o            # production + optimised autoloader
 
 # ── Updating ───────────────────────────────────────────────────────────────
 composer update                         # update all within constraints
-composer update se7enxweb/exponential-platform-dxp --with-all-dependencies   # only the Platform packages
+composer update se7enxweb/exponential-platform-dxp -W      # update only the Platform
 composer update --dry-run               # preview without applying
 
 # ── Autoloader ─────────────────────────────────────────────────────────────

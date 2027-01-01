@@ -11,10 +11,15 @@ on:
     pull_request:
     push:
         branches:
-            - "5.x"
+            - "6.x"
             - main
             - '4.6'
     workflow_dispatch:
+        inputs:
+            dxp-branch:
+                description: 'Branch of se7enxweb/exponential-platform-dxp to install as 6.0.x-dev instead of the published 6.0 (for example a pull request branch)'
+                required: false
+                default: ''
 
 permissions:
     contents: read
@@ -36,7 +41,8 @@ jobs:
         strategy:
             fail-fast: false
             matrix:
-                php: ['8.3', '8.4', '8.5', '8.6']
+                # The supported range is PHP 8.4 to 8.7 (tested to 8.6).
+                php: ['8.4', '8.5', '8.6']
                 database: [sqlite, mariadb, postgresql]
                 # PHP 8.7 is not released: one job on its nightly build, allowed to fail.
                 include:
@@ -72,6 +78,7 @@ jobs:
 
             - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
               with:
+                  # The 6.0 frontend build (CKEditor 5 dev utils) needs Node.js 24.
                   node-version: '24'
 
             # Third-party packages do not list PHP 8.7 yet: the nightly job ignores the upper bound of
@@ -115,6 +122,8 @@ jobs:
                       package/composer.json "$(composer config --global --absolute cache-repo-dir)/flex"
 
             - name: Create the project (composer create-project)
+              env:
+                  DXP_BRANCH: ${{ inputs.dxp-branch }}
               run: |
                   set -o pipefail
                   name=$(jq -r .name package/composer.json)
@@ -127,8 +136,22 @@ jobs:
                   repo=$(jq -nc --arg url "$GITHUB_WORKSPACE/package" --arg n "$name" --arg v "$version" \
                          '{type: "path", url: $url, options: {symlink: false, versions: {($n): $v}}}')
                   echo "Creating ${name}:${version} from the checkout"
-                  composer create-project "$name" project "$version" --repository="$repo" --no-progress 2>&1 | tee -a "$RUNNER_TEMP/composer-install.log"
-                  cd project
+                  if [ -n "$DXP_BRANCH" ]; then
+                      # A manual run can try a branch of the metapackage before it is merged. It is installed
+                      # from a checkout under the version the skeleton requires, so Symfony Flex picks the
+                      # same recipe slot as for the published 6.0 line.
+                      git clone --quiet --depth 1 --branch "$DXP_BRANCH" https://github.com/se7enxweb/exponential-platform-dxp.git "$GITHUB_WORKSPACE/dxp"
+                      composer create-project "$name" project "$version" --repository="$repo" --no-progress --no-install 2>&1 | tee -a "$RUNNER_TEMP/composer-install.log"
+                      cd project
+                      dxp_version=$(jq -r '.require["se7enxweb/exponential-platform-dxp"]' composer.json)
+                      composer config repositories.dxp "$(jq -nc --arg url "$GITHUB_WORKSPACE/dxp" --arg v "$dxp_version" \
+                          '{type: "path", url: $url, options: {symlink: false, versions: {"se7enxweb/exponential-platform-dxp": $v}}}')"
+                      echo "Installing se7enxweb/exponential-platform-dxp ${DXP_BRANCH} as ${dxp_version}"
+                      composer install --no-progress 2>&1 | tee -a "$RUNNER_TEMP/composer-install.log"
+                  else
+                      composer create-project "$name" project "$version" --repository="$repo" --no-progress 2>&1 | tee -a "$RUNNER_TEMP/composer-install.log"
+                      cd project
+                  fi
                   composer show --self | head -n 12
                   composer show | grep -E '^(se7enxweb|ibexa|symfony/framework-bundle|doctrine/dbal|twig/twig)\b' || true
 
@@ -168,10 +191,58 @@ jobs:
                   if php bin/console list exponential 2>/dev/null | grep -q 'exponential:install'; then
                       php bin/console exponential:install --no-interaction exponential-oss
                   else
-                      echo "::error::exponential:install is not available"
-                      php bin/console list | head -n 60
-                      exit 1
+                      # The 6.0 line installs with ibexa:install until the forks add exponential:install.
+                      php bin/console ibexa:install --no-interaction
                   fi
+
+            # The TypeScript config generator (@ibexa/ts-config, Exponential fork se7enxweb/ts-config-ibexa)
+            # must find the bundles under vendor/se7enxweb on its own: the vendor/ibexa links made by
+            # post-install are removed for the check and the build, and put back afterwards.
+            - name: TypeScript config without the vendor/ibexa links
+              working-directory: project
+              run: |
+                  set -eu
+                  jq -r '.devDependencies["@ibexa/ts-config"]' package.json
+                  jq -e '.devDependencies["@ibexa/ts-config"] | test("github.com/se7enxweb/ts-config-ibexa")' package.json >/dev/null \
+                      || { echo "::error::@ibexa/ts-config is not the Exponential fork se7enxweb/ts-config-ibexa"; exit 1; }
+                  if [ -d vendor/se7enxweb/admin-ui ]; then export NAMESPACE=se7enxweb; else export NAMESPACE=ibexa; fi
+                  echo "Bundles are installed under vendor/${NAMESPACE}"
+                  : > var/ibexa-links.txt
+                  if [ -d vendor/ibexa ]; then
+                      for link in $(find vendor/ibexa -mindepth 1 -maxdepth 1 -type l | sort); do
+                          printf '%s %s\n' "$link" "$(readlink "$link")" >> var/ibexa-links.txt
+                          rm "$link"
+                      done
+                  fi
+                  echo "Removed $(wc -l < var/ibexa-links.txt) vendor/ibexa links"
+                  yarn install --non-interactive --network-timeout 600000
+                  cat > var/check-tsconfig.cjs <<'EOF'
+                  const fs = require('fs');
+                  const ns = process.env.NAMESPACE;
+                  const text = fs.readFileSync('tsconfig.ibexa.json', 'utf-8');
+                  const config = JSON.parse(text.split('\n').slice(1).join('\n'));
+                  const paths = Object.values(config.compilerOptions.paths).flat();
+                  const typeRoots = config.compilerOptions.typeRoots;
+                  const fail = (message) => { console.log(`::error::${message}`); process.exitCode = 1; };
+                  const strip = (p) => p.replace(/\/\*$/, '').replace(/\/index$/, '');
+                  console.log(`include: ${config.include.join(', ')}`);
+                  console.log(`typeRoots: ${typeRoots.join(', ')}`);
+                  console.log(`${paths.length} paths, ${paths.filter((p) => p.includes(`vendor/${ns}/`)).length} under vendor/${ns}`);
+                  if (!config.include[0].startsWith(`vendor/${ns}/`)) fail(`include does not start with vendor/${ns}`);
+                  if (typeRoots.length === 0 || !typeRoots.every((p) => p.includes(`vendor/${ns}/admin-ui-assets/`))) fail(`typeRoots are not the vendor/${ns}/admin-ui-assets @types`);
+                  if (!paths.some((p) => p.includes(`vendor/${ns}/admin-ui/`))) fail(`no alias points at vendor/${ns}/admin-ui`);
+                  [...paths, ...typeRoots].map(strip).filter((p) => !p.includes('node_modules') && !fs.existsSync(p) && !fs.existsSync(`${p}.ts`) && !fs.existsSync(`${p}.js`))
+                      .forEach((p) => fail(`${p} does not exist`));
+                  if (fs.existsSync('node_modules/.cache/ibexa-ts-config')) fail('upstream assets packages were fetched into node_modules/.cache');
+                  EOF
+                  # Without var/encore/ibexa.config.setup.js the generator searches the vendor directories itself.
+                  mv var/encore/ibexa.config.setup.js var/ibexa.config.setup.js.saved
+                  yarn ibexa-generate-tsconfig --use-relative-paths
+                  mv var/ibexa.config.setup.js.saved var/encore/ibexa.config.setup.js
+                  node var/check-tsconfig.cjs
+                  cp tsconfig.ibexa.json var/tsconfig.ibexa.fallback.json
+                  yarn ibexa-generate-tsconfig --use-relative-paths
+                  node var/check-tsconfig.cjs
 
             - name: Build assets
               working-directory: project
@@ -183,6 +254,12 @@ jobs:
                       if jq -e '.scripts["ibexa:build"]' package.json >/dev/null; then yarn ibexa:build; fi
                       if jq -e '.scripts.build' package.json >/dev/null; then yarn build; fi
                   fi
+
+            - name: Restore the vendor/ibexa links
+              working-directory: project
+              run: |
+                  while read -r link target; do ln -s "$target" "$link"; done < var/ibexa-links.txt
+                  echo "Restored $(wc -l < var/ibexa-links.txt) vendor/ibexa links"
 
             - name: Start the web server
               working-directory: project
