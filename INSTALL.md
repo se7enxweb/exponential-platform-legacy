@@ -95,7 +95,7 @@
 
 - **Supported: PHP 8.0 to 8.5** (PHP 8.3 or 8.5 strongly recommended). **Usable without support: PHP 7.4** (Exponential 6.0.15 and later)
 - Required extensions: `gd` or `imagick`, `curl`, `json`, `pdo_mysql` or `pdo_pgsql` or `pdo_sqlite`,
-  `xsl`, `xml`, `intl`, `mbstring`, `opcache`, `ctype`, `iconv`
+  `xsl`, `xml`, `intl`, `mbstring`, `opcache`, `ctype`, `iconv`, and on PHP 8.0 and later `sockets`
 - For SQLite: `pdo_sqlite` + `sqlite3` PHP extensions (usually bundled with PHP; verify with `php -m | grep -i sqlite`)
 - `memory_limit` ≥ 512M — the dual-kernel architecture uses more memory than a standard Symfony app.
   Set in `php.ini` or `.htaccess`; restart the web server after changes.
