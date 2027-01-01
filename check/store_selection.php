@@ -34,7 +34,7 @@ $choice = $container->get('ibexa.api.repository')->sudo(static function (Reposit
     $typeStruct->mainLanguageCode = 'eng-GB';
     $typeStruct->names = ['eng-GB' => 'Choice'];
     $typeStruct->nameSchema = '<title>';
-    $title = $types->newFieldDefinitionCreateStruct('title', 'ezstring');
+    $title = $types->newFieldDefinitionCreateStruct('title', 'ibexa_string');
     $title->names = ['eng-GB' => 'Title'];
     $title->position = 1;
     $typeStruct->addFieldDefinition($title);
@@ -43,8 +43,8 @@ $choice = $container->get('ibexa.api.repository')->sudo(static function (Reposit
     $selection->position = 2;
     $selection->fieldSettings = [
         'options' => [
-            ['name' => ['eng-GB' => 'Red'], 'identifier' => 'red', 'priority' => 1, 'language_code' => 'eng-GB'],
-            ['name' => ['eng-GB' => 'Blue'], 'identifier' => 'blue', 'priority' => 2, 'language_code' => 'eng-GB'],
+            ['name' => 'Red', 'identifier' => 'red', 'priority' => 1, 'language_code' => 'eng-GB'],
+            ['name' => 'Blue', 'identifier' => 'blue', 'priority' => 2, 'language_code' => 'eng-GB'],
         ],
         'isMultiple' => true,
     ];
