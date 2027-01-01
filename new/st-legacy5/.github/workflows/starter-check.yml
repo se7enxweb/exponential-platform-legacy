@@ -1,0 +1,155 @@
+name: Starter check
+
+# Starts the committed tree as a user gets it, without Composer or Yarn and
+# without a database server, on every PHP version the committed packages run on:
+# the tree is copied to another path and must start in prod and in dev, then the
+# demo database is installed on SQLite as in the README, and the login of the
+# Platform admin and of the Exponential 6 (Legacy) admin must answer HTTP 200 in
+# prod. The front page needs the front-end build (Yarn) and is not part of this.
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: starter-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  vendor:
+    # vendor/ is part of the tree, so it has to change together with composer.lock
+    name: vendor/ is what composer.lock says
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Compare vendor/ with composer.lock
+        run: php .github/scripts/check-vendor.php
+
+  composer-scripts:
+    # Composer runs the project's own commands after an installation
+    name: Commands after composer install
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      COMPOSER_NO_INTERACTION: '1'
+      COMPOSER_MEMORY_LIMIT: '-1'
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240 # 2.37.2
+        with:
+          php-version: '8.4'
+          coverage: none
+          extensions: gd, curl, intl, xsl, xml, mbstring, ctype, iconv, zip, sodium, pdo_sqlite, sqlite3
+          ini-values: memory_limit=-1, date.timezone=UTC
+          tools: composer:v2
+
+      - name: Composer install
+        run: |
+          composer config -g github-oauth.github.com "${{ github.token }}"
+          set -o pipefail
+          composer install --no-progress --no-ansi 2>&1 | tee "$RUNNER_TEMP/composer.log"
+
+      - name: Every command has run
+        run: |
+          fail=0
+          if grep -n 'Skipping "' "$RUNNER_TEMP/composer.log"; then echo "::error::Composer skipped commands of the project"; fail=1; fi
+          for command in 'bazinga:js-translation:dump' 'assets:install' 'ezpublish:legacy:assets_install' 'ezpublish:legacybundles:install_extensions' 'cache:clear'; do
+            grep -qE "Executing script bin/console $command( .*)? \\[OK\\]" "$RUNNER_TEMP/composer.log" || { echo "::error::$command did not run"; fail=1; }
+          done
+          test -d public/bundles || { echo "::error::public/bundles is missing"; fail=1; }
+          exit $fail
+
+  start:
+    name: PHP ${{ matrix.php }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.4', '8.5', '8.6']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: gd, curl, intl, xsl, xml, mbstring, ctype, iconv, zip, sodium, pdo_sqlite, sqlite3
+          ini-values: memory_limit=-1, date.timezone=UTC
+          coverage: none
+          tools: none
+
+      - name: Copy the tree to another path
+        run: |
+          cp -a "$GITHUB_WORKSPACE" "$RUNNER_TEMP/starter"
+          php -v | head -n 1
+
+      - name: Committed tree
+        working-directory: ${{ runner.temp }}/starter
+        run: |
+          test -f vendor/autoload.php
+          test -f ezpublish_legacy/index.php
+          grep -E '^(APP_ENV|DATABASE_URL)=' .env
+
+      - name: Start in prod and in dev
+        working-directory: ${{ runner.temp }}/starter
+        run: |
+          for env in prod dev; do
+            APP_ENV=$env php bin/console cache:clear
+            APP_ENV=$env php bin/console about
+          done
+
+      - name: Install the database on SQLite
+        working-directory: ${{ runner.temp }}/starter
+        run: |
+          echo "APP_ENV=prod" > .env.local
+          echo "APP_SECRET=$(openssl rand -hex 32)" >> .env.local
+          php bin/console exponential:install --no-interaction exponential-oss
+          php bin/console assets:install --symlink --relative public
+          php bin/console ezpublish:legacy:assets_install --symlink --relative public
+          php bin/console ezpublish:legacybundles:install_extensions --relative
+          php bin/console ezpublish:legacy:script bin/php/ezpgenerateautoloads.php
+          php bin/console cache:clear
+
+      - name: Start the web server
+        working-directory: ${{ runner.temp }}/starter
+        run: |
+          curl -sfo "$RUNNER_TEMP/router.php" --retry 5 --retry-delay 3 --retry-all-errors https://raw.githubusercontent.com/se7enxweb/gh-workflows/main/actions/exponential-browser-tests/router.php
+          php -S 127.0.0.1:8000 -t public "$RUNNER_TEMP/router.php" > "$RUNNER_TEMP/server.log" 2>&1 &
+          for i in $(seq 1 60); do curl -s -o /dev/null http://127.0.0.1:8000/admin/login && break; sleep 2; done
+
+      - name: HTTP checks
+        run: |
+          fail=0
+          check() {
+            code=$(curl -s -L -o "$RUNNER_TEMP/page.html" -w '%{http_code}' "http://127.0.0.1:8000$1")
+            echo "$1: HTTP $code"
+            [ "$code" = 200 ] || { echo "::error::$1 answered HTTP $code"; fail=1; }
+            grep -q "name=\"$2\"" "$RUNNER_TEMP/page.html" || { echo "::error::no login form on $1"; fail=1; }
+          }
+          check /admin/login _username
+          check /legacy_admin/user/login Login
+          exit $fail
+
+      - name: Stored files survive a cache clear
+        working-directory: ${{ runner.temp }}/starter
+        run: php .github/scripts/default_filesystem.php
+
+      - name: Logs
+        if: failure()
+        run: |
+          grep -a Uncaught "$RUNNER_TEMP/server.log" | cut -c1-400 | tail -n 20 || true
+          tail -n 30 "$RUNNER_TEMP/starter/ezpublish_legacy/var/log/error.log" 2>/dev/null | cut -c1-400 || true

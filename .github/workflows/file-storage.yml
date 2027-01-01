@@ -1,4 +1,4 @@
-name: Stored files, skeleton and starters of line 6
+name: Stored files, Legacy starter
 on:
   push:
     branches: [update-commands-check]
@@ -11,9 +11,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { repo: dxp-skeleton, ref: 6.x, dir: st-skel6, php: '8.5' }
-          - { repo: dxp-starter, ref: 2.x, dir: st-dxp6, php: '8.5' }
-          - { repo: nexus-starter, ref: 2.x, dir: st-nexus6, php: '8.5' }
+          - { repo: legacy-starter, ref: main, dir: st-legacy5, php: '8.4' }
     env: { COMPOSER_NO_INTERACTION: 1, COMPOSER_MEMORY_LIMIT: -1 }
     steps:
       - uses: actions/checkout@v4
@@ -31,8 +29,8 @@ jobs:
           composer config -g github-oauth.github.com "${{ github.token }}"
           set -o pipefail
           for t in old new; do
-            repo=$(jq -nc --arg u "$PWD/$t" '{type:"path",url:$u,options:{symlink:false,versions:{"se7enxweb/exponential-platform-dxp-skeleton":"6.x-dev"}}}')
-            composer create-project se7enxweb/exponential-platform-dxp-skeleton project-$t 6.x-dev --repository="$repo" --no-progress 2>&1 | tail -n 40
+            repo=$(jq -nc --arg u "$PWD/$t" '{type:"path",url:$u,options:{symlink:false,versions:{"se7enxweb/exponential-platform-dxp-skeleton":"5.x-dev"}}}')
+            composer create-project se7enxweb/exponential-platform-dxp-skeleton project-$t 5.x-dev --repository="$repo" --no-progress 2>&1 | tail -n 40
             mv $t $t-package; mv project-$t $t
           done
       - name: The setting that arrives in a project
