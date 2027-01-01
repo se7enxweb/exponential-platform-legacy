@@ -434,6 +434,57 @@
     "se7enxweb/admin-ui-assets": {
         "version": "5.0.0.x-dev"
     },
+    "se7enxweb/birthday-bundle": {
+        "version": "4.0.0.1"
+    },
+    "se7enxweb/content-forms": {
+        "version": "5.0",
+        "recipe": {
+            "repo": "github.com/se7enxweb/sevenx-recipes",
+            "branch": "master",
+            "version": "5.0",
+            "ref": "1413692e3ec5e26140b7d9d1d57d950ff38d5381"
+        }
+    },
+    "se7enxweb/content-type-list-bundle": {
+        "version": "4.0.0.1"
+    },
+    "se7enxweb/core-persistence": {
+        "version": "5.0",
+        "recipe": {
+            "repo": "github.com/se7enxweb/sevenx-recipes",
+            "branch": "master",
+            "version": "5.0",
+            "ref": "1413692e3ec5e26140b7d9d1d57d950ff38d5381"
+        }
+    },
+    "se7enxweb/core-search": {
+        "version": "5.0",
+        "recipe": {
+            "repo": "github.com/se7enxweb/sevenx-recipes",
+            "branch": "master",
+            "version": "5.0",
+            "ref": "1413692e3ec5e26140b7d9d1d57d950ff38d5381"
+        }
+    },
+    "se7enxweb/cron": {
+        "version": "5.0",
+        "recipe": {
+            "repo": "github.com/se7enxweb/sevenx-recipes",
+            "branch": "master",
+            "version": "5.0",
+            "ref": "1413692e3ec5e26140b7d9d1d57d950ff38d5381"
+        }
+    },
+    "se7enxweb/design-engine": {
+        "version": "5.0",
+        "recipe": {
+            "repo": "github.com/se7enxweb/sevenx-recipes",
+            "branch": "master",
+            "version": "5.0",
+            "ref": "1413692e3ec5e26140b7d9d1d57d950ff38d5381"
+        }
+    },
     "se7enxweb/doctrine-migrations": {
         "version": "5.0.x-dev"
     },
@@ -445,6 +496,12 @@
             "version": "5.0",
             "ref": "1413692e3ec5e26140b7d9d1d57d950ff38d5381"
         }
+    },
+    "se7enxweb/enhanced-selection-bundle": {
+        "version": "6.0.1.1"
+    },
+    "se7enxweb/exponential-platform-custom-tags-bundle": {
+        "version": "5.x-dev"
     },
     "se7enxweb/exponential-platform-dxp": {
         "version": "1.4",
@@ -629,6 +686,24 @@
     "se7enxweb/ezplatform-xmltext-fieldtype": {
         "version": "5.x-dev"
     },
+    "se7enxweb/fieldtype-matrix": {
+        "version": "5.0",
+        "recipe": {
+            "repo": "github.com/se7enxweb/sevenx-recipes",
+            "branch": "master",
+            "version": "5.0",
+            "ref": "1413692e3ec5e26140b7d9d1d57d950ff38d5381"
+        }
+    },
+    "se7enxweb/fieldtype-query": {
+        "version": "5.0",
+        "recipe": {
+            "repo": "github.com/se7enxweb/sevenx-recipes",
+            "branch": "master",
+            "version": "5.0",
+            "ref": "1413692e3ec5e26140b7d9d1d57d950ff38d5381"
+        }
+    },
     "se7enxweb/fieldtype-richtext": {
         "version": "5.0",
         "recipe": {
@@ -638,11 +713,59 @@
             "ref": "1413692e3ec5e26140b7d9d1d57d950ff38d5381"
         }
     },
+    "se7enxweb/graphql": {
+        "version": "5.0",
+        "recipe": {
+            "repo": "github.com/se7enxweb/sevenx-recipes",
+            "branch": "master",
+            "version": "5.0",
+            "ref": "1413692e3ec5e26140b7d9d1d57d950ff38d5381"
+        }
+    },
+    "se7enxweb/http-cache": {
+        "version": "5.0",
+        "recipe": {
+            "repo": "github.com/se7enxweb/sevenx-recipes",
+            "branch": "master",
+            "version": "5.0",
+            "ref": "1413692e3ec5e26140b7d9d1d57d950ff38d5381"
+        }
+    },
+    "se7enxweb/ibexa-fieldtype-enhanced-link": {
+        "version": "2.0.0.1"
+    },
+    "se7enxweb/ibexa-forms-bundle": {
+        "version": "5.0.1.1"
+    },
+    "se7enxweb/ibexa-search-extra": {
+        "version": "4.0.1.1"
+    },
+    "se7enxweb/ibexa-site-api": {
+        "version": "7.0.4.1"
+    },
+    "se7enxweb/information-collection-bundle": {
+        "version": "4.0.0.1"
+    },
     "se7enxweb/jms-translation-bundle": {
         "version": "2.x-dev"
     },
     "se7enxweb/legacy-bridge": {
         "version": "5.x-dev"
+    },
+    "se7enxweb/messenger": {
+        "version": "v5.0.11.1"
+    },
+    "se7enxweb/notifications": {
+        "version": "5.0",
+        "recipe": {
+            "repo": "github.com/se7enxweb/sevenx-recipes",
+            "branch": "master",
+            "version": "5.0",
+            "ref": "1413692e3ec5e26140b7d9d1d57d950ff38d5381"
+        }
+    },
+    "se7enxweb/open-graph-bundle": {
+        "version": "4.0.1.1"
     },
     "se7enxweb/rest": {
         "version": "5.0",
@@ -655,6 +778,15 @@
     },
     "se7enxweb/richtext-datatype-bundle": {
         "version": "5.x-dev"
+    },
+    "se7enxweb/search": {
+        "version": "5.0",
+        "recipe": {
+            "repo": "github.com/se7enxweb/sevenx-recipes",
+            "branch": "master",
+            "version": "5.0",
+            "ref": "1413692e3ec5e26140b7d9d1d57d950ff38d5381"
+        }
     },
     "se7enxweb/site-bundle": {
         "version": "5.0",
@@ -670,6 +802,27 @@
     },
     "se7enxweb/site-legacy-bundle": {
         "version": "5.0.x-dev"
+    },
+    "se7enxweb/siteaccess-routes-bundle": {
+        "version": "4.0.0.1"
+    },
+    "se7enxweb/solr": {
+        "version": "5.0",
+        "recipe": {
+            "repo": "github.com/se7enxweb/sevenx-recipes",
+            "branch": "master",
+            "version": "5.0",
+            "ref": "1413692e3ec5e26140b7d9d1d57d950ff38d5381"
+        }
+    },
+    "se7enxweb/standard-design": {
+        "version": "5.0",
+        "recipe": {
+            "repo": "github.com/se7enxweb/sevenx-recipes",
+            "branch": "master",
+            "version": "5.0",
+            "ref": "1413692e3ec5e26140b7d9d1d57d950ff38d5381"
+        }
     },
     "se7enxweb/synergy": {
         "version": "7.4",
@@ -725,6 +878,25 @@
     },
     "se7enxweb/templated-uri-bundle": {
         "version": "dev-main"
+    },
+    "se7enxweb/twig-components": {
+        "version": "5.0",
+        "recipe": {
+            "repo": "github.com/se7enxweb/sevenx-recipes",
+            "branch": "master",
+            "version": "5.0",
+            "ref": "1413692e3ec5e26140b7d9d1d57d950ff38d5381"
+        },
+        "files": []
+    },
+    "se7enxweb/user": {
+        "version": "5.0",
+        "recipe": {
+            "repo": "github.com/se7enxweb/sevenx-recipes",
+            "branch": "master",
+            "version": "5.0",
+            "ref": "1413692e3ec5e26140b7d9d1d57d950ff38d5381"
+        }
     },
     "symfony/console": {
         "version": "7.4",
