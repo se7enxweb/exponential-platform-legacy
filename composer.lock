@@ -7384,39 +7384,39 @@
         },
         {
             "name": "se7enxweb/doctrine-migrations",
-            "version": "v5.0.11.1",
+            "version": "v5.0.11.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/doctrine-migrations.git",
-                "reference": "d7e5a2d09af8582332f755aa5ed88099625583db"
+                "reference": "490d28d33e787c9d3a1925cdeb38f0f52dc2cb5c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/doctrine-migrations/zipball/d7e5a2d09af8582332f755aa5ed88099625583db",
-                "reference": "d7e5a2d09af8582332f755aa5ed88099625583db",
+                "url": "https://api.github.com/repos/se7enxweb/doctrine-migrations/zipball/490d28d33e787c9d3a1925cdeb38f0f52dc2cb5c",
+                "reference": "490d28d33e787c9d3a1925cdeb38f0f52dc2cb5c",
                 "shasum": ""
             },
             "require": {
                 "doctrine/dbal": "^3.9",
-                "doctrine/migrations": "^3.1",
-                "php": ">=8.3 <8.8",
-                "psr/log": "^3.0",
-                "se7enxweb/doctrine-schema": "^5.0.11.1",
-                "se7enxweb/synergy": "~7.4.29"
+                "doctrine/doctrine-migrations-bundle": "^3.2",
+                "doctrine/migrations": "^3.9",
+                "php": ">=8.3",
+                "psr/log": "^2.0 || ^3.0",
+                "symfony/config": "^7.0",
+                "symfony/console": "^7.0",
+                "symfony/dependency-injection": "^7.0",
+                "symfony/http-kernel": "^7.0"
             },
             "replace": {
                 "ibexa/doctrine-migrations": "self.version"
             },
             "require-dev": {
-                "phpstan/phpstan": "^2.0",
+                "doctrine/doctrine-bundle": "^2.13",
+                "phpstan/phpstan": "^2.1",
                 "phpstan/phpstan-phpunit": "^2.0",
-                "phpstan/phpstan-strict-rules": "^2.0",
-                "phpstan/phpstan-symfony": "^2.0",
-                "phpunit/phpunit": "^11.0",
-                "se7enxweb/code-style": "^2.3.1.1",
-                "se7enxweb/phpstan": "^5.0.11.1",
-                "se7enxweb/test-core": "^5.0.11.1",
-                "symfony/phpunit-bridge": "^8.1"
+                "phpunit/phpunit": "^11.5 || ^12.0",
+                "symfony/framework-bundle": "^7.0",
+                "symfony/yaml": "^7.0"
             },
             "type": "ibexa-bundle",
             "extra": {
@@ -7426,24 +7426,33 @@
             },
             "autoload": {
                 "psr-4": {
-                    "Ibexa\\DoctrineMigrations\\": "src/lib/",
                     "Ibexa\\Bundle\\DoctrineMigrations\\": "src/bundle/",
                     "Ibexa\\Contracts\\DoctrineMigrations\\": "src/contracts/"
                 }
             },
             "notification-url": "https://packagist.org/downloads/",
             "license": [
-                "proprietary"
+                "GPL-2.0-or-later"
             ],
-            "description": "Symfony Bundle providing service-based Doctrine Migrations infrastructure for Ibexa packages",
+            "authors": [
+                {
+                    "name": "7x",
+                    "homepage": "https://se7enx.com"
+                }
+            ],
+            "description": "Database schema migrations of Exponential Platform packages, run by Doctrine Migrations apart from the project's own migrations",
             "keywords": [
-                "ibexa-dxp"
+                "Exponential Platform",
+                "database",
+                "doctrine",
+                "exponential",
+                "migrations"
             ],
             "support": {
-                "source": "https://github.com/se7enxweb/doctrine-migrations/tree/v5.0.11.1"
+                "source": "https://github.com/se7enxweb/doctrine-migrations/tree/v5.0.11.2"
             },
-            "time": "2026-12-19T14:39:55+00:00",
-            "published-time": "2026-12-19T15:42:23+00:00"
+            "time": "2026-12-31T05:18:16+00:00",
+            "published-time": "2026-12-31T06:51:57+00:00"
         },
         {
             "name": "se7enxweb/doctrine-schema",
