@@ -31,7 +31,7 @@ where the upstream documentation has to be followed instead.
 | Branch | `master` | `3.x` | `4.6.x` | `5.x` |
 | Tags | `v2.5.0.0` to `v2.5.0.8` | `v3.0.0.0` to `v3.0.0.14`, `v3.3.44.0` to `v3.3.44.8` | `v4.6.23.0` to `v4.6.23.4` | `v5.0.0` to `v5.0.2`, `v5.0.3.1` to `v5.0.3.5` (and see the note on `v5.0.3`) |
 | Composer constraint for a new project | `dev-master` (alias `2.5.x-dev`) or `~2.5.0.8` | `3.x-dev` or `v3.3.44.8` | `4.6.x-dev` or `~4.6.23.4` | `5.x-dev` or `~5.0.3.5` (`v5.0.3.5`) |
-| PHP (`composer.json`) | `^7.1.3 \|\| ^8.1 \|\| ^8.2` | `^8.0` | `^7.4` to `^8.5` (the bridge `^4.0.0.0` itself needs `^8.0`) | `>=8.3`, lock resolved for 8.3 from `v5.0.3.5` (before it the bridge needed `^8.4`, so 8.4 in practice); Exponential Platform Layouts needs 8.4 |
+| PHP (`composer.json`) | `^7.1.3 \|\| ^8.1 \|\| ^8.2` | `^8.0` | `^7.4` to `^8.5` (8.0 to 8.5 supported, 7.4 usable without support) | `>=8.3`, lock resolved for 8.3 from `v5.0.3.5` (before it the bridge needed `^8.4`, so 8.4 in practice); Exponential Platform Layouts needs 8.4 |
 | Symfony | 3.4 (`se7enxweb/symfony ^3.4.50`) | 5.4 | 5.4 | 7.x (`symfony/runtime ^7.3`; the bridge requires `symfony/framework-bundle ^7.4`) |
 | Platform kernel | `se7enxweb/ezpublish-kernel ~7.5.33` | `se7enxweb/ezplatform-kernel ~1.3.43`, `se7enxweb/oss ~3.3.0.0` | `se7enxweb/exponential-platform-dxp 4.6.x-LB-dev` (kernel `se7enxweb/exponential-platform-dxp-core`) | `se7enxweb/exponential-platform-dxp dev-5.x-LB` |
 | Bridge (`se7enxweb/legacy-bridge`) | `^2.1` (`v2.1.10` to `v2.1.12`) | `^3.0.0.35` (to `v3.0.0.37`) | `^4.0.0.0` (`v4.0.0.0` to `v4.0.0.6`) | `^5.0.0.0` (`v5.0.0.0`, `v5.0.1` to `v5.0.14`; `v5.0.14` and later allow PHP 8.3) |
