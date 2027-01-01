@@ -104,6 +104,7 @@ cp .env .env.local
 
 # 3. Install the database (both kernels' tables, Exponential Platform Layouts included, and the demo content)
 php bin/console exponential:install --no-interaction exponential-oss
+# Then create the tables of three bundles: INSTALL.md, "Add the tables of three bundles"
 
 # 4. Legacy extensions, autoloads and bundle assets
 php bin/console assets:install --symlink --relative public

@@ -40,8 +40,8 @@ bin/console exponential:custom-tags:parity --manifest=<datei>
 
 Exponential Platform Legacy betreibt den Exponential-6-Kernel neben der Plattform. Der Kernel hat eine eigene Custom-Tag-Bibliothek
 (`content.ini`, der klassische Online-Editor und der admin4-Editor), die mit **Kernel 6.0.15** kommt. Diese Linie
-verlangt 6.0.15 nicht: Ihre Kernel-Bedingung erlaubt die Version bereits, sodass `composer update` sie bei ihrer
-Veröffentlichung mitbringt. Bis dahin behält die klassische Administration ihre heutigen Custom Tags.
+installiert die Entwicklungsversion des Kernels, die sie bereits enthält; auf die Veröffentlichung von 6.0.15 muss
+niemand warten.
 
 Die beiden Bibliotheken haben getrennte Definitionen und lesen nie die Konfiguration der anderen. Sie teilen Tag-IDs,
 Attributnamen, Attributtypen und Markup, sodass aus dem klassischen Rich Text konvertierte Inhalte auf beiden Seiten
@@ -50,8 +50,8 @@ gleich aussehen. Mit Kernel 6.0.15 halten `./console exp:customtag:export` und
 
 ## Veröffentlichungen
 
-Die Versionen dieser Linie erscheinen vor der Kernel-Version Exponential 6.0.15 und verlangen keine bestimmte
-Kernel-Version.
+Die Versionen dieser Linie erscheinen vor der Kernel-Version Exponential 6.0.15 und installieren die
+Entwicklungsversion des Kernels.
 
 ## Mehr
 
