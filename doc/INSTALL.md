@@ -491,6 +491,13 @@ IMAGEMAGICK_PATH=/usr/bin        # path to ImageMagick binaries
 MESSENGER_TRANSPORT_DSN=doctrine://default?auto_setup=0
 ```
 
+Set `MAILER_DSN` to your mail server in `.env.local` before the site goes into production. Without it, sending a mail in
+production stops with an error that names the setting. In development and in tests, no mail is sent unless you set it.
+
+The value `null://null` discards every mail and reports no error. Use it for development only.
+
+Deutsch: [ger-de/mail.md](ger-de/mail.md)
+
 > 💾 **Git Save Point — Environment template**
 > Create a `.env.local.dist` with secrets redacted as a reference for other developers:
 > ```bash
