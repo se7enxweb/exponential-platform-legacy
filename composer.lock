@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "acce0952a397b19203fc4ef22a82aa2b",
+    "content-hash": "86a10ff3e2804be663e271b5a7cd2e06",
     "packages": [
         {
             "name": "api-platform/core",
@@ -9001,7 +9001,6 @@
                 "GPL-2.0-or-later"
             ],
             "description": "Abstraction layer, on top of Doctrine, for cross-DBMS schema import",
-            "homepage": "",
             "support": {
                 "source": "https://github.com/se7enxweb/doctrine-schema/tree/v6.0.0.6"
             },
@@ -9010,20 +9009,22 @@
         },
         {
             "name": "se7enxweb/enhanced-selection-bundle",
-            "version": "7.0.0",
+            "version": "7.0.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/NetgenEnhancedSelectionBundle.git",
-                "reference": "2d8e03d55c4574d57d63b8aaec8b7a0084b9f3b0"
+                "reference": "23be8de4d8dca16c7a65a6be27bacf3590b15cf4"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/NetgenEnhancedSelectionBundle/zipball/2d8e03d55c4574d57d63b8aaec8b7a0084b9f3b0",
-                "reference": "2d8e03d55c4574d57d63b8aaec8b7a0084b9f3b0",
+                "url": "https://api.github.com/repos/se7enxweb/NetgenEnhancedSelectionBundle/zipball/23be8de4d8dca16c7a65a6be27bacf3590b15cf4",
+                "reference": "23be8de4d8dca16c7a65a6be27bacf3590b15cf4",
                 "shasum": ""
             },
             "require": {
                 "se7enxweb/content-forms": "^6.0.0.1",
+                "se7enxweb/doctrine-migrations": "^6.0.0.1",
+                "se7enxweb/doctrine-schema": "^6.0.0.3",
                 "se7enxweb/exponential-platform-dxp-core": "^6.0.0.2",
                 "twig/twig": "^3.0"
             },
@@ -9069,10 +9070,10 @@
                 "netgen"
             ],
             "support": {
-                "source": "https://github.com/se7enxweb/NetgenEnhancedSelectionBundle/tree/7.0.0"
+                "source": "https://github.com/se7enxweb/NetgenEnhancedSelectionBundle/tree/7.0.2"
             },
-            "time": "2026-12-19T07:46:32+00:00",
-            "published-time": "2026-12-19T15:25:09+00:00"
+            "time": "2027-01-01T01:30:18+00:00",
+            "published-time": "2027-01-01T08:39:29+00:00"
         },
         {
             "name": "se7enxweb/enhancedezbinaryfile",
@@ -16191,16 +16192,16 @@
         },
         {
             "name": "se7enxweb/information-collection-bundle",
-            "version": "v5.0.2",
+            "version": "v5.0.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/NetgenInformationCollectionBundle.git",
-                "reference": "2a1df070f3f0aaf6bcb13fdc41abca26a3f973c4"
+                "reference": "98426a09e9db7be763113aeab30959d6891d4077"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/NetgenInformationCollectionBundle/zipball/2a1df070f3f0aaf6bcb13fdc41abca26a3f973c4",
-                "reference": "2a1df070f3f0aaf6bcb13fdc41abca26a3f973c4",
+                "url": "https://api.github.com/repos/se7enxweb/NetgenInformationCollectionBundle/zipball/98426a09e9db7be763113aeab30959d6891d4077",
+                "reference": "98426a09e9db7be763113aeab30959d6891d4077",
                 "shasum": ""
             },
             "require": {
@@ -16212,6 +16213,8 @@
                 "phpoffice/phpspreadsheet": ">=5.3",
                 "se7enxweb/admin-ui": "^6.0.0.1",
                 "se7enxweb/content-forms": "^6.0.0.1",
+                "se7enxweb/doctrine-migrations": "^6.0.0.1",
+                "se7enxweb/doctrine-schema": "^6.0.0.3",
                 "se7enxweb/exponential-platform-dxp-core": "^6.0.0.2",
                 "se7enxweb/synergy": "~8.2.5",
                 "symfony/polyfill-php84": "^1.33",
@@ -16221,6 +16224,7 @@
                 "netgen/information-collection-bundle": "self.version"
             },
             "require-dev": {
+                "league/csv": "^9.7",
                 "netgen/coding-standard": "^1.0",
                 "phpunit/phpunit": "^11.5 || ^12.0"
             },
@@ -16265,7 +16269,7 @@
                 "netgen"
             ],
             "support": {
-                "source": "https://github.com/se7enxweb/NetgenInformationCollectionBundle/tree/v5.0.2"
+                "source": "https://github.com/se7enxweb/NetgenInformationCollectionBundle/tree/v5.0.4"
             },
             "funding": [
                 {
@@ -16293,8 +16297,8 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2026-12-30T17:24:34+00:00",
-            "published-time": "2026-12-30T18:33:39+00:00"
+            "time": "2027-01-01T01:14:10+00:00",
+            "published-time": "2027-01-01T08:39:27+00:00"
         },
         {
             "name": "se7enxweb/jms-translation-bundle",
@@ -18285,16 +18289,16 @@
         },
         {
             "name": "se7enxweb/site-bundle",
-            "version": "v6.0.2",
+            "version": "v6.0.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/site-bundle.git",
-                "reference": "5a68905c1d86389edad9721106a52c2cb9c3eccf"
+                "reference": "4cf015b9be8c073155c62853a83e807c27e71079"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/site-bundle/zipball/5a68905c1d86389edad9721106a52c2cb9c3eccf",
-                "reference": "5a68905c1d86389edad9721106a52c2cb9c3eccf",
+                "url": "https://api.github.com/repos/se7enxweb/site-bundle/zipball/4cf015b9be8c073155c62853a83e807c27e71079",
+                "reference": "4cf015b9be8c073155c62853a83e807c27e71079",
                 "shasum": ""
             },
             "require": {
@@ -18305,6 +18309,8 @@
                 "se7enxweb/birthday-bundle": "^5.0",
                 "se7enxweb/content-forms": "^6.0.0.1",
                 "se7enxweb/content-type-list-bundle": "^5.0",
+                "se7enxweb/doctrine-migrations": "^6.0.0.1",
+                "se7enxweb/doctrine-schema": "^6.0.0.3",
                 "se7enxweb/enhanced-selection-bundle": "^7.0",
                 "se7enxweb/exponential-platform-dxp-core": "^6.0.0.2",
                 "se7enxweb/ibexa-fieldtype-enhanced-link": "^3.0",
@@ -18331,8 +18337,14 @@
                 "phpstan/phpstan-strict-rules": "^2.0",
                 "phpstan/phpstan-symfony": "^2.0",
                 "phpunit/phpunit": "^11.5 || ^12.0",
+                "se7enxweb/design-engine": "^6.0.0.1",
+                "se7enxweb/http-cache": "^6.0.0.1",
                 "se7enxweb/layouts-ibexa": "^3.0",
-                "se7enxweb/rest": "^6.0.0.1"
+                "se7enxweb/notifications": "^6.0.0.1",
+                "se7enxweb/rest": "^6.0.0.1",
+                "se7enxweb/search": "^6.0.0.1",
+                "se7enxweb/twig-components": "^6.0.0.1",
+                "se7enxweb/user": "^6.0.0.1"
             },
             "type": "ibexa-bundle",
             "autoload": {
@@ -18362,7 +18374,7 @@
                 "site-bundle"
             ],
             "support": {
-                "source": "https://github.com/se7enxweb/site-bundle/tree/v6.0.2"
+                "source": "https://github.com/se7enxweb/site-bundle/tree/v6.0.3"
             },
             "funding": [
                 {
@@ -18390,8 +18402,8 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2026-12-30T20:03:29+00:00",
-            "published-time": "2026-12-19T15:26:20+00:00"
+            "time": "2027-01-01T01:14:09+00:00",
+            "published-time": "2027-01-01T08:39:26+00:00"
         },
         {
             "name": "se7enxweb/site-legacy-bundle",
@@ -18940,16 +18952,16 @@
         },
         {
             "name": "se7enxweb/synergy",
-            "version": "v8.2.5",
+            "version": "v8.2.6",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/synergy.git",
-                "reference": "d732a1c626cd5d5c4b4181c09568947d92febf79"
+                "reference": "57a5186946e863fee59e6ea1cce5d27ded69a107"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/synergy/zipball/d732a1c626cd5d5c4b4181c09568947d92febf79",
-                "reference": "d732a1c626cd5d5c4b4181c09568947d92febf79",
+                "url": "https://api.github.com/repos/se7enxweb/synergy/zipball/57a5186946e863fee59e6ea1cce5d27ded69a107",
+                "reference": "57a5186946e863fee59e6ea1cce5d27ded69a107",
                 "shasum": ""
             },
             "require": {
@@ -18957,6 +18969,7 @@
                 "composer/semver": "^3.0",
                 "doctrine/event-manager": "^2",
                 "doctrine/persistence": "^3.1|^4",
+                "egulias/email-validator": "^3.2.7|^4.0.6",
                 "ext-xml": "*",
                 "league/uri": "^6.5|^7.0",
                 "php": ">=8.4.1",
@@ -19120,7 +19133,6 @@
                 "doctrine/doctrine-bundle": "^3.0",
                 "doctrine/orm": "^3.4",
                 "dragonmantank/cron-expression": "^3.1",
-                "egulias/email-validator": "^2.1.10|^3.1|^4",
                 "fabpot/amphp-sqlite3": "^1.0",
                 "guzzlehttp/guzzle": "^7.10|^8.0",
                 "jolicode/jolinotif": "^2.7.2|^3.0",
@@ -19155,6 +19167,13 @@
                 "twig/markdown-extra": "^3",
                 "web-token/jwt-library": "^3.3.2|^4.0",
                 "yaml/yaml-test-suite": "*"
+            },
+            "suggest": {
+                "ext-dom": "To use the HtmlSanitizer component",
+                "ext-intl": "To use the Emoji component",
+                "ext-ldap": "To use the Ldap component",
+                "monolog/monolog": "To use the Monolog bridge",
+                "revolt/event-loop": "To use the Tui component"
             },
             "type": "library",
             "autoload": {
@@ -19205,10 +19224,10 @@
                 "synergy"
             ],
             "support": {
-                "source": "https://github.com/se7enxweb/synergy/tree/v8.2.5"
+                "source": "https://github.com/se7enxweb/synergy/tree/v8.2.6"
             },
-            "time": "2026-12-19T12:01:41+00:00",
-            "published-time": "2026-12-19T12:05:37+00:00"
+            "time": "2027-01-01T00:46:19+00:00",
+            "published-time": "2027-01-01T08:39:33+00:00"
         },
         {
             "name": "se7enxweb/system-info",
@@ -19284,16 +19303,16 @@
         },
         {
             "name": "se7enxweb/tagsbundle",
-            "version": "v7.0.0",
+            "version": "v7.0.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/TagsBundle.git",
-                "reference": "66eae87cdb5af1cff994c980720d5ec245acad92"
+                "reference": "8e351da452bff2de2faa46ec5ff80fa3839c3fbc"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/TagsBundle/zipball/66eae87cdb5af1cff994c980720d5ec245acad92",
-                "reference": "66eae87cdb5af1cff994c980720d5ec245acad92",
+                "url": "https://api.github.com/repos/se7enxweb/TagsBundle/zipball/8e351da452bff2de2faa46ec5ff80fa3839c3fbc",
+                "reference": "8e351da452bff2de2faa46ec5ff80fa3839c3fbc",
                 "shasum": ""
             },
             "require": {
@@ -19302,6 +19321,8 @@
                 "php": ">=8.4",
                 "se7enxweb/admin-ui": "^6.0.0.1",
                 "se7enxweb/content-forms": "^6.0.0.1",
+                "se7enxweb/doctrine-migrations": "^6.0.0.1",
+                "se7enxweb/doctrine-schema": "^6.0.0.3",
                 "se7enxweb/exponential-platform-dxp-core": "^6.0.0.2",
                 "se7enxweb/ez-core-extra-bundle": "^6.0",
                 "se7enxweb/http-cache": "^6.0.0.1",
@@ -19352,7 +19373,7 @@
                 "taxonomy"
             ],
             "support": {
-                "source": "https://github.com/se7enxweb/TagsBundle/tree/v7.0.0"
+                "source": "https://github.com/se7enxweb/TagsBundle/tree/v7.0.1"
             },
             "funding": [
                 {
@@ -19380,8 +19401,8 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2026-12-19T12:56:56+00:00",
-            "published-time": "2026-12-19T15:25:01+00:00"
+            "time": "2027-01-01T01:46:03+00:00",
+            "published-time": "2027-01-01T08:39:18+00:00"
         },
         {
             "name": "se7enxweb/translations",

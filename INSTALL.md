@@ -40,7 +40,8 @@
    php bin/console exponential:install
    ```
 
-   Then [add the tables of three bundles](#add-the-tables-of-three-bundles), otherwise no user can be created.
+   With version 6.0.0.3 of this repository or an earlier one, then
+   [add the tables of three bundles](#add-the-tables-of-three-bundles), otherwise no user can be created.
 6. **Build frontend assets**:
    ```bash
    yarn install
@@ -1098,33 +1099,29 @@ Change the admin password immediately after installation via the Platform v6 Adm
 
 ### Add the tables of three bundles
 
-Needed once in every project made with version 6.0.0.3 of this repository or an earlier one: in a new project right after
-the installation, in an existing project if the tables are still missing. Back up the database of an existing project first.
+Needed once in projects made with version 6.0.0.3 of this repository or an earlier one: in a new project right after the
+installation, in an existing project if the tables are still missing. Later versions create them during the installation.
+Back up the database of an existing project first.
 
-`exponential:install` does not create the tables of the site bundle (`nguser_setting`), the tags bundle (`eztags`,
-`eztags_attribute_link`, `eztags_keyword`) and the enhanced selection bundle (`sckenhancedselection`) yet. Without them,
-creating a user ends with an error, and so does saving content with tags or an enhanced selection. These
-commands create them on any of the supported databases:
+Up to that version, `exponential:install` did not create the tables of the site bundle (`nguser_setting`), the tags bundle
+(`eztags`, `eztags_attribute_link`, `eztags_keyword`) and the enhanced selection bundle (`sckenhancedselection`). Without
+them, creating a user ends with an error, and so does saving content with tags or an enhanced selection. These commands
+update the bundles and create the tables on any of the supported databases:
 
 ```bash
-composer update se7enxweb/site-bundle   # the locked version 6.0.0 does not have the next command
-php bin/console ngsite:database:create-tables
-for bundle in tagsbundle enhanced-selection-bundle; do
-    php bin/console ibexa:doctrine:schema:dump-sql "vendor/se7enxweb/$bundle/bundle/Resources/schema/legacy.yaml" |
-        while read -r sql; do php bin/console dbal:run-sql "$sql" </dev/null; done
-done
+composer update se7enxweb/site-bundle se7enxweb/tagsbundle se7enxweb/enhanced-selection-bundle --with-dependencies
+php bin/console cache:clear
+php bin/console ibexa:doctrine:migrations:migrate
 ```
 
-`dump-sql` prints a caution about production environments for each bundle. It is meant for changes to existing tables and
-harmless here. Any other error means that the tables of that bundle are missing. This command shows that all five tables
-are there, with the number of their rows:
+The last command runs the waiting migrations of all packages. On MySQL and MariaDB, add `--no-all-or-nothing` if your
+project has `all_or_nothing` set. This command shows that all five tables are there, with the number of their rows:
 
 ```bash
 php bin/console dbal:run-sql "SELECT (SELECT COUNT(*) FROM nguser_setting) AS users, (SELECT COUNT(*) FROM eztags) AS tags, (SELECT COUNT(*) FROM eztags_attribute_link) AS tag_links, (SELECT COUNT(*) FROM eztags_keyword) AS tag_keywords, (SELECT COUNT(*) FROM sckenhancedselection) AS selections"
 ```
 
-If a table exists already, the command for it ends with an error and changes nothing. A later update of the bundles leaves
-these tables as they are.
+Tables that exist already stay as they are.
 
 ### Run Doctrine migrations (on updates)
 
@@ -1164,7 +1161,8 @@ Remove or comment out any `DATABASE_DRIVER`, `DATABASE_HOST`, `DATABASE_PORT`, `
 php bin/console exponential:install exponential-oss
 ```
 
-Then [add the tables of three bundles](#add-the-tables-of-three-bundles). The installation command:
+With version 6.0.0.3 of this repository or an earlier one, then
+[add the tables of three bundles](#add-the-tables-of-three-bundles). The installation command:
 
 1. Creates the SQLite `.db` file at `var/data_<environment>.db` (e.g. `var/data_dev.db`)
 2. Imports the seed content (content classes, content objects, users, roles)
@@ -1789,6 +1787,8 @@ Deutsch: [doc/ger-de/console-after-update.md](doc/ger-de/console-after-update.md
 
 ### Files in the default file storage
 
+Deutsch: [doc/ger-de/stored-files.md](doc/ger-de/stored-files.md)
+
 Your own code can store files with the service `League\Flysystem\Filesystem` (`default_filesystem` in
 `config/packages/oneup_flysystem.yaml`). The platform itself does not use it: uploaded pictures and files lie elsewhere.
 
@@ -1796,8 +1796,9 @@ New projects keep these files in `var/storage/flysystem/`. `cache:clear` leaves 
 The web server's user must be able to write below `var/`, and the folder belongs in your backup.
 
 Projects created earlier keep them in `var/cache/<environment>/flysystem/`, where `cache:clear` removes them. An update
-does not change your configuration and moves no files. If your code uses this service, do this while nobody writes files
-and **before** the next `cache:clear`:
+of the packages with Composer does not change this setting. Merging a newer version of this repository into your project
+does. Neither of them moves files. If your code uses this service, do this while nobody writes files, **before** the next
+`cache:clear` and before you merge:
 
 1. Copy the files (here for production; nothing in the new folder is overwritten):
 
@@ -1806,7 +1807,8 @@ and **before** the next `cache:clear`:
    cp -Rpn var/cache/prod/flysystem/. var/storage/flysystem/
    ```
 
-   If an update has already set the old cache aside, the files are in `var/cache/prod.before-update-<time>/flysystem/`.
+   If the old cache has already been set aside, by Composer or by hand, the files are in the `flysystem/` folder inside
+   it, for example `var/cache/prod.before-update-<time>/flysystem/`.
 2. In `config/packages/oneup_flysystem.yaml`, set `location: '%kernel.project_dir%/var/storage/flysystem'`.
 3. If `.gitignore` does not contain `/var/`, add `/var/storage/flysystem/`.
 4. Run `php bin/console cache:clear --env=prod`.

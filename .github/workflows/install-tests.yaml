@@ -66,7 +66,10 @@ jobs:
                   node-version: '24'
 
             - name: Composer authentication
-              run: composer config -g github-oauth.github.com "${{ github.token }}"
+              run: |
+                  composer config -g github-oauth.github.com "${{ github.token }}"
+                  # setup-php switches the security check of Composer off; here it stays on
+                  echo COMPOSER_NO_AUDIT=0 >> "$GITHUB_ENV"
 
             - name: Start MariaDB
               if: matrix.database == 'mariadb'
@@ -180,6 +183,13 @@ jobs:
             - name: Install the database (exponential:install)
               working-directory: project
               run: php bin/console exponential:install --no-interaction exponential-oss
+
+            - name: The tables of the bundles are there
+              working-directory: project
+              run: >
+                  php bin/console dbal:run-sql "SELECT (SELECT COUNT(*) FROM nguser_setting) AS users,
+                  (SELECT COUNT(*) FROM eztags) AS tags, (SELECT COUNT(*) FROM eztags_attribute_link) AS tag_links,
+                  (SELECT COUNT(*) FROM eztags_keyword) AS tag_keywords, (SELECT COUNT(*) FROM sckenhancedselection) AS selections"
 
             - name: Project scripts
               working-directory: project
