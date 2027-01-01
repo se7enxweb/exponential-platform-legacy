@@ -53,7 +53,7 @@ states the widest range; required packages narrow it.
 |---|---|---|---|
 | 2.5 | `^7.1.3 \|\| ^8.1 \|\| ^8.2` | `se7enxweb/exponential ^6.0.12`: the releases it allows, 6.0.12 to 6.0.14, declare `^8.1 \|\| ... \|\| ^8.8` | **8.1** |
 | 3.x | `^8.0` | the same kernel range, through LegacyBridge 3 (`se7enxweb/exponential ^6.0.12`) | **8.1** |
-| 4.6.x | `^7.4 \|\| ^8.0 \|\| ... \|\| ^8.5` | LegacyBridge 4 (`php ^8.0`); the kernel's `dev-main` declares `^8.0 ...` | **8.0** |
+| 4.6.x | `^7.4 \|\| ^8.0 \|\| ... \|\| ^8.5` | nothing: LegacyBridge 4 (`^7.4 \|\| ^8.0`) and the kernel's `dev-main` (`^7.4 \|\| ^8.0 \|\| ...`) accept all of them | **8.0** (8.0 to 8.5 supported; 7.4 usable without support) |
 | 5.x | `>=8.3`, lock resolved for 8.3 (`config.platform.php 8.3.0`, from `v5.0.3.5`) | up to `v5.0.3.4`: LegacyBridge 5 (`php ^8.4` up to 5.0.13) and Exponential Platform Layouts 2 (`^8.4`); from `v5.0.3.5` LegacyBridge `^8.3` (5.0.14 and later), and Exponential Platform Layouts is added only on 8.4+ | **8.3** (`v5.0.3.5` and later; 8.4 before), Exponential Platform Layouts **8.4** |
 
 Notes:
@@ -70,7 +70,8 @@ Notes:
   Layouts 2 (and sets `config.platform.php` to the running PHP); on PHP 8.3 it adds nothing and the project works
   without it. `EXP_WITHOUT_NETGEN_LAYOUTS=1` leaves it out on 8.4+ too. A 5.x project that has Exponential Platform Layouts no
   longer installs on PHP 8.3. See [INSTALL.md](../../INSTALL.md), "Exponential Platform Layouts".
-- Exponential Velocity needs PHP 8.1 or later (its `composer.json`: `php >=8.1`), so on 4.6.x with PHP 8.0 you serve
+- Exponential Velocity needs PHP 8.1 or later to serve a site (its `composer.json` says `php >=8.0`, so Composer also
+  installs it on PHP 8.0), so on 4.6.x with PHP 8.0 you serve
   the site with Apache or nginx ([chapter 6](06-serving-the-site.md)).
 - The legacy kernel's own view of PHP versions, including what changed between 8.0 and 8.5, is in the Exponential 6
   book, [2. Requirements](https://github.com/se7enxweb/exponential/blob/main/doc/install/02-requirements.md).
