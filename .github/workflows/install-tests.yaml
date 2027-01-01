@@ -50,7 +50,8 @@ jobs:
                   php-version: ${{ matrix.php }}
                   coverage: none
                   extensions: gd, curl, intl, xsl, xml, mbstring, ctype, iconv, zip, sodium, pdo_mysql, mysqli, pdo_pgsql, pgsql, pdo_sqlite, sqlite3
-                  ini-values: memory_limit=-1, date.timezone=UTC
+                  # setup-php switches JIT on (opcache.jit=1235); PHP's own default since 8.4 is off. See https://github.com/php/php-src/issues/25220
+                  ini-values: memory_limit=-1, date.timezone=UTC, opcache.jit=disable
                   tools: composer:v2
 
             - name: The security check of Composer stays on
