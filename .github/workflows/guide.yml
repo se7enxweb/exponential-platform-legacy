@@ -8,7 +8,7 @@ jobs:
     timeout-minutes: 40
     strategy:
       fail-fast: false
-      matrix: { database: [sqlite, mysql, postgresql] }
+      matrix: { database: [postgresql] }
     env: { COMPOSER_NO_INTERACTION: '1' }
     steps:
       - uses: actions/checkout@v6

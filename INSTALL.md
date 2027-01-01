@@ -1106,6 +1106,7 @@ creating a user ends with an error, and so does saving content with tags or an e
 right after the installation, on any of the supported databases:
 
 ```bash
+composer update se7enxweb/site-bundle   # the locked version 6.0.0 does not have the next command
 php bin/console ngsite:database:create-tables
 for bundle in tagsbundle enhanced-selection-bundle; do
     php bin/console ibexa:doctrine:schema:dump-sql "vendor/se7enxweb/$bundle/bundle/Resources/schema/legacy.yaml" |
