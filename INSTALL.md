@@ -605,6 +605,13 @@ MAILER_DSN=null://null         # dev (suppress delivery)
 # MAILER_DSN=smtp://localhost:25
 ```
 
+Set `MAILER_DSN` to your mail server in `.env.local` before the site goes into production. Without it, sending a mail in
+production stops with an error that names the setting. In development and in tests, no mail is sent unless you set it.
+
+The value `null://null` discards every mail and reports no error. Use it for development only.
+
+Deutsch: [doc/ger-de/mail.md](doc/ger-de/mail.md)
+
 ### Other
 
 ```dotenv
