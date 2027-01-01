@@ -2011,6 +2011,16 @@ rm var/data_dev.db
 php bin/console exponential:install exponential-oss
 ```
 
+### The Layouts pages of the administration answer with an error: a table `nglayouts_...` is missing
+
+`exponential:install exponential-oss` of version 6.0.0.4 and earlier did not create the tables of Exponential Platform Layouts. Back up the database, then add them:
+
+```bash
+php bin/console doctrine:migrations:migrate --configuration=vendor/se7enxweb/layouts-core/migrations/doctrine.yaml
+```
+
+The command creates only tables whose names begin with `nglayouts_`. When they are there already, it changes nothing.
+
 ### `attempt to write a readonly database` (SQLite only)
 
 The web server user cannot write the `.db` file (common when the install was run as `root` but the web server runs as `www-data`):
