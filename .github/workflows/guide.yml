@@ -1,0 +1,87 @@
+name: Missing tables guide
+on: push
+permissions: { contents: read }
+jobs:
+  guide:
+    name: ${{ matrix.database }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix: { database: [sqlite, mysql, postgresql] }
+    env: { COMPOSER_NO_INTERACTION: '1' }
+    steps:
+      - uses: actions/checkout@v6
+        with: { path: project }
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: gd, intl, xsl, pdo_mysql, mysqli, pdo_pgsql, pgsql, pdo_sqlite, sqlite3
+          ini-values: memory_limit=-1
+          coverage: none
+      - name: Keep the security check of Composer on
+        run: echo COMPOSER_NO_AUDIT=0 >> "$GITHUB_ENV"
+
+      - name: Start MySQL
+        if: matrix.database == 'mysql'
+        run: |
+          docker run -d --name db -p 3306:3306 -e MYSQL_ROOT_PASSWORD=root -e MYSQL_DATABASE=site mysql:8.4 \
+              --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_520_ci
+          # A first, temporary server does not answer over TCP
+          for i in $(seq 1 90); do docker exec db mysql -h127.0.0.1 -uroot -proot -e 'SELECT 1' >/dev/null 2>&1 && break; sleep 2; done
+          docker exec db mysql -h127.0.0.1 -uroot -proot -e 'SELECT VERSION()'
+
+      - name: Start PostgreSQL
+        if: matrix.database == 'postgresql'
+        run: |
+          docker run -d --name db -p 5432:5432 -e POSTGRES_USER=site -e POSTGRES_PASSWORD=site -e POSTGRES_DB=site postgres:17
+          for i in $(seq 1 60); do docker exec db psql -h127.0.0.1 -Usite -c 'SELECT 1' site >/dev/null 2>&1 && break; sleep 2; done
+          docker exec db psql -h127.0.0.1 -Usite -tc 'SELECT version()' site
+
+      - name: Install the packages
+        working-directory: project
+        run: |
+          case ${{ matrix.database }} in
+              mysql) url='mysql://root:root@127.0.0.1:3306/site?serverVersion=8.4.0&charset=utf8mb4' ;;
+              postgresql) url='postgresql://site:site@127.0.0.1:5432/site?serverVersion=17&charset=utf8' ;;
+              sqlite) url='sqlite:///%kernel.project_dir%/var/data.db' ;;
+          esac
+          {
+              echo APP_ENV=dev
+              echo SERVER_ENVIRONMENT=dev
+              echo "APP_SECRET=$(openssl rand -hex 16)"
+              echo "DATABASE_URL=\"${url}\""
+              echo MESSENGER_TRANSPORT_DSN=sync://
+              echo MAILER_DSN=null://null
+              echo SEARCH_ENGINE=legacy
+          } > .env.local
+          composer config -g github-oauth.github.com "${{ github.token }}"
+          composer install --no-progress --no-scripts
+          php bin/install-legacy-links
+          php bin/console ezpublish:legacy:assets_install --symlink --relative --force public
+          php bin/console exponential:install --no-interaction exponential-oss
+      - name: Without the step of the guide (has to fail)
+        working-directory: project
+        run: |
+          if php check/create_user.php; then exit 1; fi
+          if php check/store_selection.php; then exit 1; fi
+      - name: The step of the guide
+        working-directory: project
+        run: |
+          sed -n '/^### Add the tables of three bundles/,/^### Run/p' INSTALL.md | sed -n '/^```bash/,/^```$/p' | sed '/^```/d' > step.sh
+          cat step.sh; bash step.sh
+          php check/create_user.php
+          php check/store_selection.php
+          for t in eztags eztags_attribute_link eztags_keyword; do php bin/console dbal:run-sql "SELECT COUNT(*) AS c FROM $t"; done
+      - name: A second time changes nothing
+        if: ${{ !cancelled() }}
+        working-directory: project
+        run: bash step.sh || true; php check/create_user.php; php check/store_selection.php
+      - name: Later update of a bundle
+        if: ${{ !cancelled() }}
+        working-directory: project
+        run: |
+          composer update --no-progress --no-scripts se7enxweb/enhanced-selection-bundle; composer show se7enxweb/enhanced-selection-bundle | grep ^versions
+          php bin/console cache:clear
+          php bin/console ibexa:doctrine:migrations:migrate --no-interaction
+          php check/store_selection.php

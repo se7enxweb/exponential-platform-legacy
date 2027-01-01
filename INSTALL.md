@@ -39,6 +39,8 @@
    php bin/console doctrine:database:create
    php bin/console exponential:install
    ```
+
+   Then [add the tables of three bundles](#add-the-tables-of-three-bundles), otherwise no user can be created.
 6. **Build frontend assets**:
    ```bash
    yarn install
@@ -1094,6 +1096,26 @@ Change the admin password immediately after installation via the Platform v6 Adm
 > git commit --allow-empty -m "chore(install): database created and demo data imported"
 > ```
 
+### Add the tables of three bundles
+
+Needed after every new installation as long as `composer show se7enxweb/site-bundle` names a version before 6.0.3.
+
+`exponential:install` does not create the tables of the site bundle (`nguser_setting`), the tags bundle (`eztags`,
+`eztags_attribute_link`, `eztags_keyword`) and the enhanced selection bundle (`sckenhancedselection`) yet. Without them,
+creating a user ends with an error, and so does saving content with tags or an enhanced selection. Create them once,
+right after the installation, on any of the supported databases:
+
+```bash
+php bin/console ngsite:database:create-tables
+for bundle in tagsbundle enhanced-selection-bundle; do
+    php bin/console ibexa:doctrine:schema:dump-sql "vendor/se7enxweb/$bundle/bundle/Resources/schema/legacy.yaml" 2>/dev/null |
+        while read -r sql; do php bin/console dbal:run-sql "$sql" </dev/null; done
+done
+```
+
+If a table exists already, the command for it ends with an error and changes nothing. A later update of the bundles leaves
+these tables as they are.
+
 ### Run Doctrine migrations (on updates)
 
 ```bash
@@ -1132,7 +1154,7 @@ Remove or comment out any `DATABASE_DRIVER`, `DATABASE_HOST`, `DATABASE_PORT`, `
 php bin/console exponential:install exponential-oss
 ```
 
-This single command:
+Then [add the tables of three bundles](#add-the-tables-of-three-bundles). The installation command:
 
 1. Creates the SQLite `.db` file at `var/data_<environment>.db` (e.g. `var/data_dev.db`)
 2. Imports the seed content (content classes, content objects, users, roles)
