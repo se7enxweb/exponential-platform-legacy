@@ -6340,16 +6340,16 @@
         },
         {
             "name": "se7enxweb/admin-ui-assets",
-            "version": "v5.0.11.2",
+            "version": "v5.0.11.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/admin-ui-assets.git",
-                "reference": "405d34889e13d1b165041c287c05cdcacdfdad53"
+                "reference": "c7f107a932afebf8c84af2ed9970b6739a656233"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/admin-ui-assets/zipball/405d34889e13d1b165041c287c05cdcacdfdad53",
-                "reference": "405d34889e13d1b165041c287c05cdcacdfdad53",
+                "url": "https://api.github.com/repos/se7enxweb/admin-ui-assets/zipball/c7f107a932afebf8c84af2ed9970b6739a656233",
+                "reference": "c7f107a932afebf8c84af2ed9970b6739a656233",
                 "shasum": ""
             },
             "require": {
@@ -6376,14 +6376,14 @@
             },
             "notification-url": "https://packagist.org/downloads/",
             "license": [
-                "(GPL-2.0-only or proprietary)"
+                "GPL-2.0-or-later"
             ],
             "description": "External assets dependencies for Ibexa AdminUI",
             "support": {
-                "source": "https://github.com/se7enxweb/admin-ui-assets/tree/v5.0.11.2"
+                "source": "https://github.com/se7enxweb/admin-ui-assets/tree/v5.0.11.3"
             },
-            "time": "2026-12-20T07:46:30+00:00",
-            "published-time": "2026-12-20T07:46:44+00:00"
+            "time": "2026-12-31T10:35:01+00:00",
+            "published-time": "2026-12-31T10:35:26+00:00"
         },
         {
             "name": "se7enxweb/bccie",
