@@ -6254,16 +6254,16 @@
         },
         {
             "name": "se7enxweb/admin-ui",
-            "version": "v5.0.11.1",
+            "version": "v5.0.11.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/admin-ui.git",
-                "reference": "c5fddb63cc6bf3b1130b6b7b338b17df21a46227"
+                "reference": "b545f88c622e7d753d3619a6c2989fa31b63d439"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/admin-ui/zipball/c5fddb63cc6bf3b1130b6b7b338b17df21a46227",
-                "reference": "c5fddb63cc6bf3b1130b6b7b338b17df21a46227",
+                "url": "https://api.github.com/repos/se7enxweb/admin-ui/zipball/b545f88c622e7d753d3619a6c2989fa31b63d439",
+                "reference": "b545f88c622e7d753d3619a6c2989fa31b63d439",
                 "shasum": ""
             },
             "require": {
@@ -6328,15 +6328,15 @@
             },
             "notification-url": "https://packagist.org/downloads/",
             "license": [
-                "(GPL-2.0-or-later or proprietary)"
+                "GPL-2.0-or-later"
             ],
             "description": "Ibexa Admin Ui",
             "support": {
                 "issues": "https://github.com/se7enxweb/admin-ui/issues",
-                "source": "https://github.com/se7enxweb/admin-ui/tree/v5.0.11.1"
+                "source": "https://github.com/se7enxweb/admin-ui/tree/v5.0.11.2"
             },
-            "time": "2026-12-19T15:29:38+00:00",
-            "published-time": "2026-12-19T15:43:47+00:00"
+            "time": "2026-12-30T21:36:29+00:00",
+            "published-time": "2026-12-31T10:34:29+00:00"
         },
         {
             "name": "se7enxweb/admin-ui-assets",
@@ -7132,16 +7132,16 @@
         },
         {
             "name": "se7enxweb/core-persistence",
-            "version": "v5.0.11.1",
+            "version": "v5.0.11.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/core-persistence.git",
-                "reference": "36a6cac34986152a9e2255dd7e691850f9e88c29"
+                "reference": "8d38eafafd15fab14e727801585f7b0e92121ab1"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/core-persistence/zipball/36a6cac34986152a9e2255dd7e691850f9e88c29",
-                "reference": "36a6cac34986152a9e2255dd7e691850f9e88c29",
+                "url": "https://api.github.com/repos/se7enxweb/core-persistence/zipball/8d38eafafd15fab14e727801585f7b0e92121ab1",
+                "reference": "8d38eafafd15fab14e727801585f7b0e92121ab1",
                 "shasum": ""
             },
             "require": {
@@ -7180,16 +7180,16 @@
             },
             "notification-url": "https://packagist.org/downloads/",
             "license": [
-                "(GPL-2.0-only or proprietary)"
+                "GPL-2.0-or-later"
             ],
             "keywords": [
                 "ibexa-dxp"
             ],
             "support": {
-                "source": "https://github.com/se7enxweb/core-persistence/tree/v5.0.11.1"
+                "source": "https://github.com/se7enxweb/core-persistence/tree/v5.0.11.2"
             },
-            "time": "2026-12-19T13:44:37+00:00",
-            "published-time": "2026-12-19T15:42:51+00:00"
+            "time": "2026-12-30T19:21:39+00:00",
+            "published-time": "2026-12-31T09:28:06+00:00"
         },
         {
             "name": "se7enxweb/core-search",
@@ -13853,16 +13853,16 @@
         },
         {
             "name": "se7enxweb/fieldtype-richtext",
-            "version": "v5.0.11.1",
+            "version": "v5.0.11.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/fieldtype-richtext.git",
-                "reference": "2527e90840be1603c8128890c5624e1ff0d7d1af"
+                "reference": "1e3a3f5fa414d23df6549035a7906a913ca5a756"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/fieldtype-richtext/zipball/2527e90840be1603c8128890c5624e1ff0d7d1af",
-                "reference": "2527e90840be1603c8128890c5624e1ff0d7d1af",
+                "url": "https://api.github.com/repos/se7enxweb/fieldtype-richtext/zipball/1e3a3f5fa414d23df6549035a7906a913ca5a756",
+                "reference": "1e3a3f5fa414d23df6549035a7906a913ca5a756",
                 "shasum": ""
             },
             "require": {
@@ -13926,10 +13926,10 @@
             ],
             "description": "Ibexa RichText Extension, including the RichText FieldType. Fork by se7enxweb with se7enxweb/admin-ui compatibility fixes.",
             "support": {
-                "source": "https://github.com/se7enxweb/fieldtype-richtext/tree/v5.0.11.1"
+                "source": "https://github.com/se7enxweb/fieldtype-richtext/tree/v5.0.11.2"
             },
-            "time": "2026-12-19T14:46:34+00:00",
-            "published-time": "2026-12-19T15:43:50+00:00"
+            "time": "2026-12-31T15:57:50+00:00",
+            "published-time": "2026-12-31T16:48:33+00:00"
         },
         {
             "name": "se7enxweb/git_manager",
@@ -14349,16 +14349,16 @@
         },
         {
             "name": "se7enxweb/i18n",
-            "version": "v5.0.11.1",
+            "version": "v5.0.11.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/i18n.git",
-                "reference": "d660c9e7aa1373cf670e2dd8c30742da26145a61"
+                "reference": "6978b59fcc4710e1c649565f1974707171cdba48"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/i18n/zipball/d660c9e7aa1373cf670e2dd8c30742da26145a61",
-                "reference": "d660c9e7aa1373cf670e2dd8c30742da26145a61",
+                "url": "https://api.github.com/repos/se7enxweb/i18n/zipball/6978b59fcc4710e1c649565f1974707171cdba48",
+                "reference": "6978b59fcc4710e1c649565f1974707171cdba48",
                 "shasum": ""
             },
             "require": {
@@ -14375,14 +14375,14 @@
             },
             "notification-url": "https://packagist.org/downloads/",
             "license": [
-                "(GPL-2.0-only or proprietary)"
+                "GPL-2.0-or-later"
             ],
             "description": "Ibexa translations",
             "support": {
-                "source": "https://github.com/se7enxweb/i18n/tree/v5.0.11.1"
+                "source": "https://github.com/se7enxweb/i18n/tree/v5.0.11.2"
             },
-            "time": "2026-12-19T10:09:13+00:00",
-            "published-time": "2026-12-19T15:43:06+00:00"
+            "time": "2026-12-31T01:08:43+00:00",
+            "published-time": "2026-12-31T01:36:19+00:00"
         },
         {
             "name": "se7enxweb/ibexa-fieldtype-enhanced-link",
@@ -15899,16 +15899,16 @@
         },
         {
             "name": "se7enxweb/richtext-datatype-bundle",
-            "version": "v5.0.1",
+            "version": "v5.0.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/se7enxweb/NetgenRichTextDataTypeBundle.git",
-                "reference": "999f55c1c9cce766fc3b24376d2ab494ed998801"
+                "reference": "61d1e2db235245966f752a4746ceea96305ec14c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/se7enxweb/NetgenRichTextDataTypeBundle/zipball/999f55c1c9cce766fc3b24376d2ab494ed998801",
-                "reference": "999f55c1c9cce766fc3b24376d2ab494ed998801",
+                "url": "https://api.github.com/repos/se7enxweb/NetgenRichTextDataTypeBundle/zipball/61d1e2db235245966f752a4746ceea96305ec14c",
+                "reference": "61d1e2db235245966f752a4746ceea96305ec14c",
                 "shasum": ""
             },
             "require": {
@@ -15949,7 +15949,7 @@
             "description": "Rich text datatype bundle: lets Exponential Legacy edit and publish content with the rich text (ezrichtext) field type of Exponential Platform 5.x",
             "support": {
                 "issues": "https://github.com/se7enxweb/NetgenRichTextDataTypeBundle/issues",
-                "source": "https://github.com/se7enxweb/NetgenRichTextDataTypeBundle/tree/v5.0.1"
+                "source": "https://github.com/se7enxweb/NetgenRichTextDataTypeBundle/tree/v5.0.2"
             },
             "funding": [
                 {
@@ -15977,8 +15977,8 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2026-10-24T07:08:14+00:00",
-            "published-time": "2026-10-24T20:39:21+00:00"
+            "time": "2026-12-31T15:58:22+00:00",
+            "published-time": "2026-12-31T16:48:44+00:00"
         },
         {
             "name": "se7enxweb/search",
