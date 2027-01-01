@@ -139,6 +139,35 @@ The detailed sections below expand each step.
 - `date.timezone` must be set in `php.ini` — see https://php.net/manual/en/timezones.php
 - `max_execution_time` ≥ 120 (recommended 300 for CLI operations)
 
+### OPcache
+
+PHP keeps compiled files in OPcache. With PHP's default values it is too small for the Platform and Exponential in one project: it fills up, and the files that no longer fit are compiled again for every request. Set in the `php.ini` of PHP-FPM:
+
+```ini
+opcache.memory_consumption=512
+opcache.interned_strings_buffer=64
+opcache.max_accelerated_files=20000
+```
+
+Then restart PHP-FPM. In our tests with PHP 8.5, the demo content and the pages of both administrations, a project used up to 315 MB, 49 MB of it for strings, and 13,500 keys.
+
+PHP-FPM takes this memory once for each main process, and all sites and pools of that process share it. With several such projects on one PHP-FPM, set higher values. The server needs that memory free.
+
+To see whether the values are enough, put this file into `public/`, for example as `opcache-status.php`, and open it after the site has been in use for a while. Anyone can read it while it is there, so move it out of `public/` right afterwards. It only works where the web server runs PHP files in `public/` other than `index.php`:
+
+```php
+<?php
+header('Content-Type: text/plain');
+print_r(opcache_get_status(false));
+```
+
+- `cache_full` is empty (false).
+- `free_memory` is above 0, under `memory_usage` and under `interned_strings_usage`.
+- `num_cached_keys` is below `max_cached_keys`.
+- `oom_restarts` and `hash_restarts` are 0.
+
+If one of them is not so, raise the value that belongs to it. The command line has an OPcache of its own, so `php -i` does not show the one of the web server.
+
 ### Web Server
 
 - **Apache 2.4** with `mod_rewrite`, `mod_deflate`, `mod_headers`, `mod_expires` enabled; run in `event` or `worker` mode with PHP-FPM _or_
