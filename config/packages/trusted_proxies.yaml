@@ -1,10 +1,11 @@
 # Proxies Symfony trusts, read from TRUSTED_PROXIES (set in .env / .env.local or the server environment).
 # Comma separated addresses or subnets, or REMOTE_ADDR to trust the connecting proxy (e.g. Varnish on Platform.sh).
 # Symfony's own default reads SYMFONY_TRUSTED_PROXIES, which this project does not set.
-# Symfony 5.4 accepts only a string here: the env() default below keeps it one when TRUSTED_PROXIES
-# is not set (an empty value trusts no proxy). The default:: processor would make it string|array.
+# Without TRUSTED_PROXIES the proxy on the same machine is trusted; an empty value (TRUSTED_PROXIES=) trusts none.
+# Symfony 5.4 accepts only a string here, so the default is an env() parameter: the default:: processor would
+# make it string|array.
 parameters:
-    env(TRUSTED_PROXIES): ''
+    env(TRUSTED_PROXIES): '127.0.0.1'
 
 framework:
     trusted_proxies: '%env(TRUSTED_PROXIES)%'

@@ -253,8 +253,8 @@ Symfony security, the HTTP cache) and the legacy kernel's `eZSys` (absolute URLs
 lockout, the audit log), which reads `$_SERVER` directly even inside a bridged request. (The legacy `CookieSecure`
 logic plays no part here: the bridge switches the legacy cookie settings off, [13.6](#136-sign-in-sessions-and-cookies).)
 
-**Symfony side, per line.** On every line from 3.x on the variable is `TRUSTED_PROXIES`, which each line's `.env`
-sets to `127.0.0.1`; since 5 October 2026 each branch has a framework configuration that reads it:
+**Symfony side, per line.** On every line from 3.x on the variable is `TRUSTED_PROXIES`. A new project
+trusts `127.0.0.1`; since 5 October 2026 each branch has a framework configuration that reads it:
 
 | Line | Where the list comes from | Headers trusted |
 |---|---|---|
