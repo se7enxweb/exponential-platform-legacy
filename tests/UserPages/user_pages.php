@@ -18,7 +18,8 @@ $check = static function (string $name, bool $passed, string $detail) use (&$fai
 // A page can answer with the status 200 and still show an error
 $errorText = '/\([45]\d\d [A-Z][A-Za-z ]+\)|(Fatal|Parse) error|Allowed memory size of/';
 
-foreach (['/user/forgotpassword', '/user/activate', '/user/register'] as $path) {
+$madeUp = '/user/activate/0123456789abcdef0123456789abcdef';
+foreach (['/user/forgotpassword', '/user/activate', $madeUp, '/user/register'] as $path) {
     $context = stream_context_create(['http' => ['ignore_errors' => true, 'follow_location' => 0, 'timeout' => 200]]);
     $page = file_get_contents($base . $path, false, $context);
     $headers = function_exists('http_get_last_response_headers') ? http_get_last_response_headers() : $http_response_header;
@@ -28,6 +29,14 @@ foreach (['/user/forgotpassword', '/user/activate', '/user/register'] as $path) 
         if (stripos($header, 'Location:') === 0) {
             $location = trim(substr($header, 9));
         }
+    }
+
+    if ($path === $madeUp) {
+        // A code that nobody got may be refused, but not with an error of the server
+        $isRight = $status >= 200 && $status < 500 && preg_match('/\(5\d\d [A-Z][A-Za-z ]+\)|(Fatal|Parse) error/', (string) $page) === 0;
+        $check('/user/activate/ with a made-up code', $isRight, "HTTP $status");
+
+        continue;
     }
 
     if ($path === '/user/register' && $status === 302) {
