@@ -19,6 +19,8 @@ jobs:
         # MySQL refuses statements MariaDB accepts, such as an index over a text column without a length.
         include:
           - { php: '8.2', db: mysql }
+          # The database set in app/config/parameters.yml, without a variable of the environment.
+          - { php: '8.3', db: sqlite-in-parameters }
     env:
       SYMFONY_ENV: prod
       SYMFONY_DEBUG: '0'
@@ -75,10 +77,19 @@ jobs:
         run: |
           { echo DATABASE_DRIVER=pdo_sqlite; echo DATABASE_CHARSET=utf8; echo INSTALL_TYPE=exponential-oss; } >> "$GITHUB_ENV"
 
+      - name: Use SQLite, set in app/config/parameters.yml
+        if: matrix.db == 'sqlite-in-parameters'
+        run: echo INSTALL_TYPE=exponential-oss >> "$GITHUB_ENV"
+
       - name: Composer install
         run: |
           echo "SYMFONY_SECRET=$(php -r 'echo bin2hex(random_bytes(16));')" >> "$GITHUB_ENV"
           cp app/config/parameters.yml.dist app/config/parameters.yml
+          if [ '${{ matrix.db }}' = sqlite-in-parameters ]; then
+            sed -i 's/^\( *env(DATABASE_DRIVER): *\).*/\1pdo_sqlite/' app/config/parameters.yml
+            grep -E '^ *env\(DATABASE_DRIVER\): *pdo_sqlite$' app/config/parameters.yml
+            test -z "${DATABASE_DRIVER:-}"
+          fi
           composer install --no-progress --no-scripts
           for p in se7enxweb/ezpublish-kernel se7enxweb/exponential se7enxweb/legacy-bridge se7enxweb/synergy se7enxweb/twig se7enxweb/ezplatform-admin-ui doctrine/dbal; do composer show "$p" | grep -E '^versions' | sed "s#^#$p #"; done
           test -f ezpublish_legacy/index.php
@@ -138,6 +149,10 @@ jobs:
           code=$(curl -s -o var/legacy_admin.html -w '%{http_code}' http://127.0.0.1:8080/legacy_admin/user/login)
           echo "legacy admin login: $code"; test "$code" = 200
           grep -qi 'password' var/legacy_admin.html
+
+      - name: The database is the SQLite file
+        if: startsWith(matrix.db, 'sqlite')
+        run: test -s var/data_prod.db
 
       - name: Languages of a separate Exponential installation, as the book says
         if: matrix.db == 'sqlite'
