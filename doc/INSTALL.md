@@ -705,10 +705,10 @@ framework:
     trusted_proxies: '127.0.0.1'
 ```
 
-Purge all cached content:
+Purge all pages from Varnish:
 
 ```bash
-php bin/console fos:httpcache:invalidate:path / --all
+php bin/console fos:httpcache:invalidate:tag ez-all
 ```
 
 ---
