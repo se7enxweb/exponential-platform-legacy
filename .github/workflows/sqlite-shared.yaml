@@ -62,9 +62,10 @@ jobs:
                   cat > ../exponential.sh <<'SH'
                   # exponential.sh <run>: Exponential creates and edits, then the platform edits the same content
                   php bin/console --siteaccess=legacy_admin ezpublish:legacy:script ../tests/sqlite/legacy_editing.php --run="$1" 2>&1 | tee ../exponential.txt
+                  php bin/console --siteaccess=legacy_admin ezpublish:legacy:script ../tests/sqlite/legacy_classes.php --run="$1" 2>&1 | tee ../classes.txt
                   php bin/console cache:pool:clear --all > /dev/null
                   sqlite3 var/data_dev.db "SELECT 'ids', (SELECT COUNT(*) FROM ibexa_content_field WHERE id IS NULL), (SELECT COUNT(*) FROM ibexa_content_type WHERE id IS NULL)"
-                  grep -q '^PASS' ../exponential.txt && php tests/sqlite/edit_content.php existing "$1"
+                  grep -q '^PASS' ../exponential.txt && grep -q '^PASS' ../classes.txt && php tests/sqlite/edit_content.php existing "$1"
                   SH
                   cat > ../install.sh <<'SH'
                   set -e
