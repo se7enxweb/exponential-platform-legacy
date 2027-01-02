@@ -209,7 +209,7 @@ php bin/console ezpublish:legacy:script bin/php/ezcache.php --clear-all
 symfony server:start
 # → https://127.0.0.1:8000                  (site / hybrid-kernel frontend)
 # → https://127.0.0.1:8000/admin/         (Platform v4 Admin UI — admin / publish)
-# → https://127.0.0.1:8000/ezpublish_legacy/ (Legacy Admin — admin / publish)
+# → https://127.0.0.1:8000/legacy_admin/  (Legacy Admin — admin / publish)
 ```
 
 > See [INSTALL.md](INSTALL.md) for the complete step-by-step guide with server configuration, Solr, Varnish, and production deployment.
@@ -276,7 +276,7 @@ symfony server:start
 - **Hybrid Kernel** — Exponential (Legacy) 6.x runs alongside Exponential Platform v4 OSS in a single application via LegacyBridge 4.x
 - **Exponential Platform Layouts 1.4+** — advanced layout-driven page building engine included in this LB release
 - **GraphQL API** — auto-generated schema per content model via `ezplatform:graphql:generate-schema`
-- **JWT Authentication** — REST API secured by RSA keypairs (`lexik/jwt-authentication-bundle`)
+- **JWT Authentication** — REST API tokens signed with `APP_SECRET` (`lexik/jwt-authentication-bundle`), no keypair to generate
 - **Platform v4 Admin UI** — React-powered editorial interface at `/admin/` alongside the classic Legacy Admin
 - **Exponential (Legacy) Admin** — the original, feature-complete administration interface for legacy content types, modules, and workflows
 - **Webpack Encore** — modern asset pipeline with HMR dev server and production minification
