@@ -13,6 +13,10 @@ on:
   pull_request:
   workflow_dispatch:
 
+env:
+    # A page can answer 200 and still show an error, for example when the memory runs out while it is sent.
+    ERROR_TEXT: '\([45][0-9][0-9] [A-Z][A-Za-z ]+\)|(Fatal|Parse) error|Allowed memory size of'
+
 jobs:
   new-project:
     name: composer create-project
@@ -181,7 +185,7 @@ jobs:
           kill "$server"
           echo "first page: HTTP $code, $(stat -c %s var/first.html) bytes"
           in_the_log 'first page' var/first.html
-          if [ "$code" != 200 ] || ! tail -c 300 var/first.html | grep -q '</html>'; then
+          if [ "$code" != 200 ] || ! tail -c 300 var/first.html | grep -q '</html>' || grep -qE "$ERROR_TEXT" var/first.html; then
               echo "::error::the first page after a server start is not complete"; head -c 1500 var/first.html; fail=1
           fi
           cp var/autoload_runtime.php vendor/autoload_runtime.php
@@ -196,22 +200,26 @@ jobs:
         run: |
           code=$(curl -s -o var/front.html -w '%{http_code}' http://127.0.0.1:8080/)
           echo "front end: $code"; test "$code" = 200
+          if grep -oE "$ERROR_TEXT" var/front.html; then echo "::error::the page shows an error"; exit 1; fi
 
       - name: Platform Admin UI login
         run: |
           code=$(curl -s -L -o var/admin.html -w '%{http_code}' http://127.0.0.1:8080/adminui/login)
           echo "Admin UI login: $code"; test "$code" = 200
+          if grep -oE "$ERROR_TEXT" var/admin.html; then echo "::error::the page shows an error"; exit 1; fi
           grep -qi 'password' var/admin.html
 
       - name: Exponential 6 (Legacy) front end
         run: |
           code=$(curl -s -o var/legacy_site.html -w '%{http_code}' http://127.0.0.1:8080/legacy_site/)
           echo "legacy front end: $code"; test "$code" = 200
+          if grep -oE "$ERROR_TEXT" var/legacy_site.html; then echo "::error::the page shows an error"; exit 1; fi
 
       - name: Exponential 6 (Legacy) admin login
         run: |
           code=$(curl -s -o var/legacy_admin.html -w '%{http_code}' http://127.0.0.1:8080/legacy_admin/user/login)
           echo "legacy admin login: $code"; test "$code" = 200
+          if grep -oE "$ERROR_TEXT" var/legacy_admin.html; then echo "::error::the page shows an error"; exit 1; fi
           grep -qi 'password' var/legacy_admin.html
 
       - name: Content written by one kernel is read by the other
