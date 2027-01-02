@@ -992,19 +992,8 @@ APP_ENV=prod             # or dev
 APP_SECRET=<random-32-char-hex-string>
 
 # Database — MySQL / MariaDB
-DATABASE_DRIVER=pdo_mysql
-DATABASE_HOST=127.0.0.1
-DATABASE_PORT=3306
-DATABASE_NAME=your_db_name
-DATABASE_USER=your_db_user
-DATABASE_PASSWORD=your_db_password
-DATABASE_CHARSET=utf8mb4
-DATABASE_COLLATION=utf8mb4_unicode_520_ci
-DATABASE_VERSION=mariadb-10.6.0    # e.g. mariadb-10.6.0, or 8.0 for MySQL
-
-# DATABASE_URL is derived automatically from the vars above.
-# You may also set it directly as a full DSN:
-# DATABASE_URL="mysql://user:pass@127.0.0.1:3306/dbname?serverVersion=8.0&charset=utf8mb4"
+# serverVersion: the version of your server, for example mariadb-10.11.0, or 8.0.32 for MySQL
+DATABASE_URL="mysql://your_db_user:your_db_password@127.0.0.1:3306/your_db_name?serverVersion=mariadb-10.11.0&charset=utf8mb4"
 
 # JWT (REST API authentication)
 JWT_SECRET_KEY=%kernel.project_dir%/config/jwt/private.pem
@@ -1015,14 +1004,7 @@ JWT_PASSPHRASE=<random-64-char-hex-string>
 ### PostgreSQL (alternative to MySQL)
 
 ```bash
-DATABASE_DRIVER=pdo_pgsql
-DATABASE_HOST=127.0.0.1
-DATABASE_PORT=5432
-DATABASE_NAME=your_db_name
-DATABASE_USER=your_db_user
-DATABASE_PASSWORD=your_db_password
-DATABASE_CHARSET=utf8
-DATABASE_VERSION=16
+DATABASE_URL="postgresql://your_db_user:your_db_password@127.0.0.1:5432/your_db_name?serverVersion=16&charset=utf8"
 ```
 
 ### SQLite (zero-config alternative — dev / testing)
@@ -1042,7 +1024,7 @@ MESSENGER_TRANSPORT_DSN=sync://
 **Notes:**
 
 - The DB file path above evaluates to e.g. `var/data_dev.db` or `var/data_prod.db`.
-- Do not set `DATABASE_DRIVER`, `DATABASE_HOST`, `DATABASE_PORT`, etc. when using the `DATABASE_URL` DSN form — they are only used when the URL is constructed from parts.
+- Do not set `DATABASE_DRIVER`, `DATABASE_HOST`, `DATABASE_PORT`, etc.: the project does not read them.
 - The `pdo_sqlite` and `sqlite3` PHP extensions must be enabled. Verify: `php -m | grep -i sqlite`
 - After install, make the DB file writable by the web server:
   ```bash
@@ -1174,7 +1156,7 @@ DATABASE_URL="sqlite:///%kernel.project_dir%/var/data_%kernel.environment%.db"
 MESSENGER_TRANSPORT_DSN=sync://
 ```
 
-Remove or comment out any `DATABASE_DRIVER`, `DATABASE_HOST`, `DATABASE_PORT`, `DATABASE_NAME`, `DATABASE_USER`, `DATABASE_PASSWORD` lines — they are not used when a full DSN is provided.
+Remove or comment out any `DATABASE_DRIVER`, `DATABASE_HOST`, `DATABASE_PORT`, `DATABASE_NAME`, `DATABASE_USER`, `DATABASE_PASSWORD` lines — the project does not read them.
 
 #### Step 3 — Run the install command
 
@@ -2199,6 +2181,9 @@ pip install sqlite3-to-mysql
 
 Use the [mysql2sqlite](https://github.com/dumblob/mysql2sqlite) shell script:
 
+`$DATABASE_HOST`, `$DATABASE_NAME`, `$DATABASE_USER` and `$DATABASE_PASSWORD` in the commands of this guide stand for the
+values of your own database. Put them in, or set the variables in your shell first.
+
 ```bash
 # 1. Get the script
 curl -LO https://raw.githubusercontent.com/dumblob/mysql2sqlite/master/mysql2sqlite
@@ -2266,16 +2251,9 @@ sqlite3mysql \
 #### After migrating — update .env.local
 
 ```bash
-DATABASE_DRIVER=pdo_mysql
-DATABASE_HOST=127.0.0.1
-DATABASE_PORT=3306
-DATABASE_NAME=your_db_name
-DATABASE_USER=your_db_user
-DATABASE_PASSWORD=your_db_password
-DATABASE_CHARSET=utf8mb4
-DATABASE_COLLATION=utf8mb4_unicode_520_ci
-DATABASE_VERSION=mariadb-10.6.0   # or MySQL version e.g. 8.0
-# Remove or comment out DATABASE_URL and MESSENGER_TRANSPORT_DSN=sync://
+# serverVersion: the version of your server, for example mariadb-10.11.0, or 8.0.32 for MySQL
+DATABASE_URL="mysql://your_db_user:your_db_password@127.0.0.1:3306/your_db_name?serverVersion=mariadb-10.11.0&charset=utf8mb4"
+# Remove the DATABASE_URL line of SQLite and MESSENGER_TRANSPORT_DSN=sync://
 ```
 
 ---
@@ -2303,14 +2281,7 @@ pgloader /tmp/sqlite_to_pg.load
 #### After migrating — update .env.local
 
 ```bash
-DATABASE_DRIVER=pdo_pgsql
-DATABASE_HOST=127.0.0.1
-DATABASE_PORT=5432
-DATABASE_NAME=exponential
-DATABASE_USER=pg_user
-DATABASE_PASSWORD=pg_pass
-DATABASE_CHARSET=utf8
-DATABASE_VERSION=16
+DATABASE_URL="postgresql://pg_user:pg_pass@127.0.0.1:5432/exponential?serverVersion=16&charset=utf8"
 # Remove DATABASE_URL=sqlite:// and MESSENGER_TRANSPORT_DSN=sync://
 ```
 
@@ -2351,14 +2322,7 @@ pgloader /tmp/mysql_to_pg.load
 #### After migrating — update .env.local
 
 ```bash
-DATABASE_DRIVER=pdo_pgsql
-DATABASE_HOST=127.0.0.1
-DATABASE_PORT=5432
-DATABASE_NAME=exponential
-DATABASE_USER=pg_user
-DATABASE_PASSWORD=pg_pass
-DATABASE_CHARSET=utf8
-DATABASE_VERSION=16
+DATABASE_URL="postgresql://pg_user:pg_pass@127.0.0.1:5432/exponential?serverVersion=16&charset=utf8"
 ```
 
 ---
@@ -2413,15 +2377,8 @@ done
 #### After migrating — update .env.local
 
 ```bash
-DATABASE_DRIVER=pdo_mysql
-DATABASE_HOST=127.0.0.1
-DATABASE_PORT=3306
-DATABASE_NAME=target_db
-DATABASE_USER=db_user
-DATABASE_PASSWORD=db_pass
-DATABASE_CHARSET=utf8mb4
-DATABASE_COLLATION=utf8mb4_unicode_520_ci
-DATABASE_VERSION=mariadb-10.6.0
+# serverVersion: the version of your server, for example mariadb-10.11.0, or 8.0.32 for MySQL
+DATABASE_URL="mysql://db_user:db_pass@127.0.0.1:3306/target_db?serverVersion=mariadb-10.11.0&charset=utf8mb4"
 ```
 
 ---
