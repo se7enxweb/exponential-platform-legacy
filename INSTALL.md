@@ -771,10 +771,10 @@ To clear only the legacy template/INI cache manually:
 rm -rf ezpublish_legacy/var/site/cache/
 ```
 
-To clear only cached HTTP pages (if using the legacy `ezplatform:content:clear-cache` or Varnish):
+Only behind Varnish, purge its pages:
 
 ```bash
-php bin/console fos:httpcache:invalidate:path / --all
+php bin/console fos:httpcache:invalidate:tag ez-all
 ```
 
 ---
@@ -1592,10 +1592,15 @@ php bin/console cache:pool:clear cache.redis
 php bin/console cache:pool:clear cache.tagaware.filesystem
 ```
 
-### Purge HTTP cache
+### Empty the HTTP cache
+
+`cache:clear` also empties the HTTP cache built into Exponential Platform, if your `public/index.php` uses it. The one in
+this project does not.
+
+Only behind Varnish, purge with these commands:
 
 ```bash
-php bin/console fos:httpcache:invalidate:path / --all
+php bin/console fos:httpcache:invalidate:tag ez-all
 php bin/console fos:httpcache:invalidate:tag <tag>
 ```
 
@@ -1906,7 +1911,7 @@ php bin/console cache:clear
 3. Clear cache after any VCL change:
    ```bash
    php bin/console cache:clear
-   php bin/console fos:httpcache:invalidate:path / --all
+   php bin/console fos:httpcache:invalidate:tag ez-all
    ```
 
 ---
@@ -2897,8 +2902,9 @@ php bin/console ibexa:graphql:generate-schema              # regenerate GraphQL 
 # curl "http://localhost:8983/solr/admin/cores?action=CREATE&name=default&configSet=exponential"
 
 # ── HTTP Cache ─────────────────────────────────────────────────────────────
-php bin/console fos:httpcache:invalidate:path / --all      # purge all HTTP cache paths
-php bin/console fos:httpcache:invalidate:tag <tag>         # purge by cache tag
+php bin/console cache:clear                                # clear the Symfony caches and the built-in HTTP cache
+php bin/console fos:httpcache:invalidate:tag ez-all        # only behind Varnish: purge all pages
+php bin/console fos:httpcache:invalidate:tag <tag>         # only behind Varnish: purge by cache tag
 
 # ── Admin UI JS Translations ───────────────────────────────────────────────
 php bin/console bazinga:js-translation:dump public/assets --merge-domains
