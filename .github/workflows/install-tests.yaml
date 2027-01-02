@@ -246,6 +246,13 @@ jobs:
                   check 'Legacy admin login' /legacy_admin/user/login legacy-admin-login.html 'password'
                   exit $fail
 
+            - name: Pages for registration, activation and a forgotten password
+              working-directory: project
+              run: |
+                  php bin/console lint:twig templates
+                  php bin/console lint:yaml config/packages/netgen_site_user.yaml translations
+                  php tests/UserPages/user_pages.php http://127.0.0.1:8000
+
             - name: Install Chromium
               working-directory: .gh-workflows/actions/exponential-browser-tests
               run: |
