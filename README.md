@@ -177,18 +177,16 @@ Exponential Platform Legacy is database, platform and browser independent. Becau
 composer create-project se7enxweb/exponential-platform-legacy:3.x-dev exponential_website
 cd exponential_website
 
-# 2. Configure environment
-cp .env .env.local
-# Set APP_SECRET and APP_ENV, and the DATABASE_URL of your database:
-# MySQL/MariaDB: DATABASE_URL="mysql://user:password@127.0.0.1:3306/exponential?serverVersion=mariadb-10.11.0&charset=utf8mb4"
+# 2. Configure environment. The .env of the project names a MySQL/MariaDB database as an example. This writes a
+#    .env.local for SQLite, which needs no database server: it switches the sqlite line of DATABASE_URL on and the
+#    mysql line off.
+sed -e 's|^# DATABASE_URL="sqlite:|DATABASE_URL="sqlite:|' -e 's|^DATABASE_URL="mysql:|# DATABASE_URL="mysql:|' .env > .env.local
+# For MySQL, MariaDB or PostgreSQL, run "cp .env .env.local" instead, set your own DATABASE_URL in it, and create the
+# database, for example:
+#   mysql -u root -p -e "CREATE DATABASE exponential CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci;"
+# In both cases set your own APP_SECRET in .env.local, for example the output of: openssl rand -hex 32
 
-# 3. Create database and import demo data
-
-# Option A — SQLite (zero config, dev/testing only — no server needed):
-DATABASE_URL="sqlite:///%kernel.project_dir%/var/data_dev.db" php bin/console exponential:install exponential-oss
-
-# Option B — MySQL / MariaDB:
-mysql -u root -p -e "CREATE DATABASE exponential CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci;"
+# 3. Create the tables and import the demo data (makes the file of the database for SQLite)
 php bin/console exponential:install exponential-oss
 
 # 4. Generate JWT keypair (required for REST API)
