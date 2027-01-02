@@ -30,6 +30,14 @@ class Kernel extends BaseKernel
         'Netgen\\Bundle\\ContentBrowserUIBundle\\',
     ];
 
+    public function __construct(string $environment, bool $debug)
+    {
+        parent::__construct($environment, $debug);
+
+        // Messages of PHP go to its log, not into the page.
+        \ini_set('display_errors', '0');
+    }
+
     public function registerBundles(): iterable
     {
         $contents = require $this->getBundlesPath();

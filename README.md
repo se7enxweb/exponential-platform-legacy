@@ -316,6 +316,8 @@ For a complete walkthrough of Legacy Bridge installation, configuration, URL rou
 
 ## Quick Start
 
+Set `memory_limit = 2G` in the `php.ini` of the command line first (`php --ini` names the file).
+
 ```bash
 # 1. Create project from the DXP skeleton (includes Legacy Bridge by default)
 # (always give the version: the tag v5.0.3 holds the 2.5 line; ~5.0.3.2 is the 5.x line, 5.x-dev its branch head)

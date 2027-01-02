@@ -148,7 +148,8 @@ The detailed sections below expand each step.
   effect as soon as the packages are installed. A project with Exponential Platform Layouts no longer installs on PHP 8.3.
 - Required extensions: `gd` or `imagick`, `curl`, `json`, `pdo_mysql` or `pdo_pgsql` or `pdo_sqlite`, `xsl`, `xml`, `intl`, `mbstring`, `opcache`, `ctype`, `iconv`, `sockets`
 - For SQLite: `pdo_sqlite` + `sqlite3` PHP extensions (usually bundled with PHP; verify with `php -m | grep -i sqlite`)
-- `memory_limit` ≥ 256M (512M recommended) — set in `php.ini` or `.htaccess`; restart the web server after changes
+- `memory_limit = 2G` in the `php.ini` of the command line: with 128M, Composer stops for lack of memory. `php --ini` names the file
+- `memory_limit` ≥ 256M (512M recommended) for the web server — set in `php.ini` or `.htaccess`; restart the web server after changes
 - `date.timezone` must be set in `php.ini` — see https://php.net/manual/en/timezones.php
 - `max_execution_time` ≥ 120 (recommended 300 for CLI operations)
 
