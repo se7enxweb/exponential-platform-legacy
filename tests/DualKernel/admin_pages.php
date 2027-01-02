@@ -1,7 +1,8 @@
 <?php
 
 /**
- * Signs in to the administration of the Platform and opens the given pages. Every one has to answer with the status 200.
+ * Signs in to the administration of the Platform and opens the given pages. Every one has to answer with the status 200
+ * and without the text of an error.
  *
  *   php tests/DualKernel/admin_pages.php <base URL> <path of the administration> <page>...
  *   php tests/DualKernel/admin_pages.php http://127.0.0.1:8080 /admin /dashboard /nglayouts/admin/layouts/list
@@ -52,9 +53,10 @@ echo "PASS administration: sign-in\n";
 
 $failures = 0;
 foreach (array_slice($argv, 3) as $page) {
-    [$status, , $hasForm] = $open($admin . $page);
-    $isRight = $status === 200 && !$hasForm;
-    echo $isRight ? 'PASS' : 'FAIL', " administration: $page (HTTP $status", $hasForm ? ', sign-in form' : '', ")\n";
+    [$status, $html, $hasForm] = $open($admin . $page);
+    $error = preg_match('/\([45]\d\d [A-Z][A-Za-z ]+\)|(?:Fatal|Parse) error|Allowed memory size of/', $html, $found) ? $found[0] : '';
+    $isRight = $status === 200 && !$hasForm && $error === '';
+    echo $isRight ? 'PASS' : 'FAIL', " administration: $page (HTTP $status", $hasForm ? ', sign-in form' : '', $error === '' ? '' : ", $error", ")\n";
     $failures += $isRight ? 0 : 1;
 }
 exit($failures === 0 ? 0 : 1);

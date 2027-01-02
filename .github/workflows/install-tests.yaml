@@ -25,8 +25,55 @@ concurrency:
 env:
     COMPOSER_NO_INTERACTION: 1
     COMPOSER_MEMORY_LIMIT: -1
+    # A page can answer with the status 200 and still show an error
+    ERROR_TEXT: '\([45][0-9][0-9] [A-Z][A-Za-z ]+\)|(Fatal|Parse) error|Allowed memory size of'
 
 jobs:
+    quick-start:
+        # Exactly the steps of the README, in the environment that .env sets, with SQLite
+        name: README steps, PHP ${{ matrix.php }}
+        runs-on: ubuntu-latest
+        timeout-minutes: 60
+        strategy:
+            fail-fast: false
+            matrix:
+                php: ['8.3', '8.4', '8.5']
+        steps:
+            - uses: actions/checkout@v4
+
+            - name: Setup PHP
+              uses: shivammathur/setup-php@v2
+              with:
+                  php-version: ${{ matrix.php }}
+                  coverage: none
+                  extensions: gd, curl, intl, xsl, xml, mbstring, ctype, iconv, zip, sodium, pdo_sqlite, sqlite3
+                  # The memory limit of the README. setup-php switches JIT on, PHP's own default since 8.4 is off.
+                  ini-values: memory_limit=2G, date.timezone=UTC, opcache.jit=disable
+                  tools: composer:v2
+
+            - name: The security check of Composer stays on
+              run: |
+                  # setup-php switches it off
+                  echo COMPOSER_NO_AUDIT=0 >> "$GITHUB_ENV"
+
+            - name: composer.json is valid and composer.lock fits it
+              run: composer validate --no-check-all --no-check-publish
+
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: '24'
+
+            - name: Composer authentication
+              run: composer config -g github-oauth.github.com "${{ github.token }}"
+
+            - name: The steps of the README
+              run: tests/QuickStart/run.sh "$RUNNER_TEMP/quick-start"
+
+            - name: The first page after a server start is complete
+              if: matrix.php == '8.4'
+              working-directory: ${{ runner.temp }}/quick-start/exponential_website
+              run: bash "$GITHUB_WORKSPACE/tests/QuickStart/first-page.sh"
+
     install:
         name: PHP ${{ matrix.php }}, ${{ matrix.database }}
         runs-on: ubuntu-latest
@@ -246,12 +293,14 @@ jobs:
               run: |
                   code=$(curl -s -o var/front.html -w '%{http_code}' http://127.0.0.1:8080/)
                   echo "front end: HTTP $code"; test "$code" = 200
+                  ! grep -E "$ERROR_TEXT" var/front.html || exit 1
 
             - name: Platform admin login
               working-directory: project
               run: |
                   code=$(curl -s -L -o var/admin.html -w '%{http_code}' http://127.0.0.1:8080/admin/login)
                   echo "Platform admin login: HTTP $code"; test "$code" = 200
+                  ! grep -E "$ERROR_TEXT" var/admin.html || exit 1
                   grep -q 'name="_username"' var/admin.html
 
             - name: Pages of the Platform administration
@@ -263,6 +312,13 @@ jobs:
                   fi
                   php tests/DualKernel/admin_pages.php http://127.0.0.1:8080 /admin $pages
 
+            - name: Pages for registration, activation and a forgotten password
+              working-directory: project
+              run: |
+                  php bin/console lint:twig templates
+                  php bin/console lint:yaml config/packages/netgen_site_user.yaml translations
+                  php tests/UserPages/user_pages.php http://127.0.0.1:8080
+
             - name: An image is stored and delivered
               working-directory: project
               run: php tests/DualKernel/storage.php upload http://127.0.0.1:8080
@@ -272,12 +328,14 @@ jobs:
               run: |
                   code=$(curl -s -o var/legacy_site.html -w '%{http_code}' http://127.0.0.1:8080/legacy_site/)
                   echo "legacy front end: HTTP $code"; test "$code" = 200
+                  ! grep -E "$ERROR_TEXT" var/legacy_site.html || exit 1
 
             - name: Exponential 6 (Legacy) admin login
               working-directory: project
               run: |
                   code=$(curl -s -o var/legacy_admin.html -w '%{http_code}' http://127.0.0.1:8080/legacy_admin/user/login)
                   echo "legacy admin login: HTTP $code"; test "$code" = 200
+                  ! grep -E "$ERROR_TEXT" var/legacy_admin.html || exit 1
                   grep -qi 'password' var/legacy_admin.html
 
             - name: A new user of the Platform signs in to the Exponential 6 (Legacy) administration
@@ -336,8 +394,10 @@ jobs:
                       code=$(curl -s -L -D var/prod-headers.txt -o var/prod.html -w '%{http_code}' "http://127.0.0.1:8081$path") || true
                       echo "production $path: HTTP $code"
                       if [ "$code" != 200 ]; then fail=1; head -c 800 var/prod.html; tail -n 30 var/server-prod.log | cut -c1-1500; fi
+                      if grep -oE "$ERROR_TEXT" var/prod.html; then echo "$path shows an error"; fail=1; fi
                       if grep -qi '^x-debug-token' var/prod-headers.txt; then echo "$path was answered in development mode"; fail=1; fi
                   done
+                  php tests/UserPages/user_pages.php http://127.0.0.1:8081 || fail=1
                   exit $fail
 
             - name: Content embedded in rich text appears on the page, in production

@@ -27,7 +27,7 @@
         "symfony/flex": "^2",
         "symfony/notifier": "7.4.*",
         "symfony/runtime": "^7.3",
-        "se7enxweb/exponential-platform-custom-tags-bundle": "^5.0@dev"
+        "se7enxweb/exponential-platform-custom-tags-bundle": "^5.0.1"
     },
     "suggest": {
         "netgen/layouts-ibexa": "Exponential Platform Layouts for the Platform v5 stack (^2.0). Needs PHP 8.4 or later; see INSTALL.md.",
