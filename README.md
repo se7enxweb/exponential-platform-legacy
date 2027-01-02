@@ -547,7 +547,8 @@ php bin/console ibexa:cron:run                                # run the Platform
 php bin/console ibexa:graphql:generate-schema                 # regenerate GraphQL schema from content model
 # Solr: no console command in v5 — provision cores via Solr Admin HTTP API
 php bin/console bazinga:js-translation:dump public/assets --merge-domains   # JS i18n
-php bin/console fos:httpcache:invalidate:path / --all         # purge HTTP cache paths
+php bin/console cache:clear                                   # clear the Symfony caches and the built-in HTTP cache
+php bin/console fos:httpcache:invalidate:tag ez-all           # only behind Varnish: purge all pages
 php bin/console lexik:jwt:generate-keypair                    # generate RSA keypair for REST API auth
 ```
 
