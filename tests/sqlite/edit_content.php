@@ -118,11 +118,11 @@ $expect = static function (bool $condition, string $message): void {
 
 if (($argv[1] ?? '') === 'existing') {
     $run = $argv[2];
-    $repository->sudo(static function ($repository) use ($step, $expect, $run): void {
+    $repository->sudo(static function ($repository) use ($step, $expect, $fetch, $run): void {
         $contents = $repository->getContentService();
         $types = $repository->getContentTypeService();
         $found = 0;
-        foreach (["legacy_$run" => 'title', 'folder' => 'name', 'ng_folder' => 'title'] as $identifier => $field) {
+        foreach (["legacy_$run" => 'title', 'folder' => 'name', 'ng_folder' => 'title', 'ng_article' => 'title'] as $identifier => $field) {
             try {
                 $id = $contents->loadContentInfoByRemoteId("legacy-$run-$identifier")->id;
             } catch (Throwable $e) {
@@ -154,6 +154,25 @@ if (($argv[1] ?? '') === 'existing') {
         }
         $step('content of Exponential found', static function () use ($expect, $found): void {
             $expect($found >= 2, "$found objects");
+        });
+        $step('content types of Exponential: stored again, copied and removed', static function () use ($types, $expect, $fetch, $run): void {
+            $type = $types->loadContentTypeByIdentifier("legacy_$run");
+            $copy = $types->loadContentTypeByIdentifier("legacy_copy_$run");
+            $ids = [];
+            foreach ([$type, $copy] as $one) {
+                $expect($one->status === 0, "{$one->identifier}: status {$one->status}");
+                $fields = [];
+                foreach ($one->getFieldDefinitions() as $field) {
+                    $fields[] = $field->identifier . ($field->isThumbnail ? '*' : '');
+                    $ids[] = $field->id;
+                }
+                $expect($fields === ['title*', 'note'], "{$one->identifier}: " . implode(', ', $fields));
+            }
+            $expect(count(array_unique($ids)) === 4, 'fields of both: ' . implode(', ', $ids));
+            $left = $fetch("SELECT id, identifier FROM ibexa_content_type WHERE identifier = 'legacy_removed_$run'");
+            $expect($left === [], 'removed, but there: ' . json_encode($left));
+            $lost = $fetch('SELECT DISTINCT content_type_id FROM ibexa_content_type_field_definition WHERE content_type_id NOT IN (SELECT id FROM ibexa_content_type)');
+            $expect($lost === [], 'fields without a type: ' . json_encode($lost));
         });
         $step('content type of Exponential: a new field, and its content edited', static function () use ($types, $contents, $expect, $run): void {
             $type = $types->loadContentTypeByIdentifier("legacy_$run");

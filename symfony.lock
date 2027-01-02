@@ -515,6 +515,9 @@
     "se7enxweb/enhanced-selection-bundle": {
         "version": "7.0.0"
     },
+    "se7enxweb/exponential-platform-custom-tags-bundle": {
+        "version": "v6.0.0"
+    },
     "se7enxweb/exponential-platform-dxp": {
         "version": "1.4",
         "recipe": {

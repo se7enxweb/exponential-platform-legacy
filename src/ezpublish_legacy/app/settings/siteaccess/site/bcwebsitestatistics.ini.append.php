@@ -3,7 +3,8 @@
 [BCWebsiteStatisticsSettings]
 OrderSubmit=enabled
 PageSubmit=enabled
-Urchin=G-J1E20JGWNXX
+# Your Google measurement ID. While it is empty, the pages load no statistics script.
+Urchin=
 HostName=disabled
 ShopName=eZPublish
 Script=http://www.google-analytics.com/urchin.js
