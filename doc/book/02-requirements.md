@@ -176,7 +176,8 @@ Composer 2 is required by every line. Install it as [getcomposer.org](https://ge
 verify the installer's checksum as shown there, and keep it current with `composer self-update`. The project needs
 access to [Packagist](https://packagist.org) and GitHub during the install. A complete install downloads several
 hundred megabytes; set `COMPOSER_MEMORY_LIMIT=-1` (or `2G`, as the 2.5 line's `.env` does) if Composer runs out of
-memory.
+memory. On the 6.x line, set `memory_limit = 2G` in the `php.ini` of the command line instead
+([how](../../INSTALL.md#memory-for-composer-and-the-console)).
 
 ## 2.7 Node.js and Yarn
 

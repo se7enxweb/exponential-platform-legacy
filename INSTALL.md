@@ -135,9 +135,34 @@ The detailed sections below expand each step.
   effect as soon as the packages are installed.
 - Required extensions: `gd` or `imagick`, `curl`, `json`, `pdo_mysql` or `pdo_pgsql` or `pdo_sqlite`, `xsl`, `xml`, `intl`, `mbstring`, `opcache`, `ctype`, `iconv`, `sockets`
 - For SQLite: `pdo_sqlite` + `sqlite3` PHP extensions (usually bundled with PHP; verify with `php -m | grep -i sqlite`)
-- `memory_limit` ≥ 256M (512M recommended) — set in `php.ini` or `.htaccess`; restart the web server after changes
+- `memory_limit`: 2G (or `-1`) on the command line, see [Memory for Composer and the console](#memory-for-composer-and-the-console); at least 256M, better 512M, for the web server — restart it after changes
 - `date.timezone` must be set in `php.ini` — see https://php.net/manual/en/timezones.php
 - `max_execution_time` ≥ 120 (recommended 300 for CLI operations)
+
+### Memory for Composer and the console
+
+Set this before you create the project. Otherwise Composer can stop while it builds the cache, and the project stays
+incomplete. PHP uses a `php.ini` of its own on the command line in many installations. This names the file:
+
+```bash
+php --ini
+```
+
+Look at "Loaded Configuration File". PHP 8.5 prints the path in quotation marks; leave them out when you open the file.
+Set there:
+
+```ini
+memory_limit = 2G
+```
+
+`-1`, for no limit, works too. The web server does not need this value.
+
+`COMPOSER_MEMORY_LIMIT=-1` is not enough on this line: it does not reach the console commands that Composer starts.
+
+**Did `composer create-project` already stop for lack of memory?** Set the value, go to the folder of the project and run
+`composer install`. It runs the missing steps.
+
+Deutsch: [doc/ger-de/memory-for-composer.md](doc/ger-de/memory-for-composer.md)
 
 ### OPcache
 

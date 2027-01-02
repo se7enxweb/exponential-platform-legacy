@@ -74,7 +74,8 @@ The PHP ranges are the versions each line is tested on in CI. Upgrading from one
 
 - **PHP 8.4 to 8.7** with `ctype`, `curl`, `dom`, `fileinfo`, `gd` (or `imagick`), `iconv`, `intl`, `json`,
   `mbstring`, `opcache`, `sockets`, `pdo` with the driver of your database (`pdo_mysql`, `pdo_pgsql`, or `pdo_sqlite` and
-  `sqlite3`), `xml`, `xsl` and `zip`; `date.timezone` set; `memory_limit` of 512M or more for Composer.
+  `sqlite3`), `xml`, `xsl` and `zip`; `date.timezone` set; `memory_limit = 2G` for the command line
+  ([why and where](INSTALL.md#memory-for-composer-and-the-console)).
 - **Composer 2**.
 - **Node.js 24** and **Yarn 1.22** (through corepack) for the front end and Admin UI assets.
 - A database: **MariaDB 10.6+ / MySQL 8.0+**, **PostgreSQL 14+**, or **SQLite 3.35+**.
