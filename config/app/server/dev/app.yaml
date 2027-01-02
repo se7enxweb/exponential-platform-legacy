@@ -15,9 +15,8 @@ parameters:
     ngsite.default.locations.ng_component_logos.id: 420
     ngsite.default.locations.ng_component_lead.id: 470
 
-    collected_info_sender: info@netgen.io
-    collected_info_recipient: test@netgen.io
+    collected_info_sender: you@example.com
+    collected_info_recipient: you@example.com
 
-    # This is Netgen Stack Demo GTM code: GTM-WMG2VT2
-    # Replace it with project specific GTM code before going live
-    ngsite.default.site_settings.google_tag_manager_code: 'GTM-WMG2VT2'
+    # Your Google Tag Manager container ID. Empty: the pages load no tag.
+    ngsite.default.site_settings.google_tag_manager_code: ''
