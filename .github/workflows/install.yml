@@ -33,6 +33,10 @@ jobs:
           coverage: none
           tools: composer
 
+      - name: composer.json is valid and composer.lock fits it
+        working-directory: template
+        run: composer validate --no-check-all --no-check-publish
+
       # Flex removes the first "name" line of composer.json from a new project. It has to be the name of this
       # template; without that line a user's project loses the name of the first author, and Composer refuses the
       # file. Here the path repository already stops when the line is missing.
