@@ -377,7 +377,8 @@ php bin/console ezplatform:cron:run                     # run the Platform v3 cr
 php bin/console ezplatform:graphql:generate-schema      # regenerate GraphQL schema (not yet migrated)
 php bin/console ezplatform:solr:create-core --cores=default   # set up Solr core (not yet migrated)
 php bin/console bazinga:js-translation:dump public/assets --merge-domains   # JS i18n
-php bin/console fos:httpcache:invalidate:path / --all   # purge HTTP cache paths
+php bin/console cache:clear                             # clear the Symfony caches and the built-in HTTP cache
+php bin/console fos:httpcache:invalidate:tag ez-all     # only behind Varnish: purge all pages
 php bin/console lexik:jwt:generate-keypair              # generate RSA keypair for REST API auth
 ```
 
