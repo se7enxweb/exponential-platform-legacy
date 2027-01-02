@@ -65,6 +65,10 @@ jobs:
                   ini-values: memory_limit=-1, date.timezone=UTC
                   tools: composer:v2
 
+            # setup-php switches off the security check of Composer
+            - name: Keep the security check of Composer on
+              run: echo COMPOSER_NO_AUDIT=0 >> "$GITHUB_ENV"
+
             - name: composer.json is valid
               working-directory: package
               run: composer validate --no-check-all --no-check-publish
