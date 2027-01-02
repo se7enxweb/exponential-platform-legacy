@@ -384,32 +384,14 @@ APP_ENV=prod            # or dev
 APP_SECRET=<random-32-char-string>
 
 # Database — individual vars (MySQL/MariaDB example)
-DATABASE_DRIVER=pdo_mysql
-DATABASE_HOST=127.0.0.1
-DATABASE_PORT=3306
-DATABASE_NAME=your_db_name
-DATABASE_USER=your_db_user
-DATABASE_PASSWORD=your_db_password
-DATABASE_CHARSET=utf8mb4
-DATABASE_COLLATION=utf8mb4_unicode_520_ci
-DATABASE_VERSION=mariadb-10.x   # e.g. mariadb-10.6.0, or 8.0 for MySQL
-
-# You may also set it directly as a DSN if preferred:
-# DATABASE_URL="mysql://your_db_user:your_db_password@127.0.0.1:3306/your_db_name?serverVersion=8.0&charset=utf8mb4"
+# serverVersion: the version of your server, for example mariadb-10.11.0, or 8.0.32 for MySQL
+DATABASE_URL="mysql://your_db_user:your_db_password@127.0.0.1:3306/your_db_name?serverVersion=mariadb-10.11.0&charset=utf8mb4"
 ```
 
 ### PostgreSQL alternative to MySQL
 
 ```dotenv
-DATABASE_DRIVER=pdo_pgsql
-DATABASE_HOST=127.0.0.1
-DATABASE_PORT=5432
-DATABASE_NAME=your_db_name
-DATABASE_USER=your_db_user
-DATABASE_PASSWORD=your_db_password
-DATABASE_CHARSET=utf8
-DATABASE_VERSION=16
-# DATABASE_URL="pgsql://your_db_user:your_db_password@127.0.0.1:5432/your_db_name?serverVersion=16"
+DATABASE_URL="postgresql://your_db_user:your_db_password@127.0.0.1:5432/your_db_name?serverVersion=16&charset=utf8"
 ```
 
 ### SQLite (zero-config — dev / testing)
@@ -430,8 +412,7 @@ MESSENGER_TRANSPORT_DSN=sync://
 
 > **Notes:**
 > - The DB file path evaluates to e.g. `var/data_dev.db` or `var/data_prod.db`.
-> - Do **not** set `DATABASE_DRIVER`, `DATABASE_HOST`, `DATABASE_PORT`, etc. when using the
->   `DATABASE_URL` DSN form — they are only used when the URL is constructed from parts.
+> - Do **not** set `DATABASE_DRIVER`, `DATABASE_HOST`, `DATABASE_PORT`, etc.: the project does not read them.
 > - The `pdo_sqlite` and `sqlite3` PHP extensions must be enabled. Verify: `php -m | grep -i sqlite`
 > - After install, make the DB file writable by the web server:
 >   ```bash
@@ -546,7 +527,7 @@ The demo data creates: **username** `admin`, **password** `publish`. Change this
 sudo -u postgres psql -c "CREATE DATABASE exponential ENCODING 'UTF8' LC_COLLATE 'en_US.UTF-8' LC_CTYPE 'en_US.UTF-8' TEMPLATE template0;"
 ```
 
-Set `DATABASE_DRIVER=pdo_pgsql` and the PostgreSQL vars in `.env.local` (see Section 4), then:
+Set the `DATABASE_URL` for PostgreSQL in `.env.local` (see Section 4), then:
 
 ```bash
 php bin/console exponential:install exponential-oss
@@ -578,8 +559,7 @@ MESSENGER_TRANSPORT_DSN=sync://
 ```
 
 Remove or comment out any `DATABASE_DRIVER`, `DATABASE_HOST`, `DATABASE_PORT`,
-`DATABASE_NAME`, `DATABASE_USER`, `DATABASE_PASSWORD` lines — they are not used
-when a full DSN is provided.
+`DATABASE_NAME`, `DATABASE_USER`, `DATABASE_PASSWORD` lines — the project does not read them.
 
 #### Step 3 — Run the installer
 
@@ -1375,10 +1355,7 @@ EOF
 pgloader exponential.load
 
 # 4. Update .env.local to use PostgreSQL
-# DATABASE_DRIVER=pdo_pgsql
-# DATABASE_HOST=127.0.0.1
-# DATABASE_PORT=5432
-# DATABASE_NAME=exponential_pg
+# DATABASE_URL="postgresql://your_db_user:your_db_password@127.0.0.1:5432/exponential_pg?serverVersion=16&charset=utf8"
 # etc.
 
 # 5. Clear Symfony cache
@@ -1458,6 +1435,9 @@ for local development, testing, or air-gapped demos.
 
 Use the [**mysql2sqlite**](https://github.com/dumblob/mysql2sqlite) shell script (MIT licence,
 no dependencies beyond `bash` and `sqlite3`):
+
+`$DATABASE_HOST`, `$DATABASE_NAME`, `$DATABASE_USER` and `$DATABASE_PASSWORD` in the commands of this guide stand for the
+values of your own database. Put them in, or set the variables in your shell first.
 
 ```bash
 # 1. Get the script
@@ -1577,15 +1557,8 @@ mysql -u "$DATABASE_USER" -p"$DATABASE_PASSWORD" "$DATABASE_NAME" < /tmp/sqlite_
 #### After migrating — update `.env.local`
 
 ```dotenv
-DATABASE_DRIVER=pdo_mysql
-DATABASE_HOST=127.0.0.1
-DATABASE_PORT=3306
-DATABASE_NAME=your_db_name
-DATABASE_USER=your_db_user
-DATABASE_PASSWORD=your_db_password
-DATABASE_CHARSET=utf8mb4
-DATABASE_COLLATION=utf8mb4_unicode_520_ci
-DATABASE_VERSION=mariadb-10.x   # or 8.0 for MySQL
+# serverVersion: the version of your server, for example mariadb-10.11.0, or 8.0.32 for MySQL
+DATABASE_URL="mysql://your_db_user:your_db_password@127.0.0.1:3306/your_db_name?serverVersion=mariadb-10.11.0&charset=utf8mb4"
 # Remove DATABASE_URL=sqlite:// and MESSENGER_TRANSPORT_DSN=sync://
 ```
 
@@ -1631,14 +1604,7 @@ index creation, and sequence reset so `nextval()` picks up after the highest exi
 #### After migrating — update `.env.local`
 
 ```dotenv
-DATABASE_DRIVER=pdo_pgsql
-DATABASE_HOST=127.0.0.1
-DATABASE_PORT=5432
-DATABASE_NAME=exponential
-DATABASE_USER=pg_user
-DATABASE_PASSWORD=pg_pass
-DATABASE_CHARSET=utf8
-DATABASE_VERSION=16
+DATABASE_URL="postgresql://pg_user:pg_pass@127.0.0.1:5432/exponential?serverVersion=16&charset=utf8"
 # Remove DATABASE_URL=sqlite:// and MESSENGER_TRANSPORT_DSN=sync://
 ```
 
@@ -1863,15 +1829,8 @@ mysql -u "$DATABASE_USER" -p"$DATABASE_PASSWORD" "$DATABASE_NAME" \
 #### After migrating — update `.env.local`
 
 ```dotenv
-DATABASE_DRIVER=pdo_mysql
-DATABASE_HOST=127.0.0.1
-DATABASE_PORT=3306
-DATABASE_NAME=your_db_name
-DATABASE_USER=your_db_user
-DATABASE_PASSWORD=your_db_password
-DATABASE_CHARSET=utf8mb4
-DATABASE_COLLATION=utf8mb4_unicode_520_ci
-DATABASE_VERSION=mariadb-10.x   # or 8.0 for MySQL
+# serverVersion: the version of your server, for example mariadb-10.11.0, or 8.0.32 for MySQL
+DATABASE_URL="mysql://your_db_user:your_db_password@127.0.0.1:3306/your_db_name?serverVersion=mariadb-10.11.0&charset=utf8mb4"
 ```
 
 Then run the post-conversion checklist ([Section 22c](#22c-post-conversion-checklist)).
@@ -1950,14 +1909,7 @@ psql -U pg_user exponential -c "
 #### After migrating — update `.env.local`
 
 ```dotenv
-DATABASE_DRIVER=pdo_pgsql
-DATABASE_HOST=127.0.0.1
-DATABASE_PORT=5432
-DATABASE_NAME=exponential
-DATABASE_USER=pg_user
-DATABASE_PASSWORD=pg_pass
-DATABASE_CHARSET=utf8
-DATABASE_VERSION=16
+DATABASE_URL="postgresql://pg_user:pg_pass@127.0.0.1:5432/exponential?serverVersion=16&charset=utf8"
 ```
 
 Then run the post-conversion checklist ([Section 22c](#22c-post-conversion-checklist)).
