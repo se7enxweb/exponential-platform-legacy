@@ -312,7 +312,8 @@ php bin/console ezplatform:reindex --iteration-count=50      # incremental reind
 php bin/console ezplatform:cron:run                          # run the Platform cron scheduler
 php bin/console ezplatform:graphql:generate-schema           # regenerate GraphQL schema
 php bin/console bazinga:js-translation:dump web/assets --merge-domains   # JS i18n
-php bin/console fos:httpcache:invalidate:path / --all        # purge HTTP cache paths
+php bin/console cache:clear                                  # clear the Symfony caches and the built-in HTTP cache
+php bin/console fos:httpcache:invalidate:tag ez-all          # only behind Varnish: purge all pages
 php bin/console assetic:dump                                 # dump assetic assets
 ```
 
