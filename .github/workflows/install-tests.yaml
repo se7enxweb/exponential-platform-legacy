@@ -306,7 +306,8 @@ jobs:
             - name: Content embedded in rich text appears on the page, in development
               working-directory: project
               run: |
-                  id="${{ github.run_id }}-${{ matrix.php }}-${{ matrix.database }}"
+                  # no dot: it is part of the address of the page, and the web server of PHP 8.3 takes an address with a dot for a file
+                  id="${{ github.run_id }}-${{ matrix.php }}-${{ matrix.database }}"; id="${id//./}"
                   php tests/DualKernel/embedded_content.php write "$id"
                   php tests/DualKernel/embedded_content.php check "$id" http://127.0.0.1:8080
                   # once more with the content view of the Site API, as a project can set it
@@ -345,7 +346,8 @@ jobs:
                   APP_ENV: prod
                   APP_DEBUG: '0'
               run: |
-                  id="${{ github.run_id }}-${{ matrix.php }}-${{ matrix.database }}"
+                  # no dot: it is part of the address of the page, and the web server of PHP 8.3 takes an address with a dot for a file
+                  id="${{ github.run_id }}-${{ matrix.php }}-${{ matrix.database }}"; id="${id//./}"
                   php tests/DualKernel/embedded_content.php check "$id" http://127.0.0.1:8081
                   # once more with the content view of the Site API, as a project can set it
                   cp tests/DualKernel/site_api_view.yaml config/packages/
