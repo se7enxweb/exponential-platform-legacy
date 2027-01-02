@@ -180,7 +180,8 @@ cd exponential_website
 
 # 2. Configure environment
 cp .env .env.local
-# MySQL/MariaDB: edit DATABASE_HOST, DATABASE_NAME, DATABASE_USER, DATABASE_PASSWORD, APP_SECRET, APP_ENV
+# Set APP_SECRET and APP_ENV, and the DATABASE_URL of your database:
+# MySQL/MariaDB: DATABASE_URL="mysql://user:password@127.0.0.1:3306/exponential?serverVersion=mariadb-10.11.0&charset=utf8mb4"
 # SQLite (zero-config): set DATABASE_URL="sqlite:///%kernel.project_dir%/var/data_%kernel.environment%.db"
 #                        and MESSENGER_TRANSPORT_DSN=sync://
 
