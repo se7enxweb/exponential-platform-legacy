@@ -1311,10 +1311,15 @@ php bin/console cache:pool:clear cache.redis
 php bin/console cache:pool:clear cache.tagaware.filesystem
 ```
 
-### Purge HTTP cache
+### Empty the HTTP cache
+
+`cache:clear` also empties the HTTP cache built into Exponential Platform, if your `public/index.php` uses it. The one in
+this project does not.
+
+Only behind Varnish, purge with these commands:
 
 ```bash
-php bin/console fos:httpcache:invalidate:path / --all
+php bin/console fos:httpcache:invalidate:tag ez-all
 php bin/console fos:httpcache:invalidate:tag <tag>
 ```
 
@@ -1566,7 +1571,7 @@ php bin/console cache:clear
 3. Clear cache after any VCL change:
    ```bash
    php bin/console cache:clear
-   php bin/console fos:httpcache:invalidate:path / --all
+   php bin/console fos:httpcache:invalidate:tag ez-all
    ```
 
 ---
@@ -2467,8 +2472,9 @@ php bin/console ezplatform:cron:run --quiet                # suppress output (us
 php bin/console ezplatform:graphql:generate-schema         # regenerate from content model (not yet migrated)
 
 # ── HTTP Cache ─────────────────────────────────────────────────────────────
-php bin/console fos:httpcache:invalidate:path / --all      # purge all HTTP cache paths
-php bin/console fos:httpcache:invalidate:tag <tag>         # purge by cache tag
+php bin/console cache:clear                                # clear the Symfony caches and the built-in HTTP cache
+php bin/console fos:httpcache:invalidate:tag ez-all        # only behind Varnish: purge all pages
+php bin/console fos:httpcache:invalidate:tag <tag>         # only behind Varnish: purge by cache tag
 
 # ── JS Translations (Admin UI i18n) ────────────────────────────────────────
 php bin/console bazinga:js-translation:dump public/assets --merge-domains

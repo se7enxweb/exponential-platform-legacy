@@ -53,7 +53,7 @@ side that fails before you start changing things.
 | `Command "ezpublish:legacy:clear-cache" is not defined` (or `ezpublish:legacy:generate-autoloads`) | these commands do not exist on any line; older guides of this repository name them | caches: `bin/console ezpublish:legacy:script bin/php/ezcache.php --clear-all` (3.x and later `exponential:legacy:script`); autoloads: `bin/php/ezpgenerateautoloads.php` ([9.1](09-operations.md#91-caches-on-both-sides)) |
 | `Command "ezplatform:solr:create-core" is not defined` | no such command on 2.5 | create the core with Solr's tools from the bundle's `bin/generate-solr-config.sh` ([9.4](09-operations.md#94-search)) |
 | `Command "doctrine:migration:migrate" is not defined` on 2.5 | the 2.5 line has no Doctrine migrations bundle | nothing to migrate; skip the step |
-| `fos:httpcache:invalidate:path / --all`: `The "--all" option does not exist` | the command takes paths only | purge all with `fos:httpcache:invalidate:tag ez-all` ([9.1](09-operations.md#91-caches-on-both-sides)) |
+| `fos:httpcache:invalidate:path / --all`: `The "--all" option does not exist` | the command takes paths only | `cache:clear` empties the built-in HTTP cache; only behind Varnish, purge all with `fos:httpcache:invalidate:tag ez-all` ([9.1](09-operations.md#91-caches-on-both-sides)) |
 | `exponential:install` not defined on 3.x | kernel older than v1.3.45 | `ibexa:install exponential-oss`, or update the kernel |
 | A legacy script stops with ``<script>: invalid option `--env'`` | Symfony's option was placed after the script path and handed to the legacy script | put `--env` and `--siteaccess` before the command name ([conventions of chapter 9](09-operations.md#conventions-in-this-chapter)) |
 | 4.6: `There are no commands defined in the "exponential:legacy" namespace` | the project is locked to bridge `v4.0.0.0` or `v4.0.0.1`, which have only the `ezpublish:*` names | use `ezpublish:legacy:script` and the other old names, which every release has, or `composer update se7enxweb/legacy-bridge` ([conventions of chapter 9](09-operations.md#conventions-in-this-chapter)) |
@@ -109,7 +109,7 @@ side that fails before you start changing things.
 | A changed YAML value the bridge injects (variation, var_dir, connection) has no effect in legacy | the legacy INI cache holds the old merged settings | `cache:clear`, which also clears the legacy INI cache |
 | The site answers 500 after a `cache:clear` | it ran as root; the web server cannot replace root's cache files | fix the owner of `var/cache/`, clear again as the site user |
 | `cache:clear` leaves the legacy settings unmapped | `ezpublish_legacy/var/autoload/ezp_extension.php` missing; the bridge then treats the site as not installed and switches its configuration mapper off | regenerate the legacy autoloads first |
-| A page changed but visitors see the old one | the HTTP cache (AppCache or Varnish) kept it | `fos:httpcache:invalidate:tag ez-all`, check that purge type and purge server are set ([9.8](09-operations.md#98-performance)) |
+| A page changed but visitors see the old one | the HTTP cache (AppCache or Varnish) kept it | `cache:clear` for the built-in one; only behind Varnish `fos:httpcache:invalidate:tag ez-all`, and check that purge type and purge server are set ([9.8](09-operations.md#98-performance)) |
 
 ## 12.8 Cron and search
 
