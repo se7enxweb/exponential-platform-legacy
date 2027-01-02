@@ -135,9 +135,34 @@ The detailed sections below expand each step.
   effect as soon as the packages are installed.
 - Required extensions: `gd` or `imagick`, `curl`, `json`, `pdo_mysql` or `pdo_pgsql` or `pdo_sqlite`, `xsl`, `xml`, `intl`, `mbstring`, `opcache`, `ctype`, `iconv`, `sockets`
 - For SQLite: `pdo_sqlite` + `sqlite3` PHP extensions (usually bundled with PHP; verify with `php -m | grep -i sqlite`)
-- `memory_limit` ≥ 256M (512M recommended) — set in `php.ini` or `.htaccess`; restart the web server after changes
+- `memory_limit`: 2G (or `-1`) on the command line, see [Memory for Composer and the console](#memory-for-composer-and-the-console); at least 256M, better 512M, for the web server — restart it after changes
 - `date.timezone` must be set in `php.ini` — see https://php.net/manual/en/timezones.php
 - `max_execution_time` ≥ 120 (recommended 300 for CLI operations)
+
+### Memory for Composer and the console
+
+Set this before you create the project. Otherwise Composer can stop while it builds the cache, and the project stays
+incomplete. PHP uses a `php.ini` of its own on the command line in many installations. This names the file:
+
+```bash
+php --ini
+```
+
+Look at "Loaded Configuration File". PHP 8.5 prints the path in quotation marks; leave them out when you open the file.
+Set there:
+
+```ini
+memory_limit = 2G
+```
+
+`-1`, for no limit, works too. The web server does not need this value.
+
+`COMPOSER_MEMORY_LIMIT=-1` is not enough on this line: it does not reach the console commands that Composer starts.
+
+**Did `composer create-project` already stop for lack of memory?** Set the value, go to the folder of the project and run
+`composer install`. It runs the missing steps.
+
+Deutsch: [doc/ger-de/memory-for-composer.md](doc/ger-de/memory-for-composer.md)
 
 ### OPcache
 
@@ -757,10 +782,10 @@ To clear only the legacy template/INI cache manually:
 rm -rf ezpublish_legacy/var/site/cache/
 ```
 
-To clear only cached HTTP pages (if using the legacy `ezplatform:content:clear-cache` or Varnish):
+Only behind Varnish, purge its pages:
 
 ```bash
-php bin/console fos:httpcache:invalidate:path / --all
+php bin/console fos:httpcache:invalidate:tag ez-all
 ```
 
 ---
@@ -974,19 +999,8 @@ APP_ENV=prod             # or dev
 APP_SECRET=<random-32-char-hex-string>
 
 # Database — MySQL / MariaDB
-DATABASE_DRIVER=pdo_mysql
-DATABASE_HOST=127.0.0.1
-DATABASE_PORT=3306
-DATABASE_NAME=your_db_name
-DATABASE_USER=your_db_user
-DATABASE_PASSWORD=your_db_password
-DATABASE_CHARSET=utf8mb4
-DATABASE_COLLATION=utf8mb4_unicode_520_ci
-DATABASE_VERSION=mariadb-10.6.0    # e.g. mariadb-10.6.0, or 8.0 for MySQL
-
-# DATABASE_URL is derived automatically from the vars above.
-# You may also set it directly as a full DSN:
-# DATABASE_URL="mysql://user:pass@127.0.0.1:3306/dbname?serverVersion=8.0&charset=utf8mb4"
+# serverVersion: the version of your server, for example mariadb-10.11.0, or 8.0.32 for MySQL
+DATABASE_URL="mysql://your_db_user:your_db_password@127.0.0.1:3306/your_db_name?serverVersion=mariadb-10.11.0&charset=utf8mb4"
 
 # JWT (REST API authentication)
 JWT_SECRET_KEY=%kernel.project_dir%/config/jwt/private.pem
@@ -997,14 +1011,7 @@ JWT_PASSPHRASE=<random-64-char-hex-string>
 ### PostgreSQL (alternative to MySQL)
 
 ```bash
-DATABASE_DRIVER=pdo_pgsql
-DATABASE_HOST=127.0.0.1
-DATABASE_PORT=5432
-DATABASE_NAME=your_db_name
-DATABASE_USER=your_db_user
-DATABASE_PASSWORD=your_db_password
-DATABASE_CHARSET=utf8
-DATABASE_VERSION=16
+DATABASE_URL="postgresql://your_db_user:your_db_password@127.0.0.1:5432/your_db_name?serverVersion=16&charset=utf8"
 ```
 
 ### SQLite (zero-config alternative — dev / testing)
@@ -1024,7 +1031,7 @@ MESSENGER_TRANSPORT_DSN=sync://
 **Notes:**
 
 - The DB file path above evaluates to e.g. `var/data_dev.db` or `var/data_prod.db`.
-- Do not set `DATABASE_DRIVER`, `DATABASE_HOST`, `DATABASE_PORT`, etc. when using the `DATABASE_URL` DSN form — they are only used when the URL is constructed from parts.
+- Do not set `DATABASE_DRIVER`, `DATABASE_HOST`, `DATABASE_PORT`, etc.: the project does not read them.
 - The `pdo_sqlite` and `sqlite3` PHP extensions must be enabled. Verify: `php -m | grep -i sqlite`
 - After install, make the DB file writable by the web server:
   ```bash
@@ -1182,7 +1189,7 @@ DATABASE_URL="sqlite:///%kernel.project_dir%/var/data_%kernel.environment%.db"
 MESSENGER_TRANSPORT_DSN=sync://
 ```
 
-Remove or comment out any `DATABASE_DRIVER`, `DATABASE_HOST`, `DATABASE_PORT`, `DATABASE_NAME`, `DATABASE_USER`, `DATABASE_PASSWORD` lines — they are not used when a full DSN is provided.
+Remove or comment out any `DATABASE_DRIVER`, `DATABASE_HOST`, `DATABASE_PORT`, `DATABASE_NAME`, `DATABASE_USER`, `DATABASE_PASSWORD` lines — the project does not read them.
 
 #### Step 3 — Run the install command
 
@@ -1620,10 +1627,15 @@ php bin/console cache:pool:clear cache.redis
 php bin/console cache:pool:clear cache.tagaware.filesystem
 ```
 
-### Purge HTTP cache
+### Empty the HTTP cache
+
+`cache:clear` also empties the HTTP cache built into Exponential Platform, if your `public/index.php` uses it. The one in
+this project does not.
+
+Only behind Varnish, purge with these commands:
 
 ```bash
-php bin/console fos:httpcache:invalidate:path / --all
+php bin/console fos:httpcache:invalidate:tag ez-all
 php bin/console fos:httpcache:invalidate:tag <tag>
 ```
 
@@ -1907,7 +1919,7 @@ php bin/console cache:clear
 3. Clear cache after any VCL change:
    ```bash
    php bin/console cache:clear
-   php bin/console fos:httpcache:invalidate:path / --all
+   php bin/console fos:httpcache:invalidate:tag ez-all
    ```
 
 ---
@@ -2010,6 +2022,16 @@ If the DB file was created but is empty, delete it and re-run:
 rm var/data_dev.db
 php bin/console exponential:install exponential-oss
 ```
+
+### The Layouts pages of the administration answer with an error: a table `nglayouts_...` is missing
+
+`exponential:install exponential-oss` of version 6.0.0.4 and earlier did not create the tables of Exponential Platform Layouts. Back up the database, then add them:
+
+```bash
+php bin/console doctrine:migrations:migrate --configuration=vendor/se7enxweb/layouts-core/migrations/doctrine.yaml
+```
+
+The command creates only tables whose names begin with `nglayouts_`. When they are there already, it changes nothing.
 
 ### `attempt to write a readonly database` (SQLite only)
 
@@ -2182,6 +2204,9 @@ pip install sqlite3-to-mysql
 
 Use the [mysql2sqlite](https://github.com/dumblob/mysql2sqlite) shell script:
 
+`$DATABASE_HOST`, `$DATABASE_NAME`, `$DATABASE_USER` and `$DATABASE_PASSWORD` in the commands of this guide stand for the
+values of your own database. Put them in, or set the variables in your shell first.
+
 ```bash
 # 1. Get the script
 curl -LO https://raw.githubusercontent.com/dumblob/mysql2sqlite/master/mysql2sqlite
@@ -2249,16 +2274,9 @@ sqlite3mysql \
 #### After migrating — update .env.local
 
 ```bash
-DATABASE_DRIVER=pdo_mysql
-DATABASE_HOST=127.0.0.1
-DATABASE_PORT=3306
-DATABASE_NAME=your_db_name
-DATABASE_USER=your_db_user
-DATABASE_PASSWORD=your_db_password
-DATABASE_CHARSET=utf8mb4
-DATABASE_COLLATION=utf8mb4_unicode_520_ci
-DATABASE_VERSION=mariadb-10.6.0   # or MySQL version e.g. 8.0
-# Remove or comment out DATABASE_URL and MESSENGER_TRANSPORT_DSN=sync://
+# serverVersion: the version of your server, for example mariadb-10.11.0, or 8.0.32 for MySQL
+DATABASE_URL="mysql://your_db_user:your_db_password@127.0.0.1:3306/your_db_name?serverVersion=mariadb-10.11.0&charset=utf8mb4"
+# Remove the DATABASE_URL line of SQLite and MESSENGER_TRANSPORT_DSN=sync://
 ```
 
 ---
@@ -2286,14 +2304,7 @@ pgloader /tmp/sqlite_to_pg.load
 #### After migrating — update .env.local
 
 ```bash
-DATABASE_DRIVER=pdo_pgsql
-DATABASE_HOST=127.0.0.1
-DATABASE_PORT=5432
-DATABASE_NAME=exponential
-DATABASE_USER=pg_user
-DATABASE_PASSWORD=pg_pass
-DATABASE_CHARSET=utf8
-DATABASE_VERSION=16
+DATABASE_URL="postgresql://pg_user:pg_pass@127.0.0.1:5432/exponential?serverVersion=16&charset=utf8"
 # Remove DATABASE_URL=sqlite:// and MESSENGER_TRANSPORT_DSN=sync://
 ```
 
@@ -2334,14 +2345,7 @@ pgloader /tmp/mysql_to_pg.load
 #### After migrating — update .env.local
 
 ```bash
-DATABASE_DRIVER=pdo_pgsql
-DATABASE_HOST=127.0.0.1
-DATABASE_PORT=5432
-DATABASE_NAME=exponential
-DATABASE_USER=pg_user
-DATABASE_PASSWORD=pg_pass
-DATABASE_CHARSET=utf8
-DATABASE_VERSION=16
+DATABASE_URL="postgresql://pg_user:pg_pass@127.0.0.1:5432/exponential?serverVersion=16&charset=utf8"
 ```
 
 ---
@@ -2396,15 +2400,8 @@ done
 #### After migrating — update .env.local
 
 ```bash
-DATABASE_DRIVER=pdo_mysql
-DATABASE_HOST=127.0.0.1
-DATABASE_PORT=3306
-DATABASE_NAME=target_db
-DATABASE_USER=db_user
-DATABASE_PASSWORD=db_pass
-DATABASE_CHARSET=utf8mb4
-DATABASE_COLLATION=utf8mb4_unicode_520_ci
-DATABASE_VERSION=mariadb-10.6.0
+# serverVersion: the version of your server, for example mariadb-10.11.0, or 8.0.32 for MySQL
+DATABASE_URL="mysql://db_user:db_pass@127.0.0.1:3306/target_db?serverVersion=mariadb-10.11.0&charset=utf8mb4"
 ```
 
 ---
@@ -2924,8 +2921,9 @@ php bin/console ibexa:graphql:generate-schema              # regenerate GraphQL 
 # curl "http://localhost:8983/solr/admin/cores?action=CREATE&name=default&configSet=exponential"
 
 # ── HTTP Cache ─────────────────────────────────────────────────────────────
-php bin/console fos:httpcache:invalidate:path / --all      # purge all HTTP cache paths
-php bin/console fos:httpcache:invalidate:tag <tag>         # purge by cache tag
+php bin/console cache:clear                                # clear the Symfony caches and the built-in HTTP cache
+php bin/console fos:httpcache:invalidate:tag ez-all        # only behind Varnish: purge all pages
+php bin/console fos:httpcache:invalidate:tag <tag>         # only behind Varnish: purge by cache tag
 
 # ── Admin UI JS Translations ───────────────────────────────────────────────
 php bin/console bazinga:js-translation:dump public/assets --merge-domains

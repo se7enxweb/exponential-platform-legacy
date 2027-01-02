@@ -58,7 +58,7 @@ catch ( Throwable $e )
     $step( 'class with two attributes created', false, get_class( $e ) . ': ' . $e->getMessage() );
 }
 
-foreach ( array( "legacy_$run" => 'title', 'folder' => 'name', 'ng_folder' => 'title' ) as $identifier => $field )
+foreach ( array( "legacy_$run" => 'title', 'folder' => 'name', 'ng_folder' => 'title', 'ng_article' => 'title' ) as $identifier => $field )
 {
     $class = eZContentClass::fetchByIdentifier( $identifier );
     if ( !$class instanceof eZContentClass )
