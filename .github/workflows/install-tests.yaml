@@ -23,6 +23,8 @@ concurrency:
     cancel-in-progress: true
 
 env:
+    # A page can answer 200 and still show an error, for example when the memory runs out while it is sent.
+    ERROR_TEXT: '\([45][0-9][0-9] [A-Z][A-Za-z ]+\)|(Fatal|Parse) error|Allowed memory size of'
     COMPOSER_NO_INTERACTION: 1
     COMPOSER_MEMORY_LIMIT: -1
 
@@ -206,7 +208,7 @@ jobs:
                   kill "$server"
                   echo "first page: HTTP $code, $(stat -c %s var/first.html) bytes"
                   in_the_log 'first page' var/first.html
-                  if [ "$code" != 200 ] || ! tail -c 300 var/first.html | grep -q '</html>'; then
+                  if [ "$code" != 200 ] || ! tail -c 300 var/first.html | grep -q '</html>' || grep -qE "$ERROR_TEXT" var/first.html; then
                       echo "::error::the first page after a server start is not complete"; head -c 1500 var/first.html; fail=1
                   fi
                   cp var/autoload_runtime.php vendor/autoload_runtime.php
@@ -231,6 +233,7 @@ jobs:
                       code=$(curl -s -o "var/$3" -w '%{http_code}' "$base$2")
                       echo "$1 ($2): HTTP $code"
                       [ "$code" = 200 ] || { echo "::error::$1 ($2) answered HTTP $code"; fail=1; return; }
+                      if grep -oE "$ERROR_TEXT" "var/$3"; then echo "::error::$1 ($2) shows an error"; fail=1; fi
                       if [ -n "$4" ]; then grep -qi "$4" "var/$3" || { echo "::error::$1 ($2) has no $4"; fail=1; }; fi
                   }
                   check 'Platform front page' / front.html ''
