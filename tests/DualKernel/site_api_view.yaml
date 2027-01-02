@@ -1,0 +1,6 @@
+# For the test of embedded content (embedded_content.php): the content view of the Site API comes first
+ibexa:
+    system:
+        default:
+            ng_site_api:
+                site_api_is_primary_content_view: true
