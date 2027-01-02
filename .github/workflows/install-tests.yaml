@@ -250,6 +250,13 @@ jobs:
               working-directory: project
               run: php tests/DualKernel/admin_pages.php http://127.0.0.1:8080 /admin /dashboard /nglayouts/admin/mappings/list /nglayouts/admin/layouts/list /nglayouts/admin/shared_layouts/list
 
+            - name: Pages for registration, activation and a forgotten password
+              working-directory: project
+              run: |
+                  php bin/console lint:twig templates
+                  php bin/console lint:yaml config/packages/netgen_site_user.yaml translations
+                  php tests/UserPages/user_pages.php http://127.0.0.1:8080
+
             - name: An image is stored and delivered
               working-directory: project
               run: php tests/DualKernel/storage.php upload http://127.0.0.1:8080
@@ -314,6 +321,7 @@ jobs:
                       if grep -oE "$ERROR_TEXT" var/prod.html; then echo "$path shows an error"; fail=1; fi
                       if grep -qi '^x-debug-token' var/prod-headers.txt; then echo "$path was answered in development mode"; fail=1; fi
                   done
+                  php tests/UserPages/user_pages.php http://127.0.0.1:8081 || fail=1
                   exit $fail
 
             - name: Stored files survive a cache clear
