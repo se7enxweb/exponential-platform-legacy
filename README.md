@@ -374,7 +374,8 @@ php bin/console ezplatform:cron:run                           # run the Platform
 php bin/console ezplatform:graphql:generate-schema            # regenerate GraphQL schema (not yet migrated)
 php bin/console ezplatform:solr:create-core --cores=default   # set up Solr core (not yet migrated)
 php bin/console bazinga:js-translation:dump public/assets --merge-domains   # JS i18n
-php bin/console fos:httpcache:invalidate:path / --all         # purge HTTP cache paths
+php bin/console cache:clear                                   # clear the Symfony caches and the built-in HTTP cache
+php bin/console fos:httpcache:invalidate:tag ez-all           # only behind Varnish: purge all pages
 # REST API tokens are signed with APP_SECRET (HS256): no keypair to generate (INSTALL.md section 13)
 ```
 
