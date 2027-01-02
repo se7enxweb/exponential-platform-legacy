@@ -25,6 +25,8 @@ concurrency:
 env:
     COMPOSER_NO_INTERACTION: 1
     COMPOSER_MEMORY_LIMIT: -1
+    # A page can answer with the status 200 and still show an error
+    ERROR_TEXT: '\([45][0-9][0-9] [A-Z][A-Za-z ]+\)|(Fatal|Parse) error|Allowed memory size of'
 
 jobs:
     install:
@@ -76,6 +78,11 @@ jobs:
                   composer config -g github-oauth.github.com "${{ github.token }}"
                   # setup-php switches the security check of Composer off; here it stays on
                   echo COMPOSER_NO_AUDIT=0 >> "$GITHUB_ENV"
+
+            - name: composer.json is valid and composer.lock fits it
+              if: hashFiles('package/composer.lock') != ''
+              working-directory: package
+              run: composer validate --no-check-all --no-check-publish
 
             - name: Start MariaDB
               if: matrix.database == 'mariadb'
@@ -229,13 +236,19 @@ jobs:
               run: |
                   code=$(curl -s -o var/front.html -w '%{http_code}' http://127.0.0.1:8080/)
                   echo "front end: HTTP $code"; test "$code" = 200
+                  ! grep -E "$ERROR_TEXT" var/front.html || exit 1
 
             - name: Platform admin login
               working-directory: project
               run: |
                   code=$(curl -s -L -o var/admin.html -w '%{http_code}' http://127.0.0.1:8080/admin/login)
                   echo "Platform admin login: HTTP $code"; test "$code" = 200
+                  ! grep -E "$ERROR_TEXT" var/admin.html || exit 1
                   grep -q 'name="_username"' var/admin.html
+
+            - name: Pages of the Platform administration
+              working-directory: project
+              run: php tests/DualKernel/admin_pages.php http://127.0.0.1:8080 /admin /dashboard /nglayouts/admin/mappings/list /nglayouts/admin/layouts/list /nglayouts/admin/shared_layouts/list
 
             - name: An image is stored and delivered
               working-directory: project
@@ -246,12 +259,14 @@ jobs:
               run: |
                   code=$(curl -s -o var/legacy_site.html -w '%{http_code}' http://127.0.0.1:8080/legacy_site/)
                   echo "legacy front end: HTTP $code"; test "$code" = 200
+                  ! grep -E "$ERROR_TEXT" var/legacy_site.html || exit 1
 
             - name: Exponential 6 (Legacy) admin login
               working-directory: project
               run: |
                   code=$(curl -s -o var/legacy_admin.html -w '%{http_code}' http://127.0.0.1:8080/legacy_admin/user/login)
                   echo "legacy admin login: HTTP $code"; test "$code" = 200
+                  ! grep -E "$ERROR_TEXT" var/legacy_admin.html || exit 1
                   grep -qi 'password' var/legacy_admin.html
 
             - name: A new user of the Platform signs in to the Exponential 6 (Legacy) administration
@@ -296,6 +311,7 @@ jobs:
                       code=$(curl -s -L -D var/prod-headers.txt -o var/prod.html -w '%{http_code}' "http://127.0.0.1:8081$path") || true
                       echo "production $path: HTTP $code"
                       if [ "$code" != 200 ]; then fail=1; head -c 800 var/prod.html; tail -n 30 var/server-prod.log | cut -c1-1500; fi
+                      if grep -oE "$ERROR_TEXT" var/prod.html; then echo "$path shows an error"; fail=1; fi
                       if grep -qi '^x-debug-token' var/prod-headers.txt; then echo "$path was answered in development mode"; fail=1; fi
                   done
                   exit $fail
