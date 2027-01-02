@@ -303,6 +303,20 @@ jobs:
                   php tests/DualKernel/symfony_rich_text.php "$id" "Written by the Exponential 6 kernel" "Written by the Platform kernel"
                   php bin/console --siteaccess=legacy_admin ezpublish:legacy:script ../tests/DualKernel/legacy_rich_text.php --dk-mode=read --dk-remote-id="$id" --dk-text="Written by the Platform kernel"
 
+            - name: Content embedded in rich text appears on the page, in development
+              working-directory: project
+              run: |
+                  # no dot: it is part of the address of the page, and the web server of PHP 8.3 takes an address with a dot for a file
+                  id="${{ github.run_id }}-${{ matrix.php }}-${{ matrix.database }}"; id="${id//./}"
+                  php tests/DualKernel/embedded_content.php write "$id"
+                  php tests/DualKernel/embedded_content.php check "$id" http://127.0.0.1:8080
+                  # once more with the content view of the Site API, as a project can set it
+                  cp tests/DualKernel/site_api_view.yaml config/packages/
+                  php bin/console cache:clear
+                  php tests/DualKernel/embedded_content.php check "$id" http://127.0.0.1:8080
+                  mv config/packages/site_api_view.yaml "$RUNNER_TEMP/"
+                  php bin/console cache:clear
+
             - name: The project starts in production
               working-directory: project
               env:
@@ -325,6 +339,22 @@ jobs:
                       if grep -qi '^x-debug-token' var/prod-headers.txt; then echo "$path was answered in development mode"; fail=1; fi
                   done
                   exit $fail
+
+            - name: Content embedded in rich text appears on the page, in production
+              working-directory: project
+              env:
+                  APP_ENV: prod
+                  APP_DEBUG: '0'
+              run: |
+                  # no dot: it is part of the address of the page, and the web server of PHP 8.3 takes an address with a dot for a file
+                  id="${{ github.run_id }}-${{ matrix.php }}-${{ matrix.database }}"; id="${id//./}"
+                  php tests/DualKernel/embedded_content.php check "$id" http://127.0.0.1:8081
+                  # once more with the content view of the Site API, as a project can set it
+                  cp tests/DualKernel/site_api_view.yaml config/packages/
+                  php bin/console cache:clear
+                  php tests/DualKernel/embedded_content.php check "$id" http://127.0.0.1:8081
+                  mv config/packages/site_api_view.yaml "$RUNNER_TEMP/"
+                  php bin/console cache:clear
 
             - name: Stored files survive a cache clear
               working-directory: project
