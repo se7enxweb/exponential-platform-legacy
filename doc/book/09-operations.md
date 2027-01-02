@@ -66,7 +66,7 @@ adds the Symfony side and the HTTP cache.
 |---|---|---|
 | Symfony container, routes, Twig | `var/cache/<env>/` | `bin/console cache:clear` |
 | Platform persistence (SPI) cache | the `cache_pool` (filesystem by default; Redis or Memcached when configured) | `cache:clear` (bridge default `clear_all_spi_cache_on_symfony_clear_cache: true`), and every legacy content cache clear (`clear_all_spi_cache_from_legacy: true`) |
-| HTTP cache | Symfony's reverse proxy (`var/cache/<env>/http_cache/`) or Varnish | content changes purge it; by hand `fos:httpcache:invalidate:path` / `:tag` |
+| HTTP cache | Symfony's reverse proxy (`var/cache/<env>/http_cache/`) or Varnish | content changes purge it; by hand `cache:clear` for the built-in one, `fos:httpcache:invalidate:tag ez-all` only behind Varnish |
 | Legacy template, INI and translation caches | `ezpublish_legacy/var/cache/`, `ezpublish_legacy/var/site/cache/` | `cache:clear` (the bridge's `LegacyCachePurger` clears the tags `template,ini,i18n`), or `$LS bin/php/ezcache.php --clear-tag=template` etc. |
 | Legacy content view cache, template blocks, images, ... | `ezpublish_legacy/var/site/cache/` | `$LS bin/php/ezcache.php --clear-id=content`, `--clear-all` |
 

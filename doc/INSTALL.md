@@ -661,7 +661,6 @@ DocumentRoot /var/www/exponential_website/public
 
 SetEnvIf Request_URI ".*" APP_ENV=prod
 SetEnv APP_DEBUG "0"
-SetEnv APP_HTTP_CACHE "1"    # set to "0" when using Varnish
 
 <Directory /var/www/exponential_website/public>
     AllowOverride None
@@ -691,7 +690,6 @@ location ~ ^/index\.php(/|$) {
     fastcgi_pass unix:/var/run/php/php8.3-fpm.sock;
     fastcgi_param APP_ENV prod;
     fastcgi_param APP_DEBUG 0;
-    fastcgi_param APP_HTTP_CACHE 1;
     include fastcgi_params;
 }
 ```
@@ -948,10 +946,15 @@ php bin/console cache:pool:list                # list all registered cache pools
 make clear-all-cache
 ```
 
-### Purge HTTP cache (Varnish/local)
+### Empty the HTTP cache
+
+`cache:clear` also empties the HTTP cache built into Exponential Platform, if your `public/index.php` uses it. The one in
+this project does not.
+
+Only behind Varnish, purge with these commands:
 
 ```bash
-php bin/console fos:httpcache:invalidate:path / --all
+php bin/console fos:httpcache:invalidate:tag ez-all
 php bin/console fos:httpcache:invalidate:tag <tag>
 ```
 
@@ -1153,6 +1156,8 @@ php bin/console cache:clear
 
 ## 18. Varnish HTTP Cache (optional)
 
+`public/index.php` hands every request directly to the kernel. A cache for whole pages therefore runs in front of the web server.
+
 1. Set env vars (see Section 4):
    ```dotenv
    HTTPCACHE_PURGE_TYPE=varnish
@@ -1161,8 +1166,7 @@ php bin/console cache:clear
    # the address of Varnish; read by framework.trusted_proxies in config/packages/ezpublish.yaml
    TRUSTED_PROXIES=127.0.0.1
    ```
-2. Set `APP_HTTP_CACHE=0` in your web server vhost (let Varnish handle caching).
-3. Load the eZ Platform Varnish VCL — a starting-point VCL template is in `doc/varnish/`.
+2. Load the eZ Platform Varnish VCL — a starting-point VCL template is in `doc/varnish/`.
    Refer to the eZ Platform 3.3 documentation for the appropriate `.vcl` file.
 
 ---
@@ -2026,8 +2030,9 @@ php bin/console ezplatform:cron:run --quiet         # cron (suppress output for 
 php bin/console ezplatform:graphql:generate-schema  # regenerate GraphQL schema (not yet migrated)
 
 # ── HTTP Cache ─────────────────────────────────────────────────────────────
-php bin/console fos:httpcache:invalidate:path / --all   # purge all HTTP cache paths
-php bin/console fos:httpcache:invalidate:tag <tag>      # purge by cache tag
+php bin/console cache:clear                             # clear the Symfony caches and the built-in HTTP cache
+php bin/console fos:httpcache:invalidate:tag ez-all     # only behind Varnish: purge all pages
+php bin/console fos:httpcache:invalidate:tag <tag>      # only behind Varnish: purge by cache tag
 
 # ── JS Translations (Admin UI) ─────────────────────────────────────────────
 php bin/console bazinga:js-translation:dump public/assets --merge-domains
